@@ -35,7 +35,7 @@ Un panel completo de Home Assistant para gestionar las programaciones del
 
 1. HACS → ⋮ → **Repositorios personalizados**.
 2. Añade `https://github.com/aubierr/ha-scheduler-dashboard` con el tipo **Panel** (*Dashboard*).
-3. Descarga **Scheduler Dashboard**. Mientras solo haya versiones preliminares, puede que tengas que permitir las versiones beta.
+3. Descarga **Scheduler Dashboard**.
 4. Recarga la página del navegador.
 
 ### Manual

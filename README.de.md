@@ -35,7 +35,7 @@ Ein vollständiges Home-Assistant-Dashboard zur Verwaltung der Zeitpläne der
 
 1. HACS → ⋮ → **Benutzerdefinierte Repositories**.
 2. `https://github.com/aubierr/ha-scheduler-dashboard` mit dem Typ **Dashboard** hinzufügen.
-3. **Scheduler Dashboard** herunterladen. Solange es nur Vorabversionen gibt, müssen eventuell Beta-Versionen erlaubt werden.
+3. **Scheduler Dashboard** herunterladen.
 4. Browserseite neu laden.
 
 ### Manuell

@@ -27,6 +27,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           flags=""
-          case "$GITHUB_REF_NAME" in v0.*|*-*) flags="--prerelease" ;; esac
+          case "$GITHUB_REF_NAME" in *-*) flags="--prerelease" ;; esac
           gh release create "$GITHUB_REF_NAME" dist/ha-scheduler-dashboard.js \
             --title "$GITHUB_REF_NAME" --generate-notes $flags

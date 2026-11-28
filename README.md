@@ -45,7 +45,7 @@ A full Home Assistant dashboard to manage the schedules of the
 
 1. HACS → ⋮ → **Custom repositories**.
 2. Add `https://github.com/aubierr/ha-scheduler-dashboard` with the type **Dashboard**.
-3. Download **Scheduler Dashboard**. While only pre-releases exist, you may need to allow beta versions.
+3. Download **Scheduler Dashboard**.
 4. Reload the browser page.
 
 ### Manual

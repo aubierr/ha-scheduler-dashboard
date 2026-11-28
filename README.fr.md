@@ -41,7 +41,7 @@ Un tableau de bord Home Assistant complet pour gérer les plannings du
 
 1. HACS → ⋮ → **Dépôts personnalisés**.
 2. Ajouter `https://github.com/aubierr/ha-scheduler-dashboard` avec le type **Tableau de bord**.
-3. Télécharger **Scheduler Dashboard**. Tant qu'il n'existe que des préversions, il peut être nécessaire d'autoriser les versions bêta.
+3. Télécharger **Scheduler Dashboard**.
 4. Recharger la page du navigateur.
 
 ### Manuelle
