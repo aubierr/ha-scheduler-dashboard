@@ -40,6 +40,7 @@ document.querySelector('#theme')!.addEventListener('click', () => document.docum
 if (params.has('dark')) document.documentElement.classList.add('dark');
 
 // Paramètres d'adresse utiles pour les captures : ?view=week&edit=heating&shot
+if (planner && params.has('outdated')) planner.panel = { config: { version: '9.9.9' } };
 const view = params.get('view');
 if (planner && (view === 'today' || view === 'week' || view === 'all')) planner.view = view;
 if (params.has('shot')) document.querySelector('footer')!.remove();

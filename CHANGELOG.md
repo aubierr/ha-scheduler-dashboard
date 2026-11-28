@@ -2,6 +2,15 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-11-28
+
+### Added
+
+- The full card takes the whole width of a sections view, has a visual editor (view when opened) and a
+  **full-screen** button.
+- The panel asks to reload when the page still runs an older version than the installed one (for example the mobile
+  app after an update).
+
 ## [0.4.0] - 2026-11-28
 
 ### Added
@@ -35,6 +44,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - The card is added to the dashboard resources automatically.
 - Setup from *Devices & services*, integration icon, and tests against a real Home Assistant core.
 
+[0.5.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.5.0
 [0.4.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.4.0
 [0.3.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.3.0
 [0.2.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.2.0

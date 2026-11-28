@@ -91,7 +91,8 @@ domain: climate   # device type
 hide_disabled: true
 ```
 
-The whole interface is also available as a card, preferably in a view of type *Panel*:
+The whole interface is also available as a card (*Scheduler Dashboard – full*). It takes the full width of a sections
+view; to fill the page, use a view of type *Panel*. Its full-screen button also hides the Home Assistant bar:
 
 ```yaml
 type: custom:scheduler-planner

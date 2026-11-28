@@ -1,4 +1,6 @@
-import { mdiAlertCircle, mdiCalendarClock, mdiCalendarWeek, mdiFormatListBulleted, mdiMagnify, mdiMenu, mdiPlus } from '@mdi/js';
+import {
+  mdiAlertCircle, mdiCalendarClock, mdiCalendarWeek, mdiFormatListBulleted, mdiFullscreen, mdiFullscreenExit, mdiMagnify, mdiMenu, mdiPlus, mdiRefresh,
+} from '@mdi/js';
 import { css, html, nothing } from 'lit';
 import { Key, Translate, languageOf, translator } from '../i18n';
 import { targetsOf } from '../model/actions';
@@ -13,6 +15,7 @@ import { dayBar } from './day-bar';
 import './editor';
 import { Item, buildItems, statusText, toggleItem, when } from './items';
 import { ScheduleSource } from './source';
+import { isOutdated } from '../version';
 import { weekStyles, weekView } from './week-view';
 
 type View = 'today' | 'week' | 'all';
@@ -20,6 +23,8 @@ type View = 'today' | 'week' | 'all';
 export class SchedulerPlanner extends ScheduleSource {
   static properties = {
     narrow: { type: Boolean },
+    panel: { attribute: false },
+    fullscreen: { state: true },
     view: { state: true },
     search: { state: true },
     room: { state: true },
@@ -35,6 +40,9 @@ export class SchedulerPlanner extends ScheduleSource {
 
   /** Fourni par Home Assistant au panneau : écran étroit, barre latérale repliée. */
   declare narrow: boolean;
+  /** Fourni par Home Assistant au panneau ; contient la version installée. */
+  declare panel?: { config?: { version?: string } };
+  declare fullscreen: boolean;
   declare view: View;
   declare search: string;
   declare room: string;
@@ -53,6 +61,7 @@ export class SchedulerPlanner extends ScheduleSource {
   constructor() {
     super();
     this.narrow = false;
+    this.fullscreen = false;
     this.view = 'today';
     this.search = this.room = this.type = this.tag = this.error = '';
     this.sort = 'next';
@@ -72,6 +81,36 @@ export class SchedulerPlanner extends ScheduleSource {
 
   getCardSize() {
     return 12;
+  }
+
+  /** Dans une vue en sections, la carte prend toute la largeur. */
+  getGridOptions() {
+    return { columns: 'full' };
+  }
+
+  static getConfigElement() {
+    return document.createElement('scheduler-planner-full-editor');
+  }
+
+  static getStubConfig() {
+    return { view: 'today' };
+  }
+
+  private readonly onFullscreen = () => (this.fullscreen = document.fullscreenElement === this);
+
+  connectedCallback() {
+    super.connectedCallback();
+    document.addEventListener('fullscreenchange', this.onFullscreen);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    document.removeEventListener('fullscreenchange', this.onFullscreen);
+  }
+
+  private toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else this.requestFullscreen().catch(() => {});
   }
 
   private items(): Item[] {
@@ -258,9 +297,17 @@ export class SchedulerPlanner extends ScheduleSource {
           : nothing}
         <h1>${t('title')}</h1>
         <nav>${tab('today', mdiCalendarClock, t('today'))}${tab('week', mdiCalendarWeek, t('week'))}${tab('all', mdiFormatListBulleted, t('all'))}</nav>
+        ${document.fullscreenEnabled
+          ? html`<button class="btn" title=${t(this.fullscreen ? 'exitFullscreen' : 'fullscreen')} aria-label=${t(this.fullscreen ? 'exitFullscreen' : 'fullscreen')}
+              @click=${() => this.toggleFullscreen()}>${icon(this.fullscreen ? mdiFullscreenExit : mdiFullscreen)}</button>`
+          : nothing}
         <button class="btn primary new" aria-label=${t('new')} ?disabled=${!this.schedules} @click=${() => this.open(null)}>${icon(mdiPlus)}<span>${t('new')}</span></button>
       </header>
       <main>
+        ${isOutdated(this.panel?.config?.version)
+          ? html`<p class="update" role="alert">${t('outdated')}
+              <button class="btn primary" @click=${() => location.reload()}>${icon(mdiRefresh)} ${t('reload')}</button></p>`
+          : nothing}
         ${this.error ? html`<p class="alert" role="alert">${icon(mdiAlertCircle)} ${this.error}</p>` : nothing}
         ${this.failed
           ? html`<p class="alert" role="alert">${icon(mdiAlertCircle)} ${t('loadError')}</p>
@@ -286,6 +333,10 @@ export class SchedulerPlanner extends ScheduleSource {
     css`
       :host { display: block; background: var(--sp-bg); min-height: 100%; container-type: inline-size; }
       /* En panneau latéral, l'élément gère lui-même le défilement et les marges de sécurité du téléphone. */
+      /* Plein écran : l'élément défile lui-même. */
+      :host(:fullscreen) { overflow-y: auto; }
+      .update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sp-accent) 14%, var(--sp-card)); }
+      .update .btn { margin-left: auto; }
       :host([data-panel]) { height: 100vh; height: 100dvh; overflow-y: auto; padding-top: var(--safe-area-inset-top, 0px); padding-bottom: var(--safe-area-inset-bottom, 0px); }
       .shell { max-width: 1500px; margin: 0 auto; padding: 16px; }
       .menu { padding: 8px 10px; }

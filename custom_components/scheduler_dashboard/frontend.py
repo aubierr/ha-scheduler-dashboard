@@ -34,7 +34,11 @@ async def async_module_url(hass: HomeAssistant) -> str:
 
 
 async def async_register_panel(hass: HomeAssistant, module_url: str) -> None:
-    """Serve the script and add the panel to the sidebar."""
+    """Serve the script and add the panel to the sidebar.
+
+    The panel receives the installed version: an outdated page (mobile app, old tab) can then ask to reload.
+    """
+    integration = await async_get_integration(hass, DOMAIN)
     data = hass.data.setdefault(DOMAIN, {})
     if not data.get("static_registered"):
         # A static path can only be registered once per run.
@@ -57,7 +61,8 @@ async def async_register_panel(hass: HomeAssistant, module_url: str) -> None:
                 "module_url": module_url,
                 "embed_iframe": False,
                 "trust_external": False,
-            }
+            },
+            "version": str(integration.version),
         },
         update=True,
     )

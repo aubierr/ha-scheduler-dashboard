@@ -50,6 +50,7 @@ async def test_adds_panel_and_card(hass: HomeAssistant) -> None:
     # same URL for the panel and the card: the browser loads the module once
     assert await _our_resources(hass) == [custom["module_url"]]
     assert custom["module_url"].startswith(f"{MODULE_URL}?v=")
+    assert custom["module_url"].endswith(f"?v={panel.config['version']}")
 
 
 async def test_script_is_served(hass: HomeAssistant, hass_client) -> None:

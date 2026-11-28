@@ -1,6 +1,7 @@
 import { SchedulerPlanner } from './components/planner';
 import { SchedulerPlannerCard } from './components/card';
 import './components/card-editor';
+import './components/full-editor';
 import './strategy';
 
 declare global {
@@ -21,7 +22,7 @@ const cards = [
   {
     type: 'scheduler-planner',
     name: 'Scheduler Dashboard – full',
-    description: 'The whole dashboard (Today, Week, All). Best in a view of type Panel.',
+    description: 'The whole dashboard (Today, Week, All), full width, with a full-screen button.',
     documentationURL,
   },
 ];
