@@ -5,6 +5,8 @@
 Un tableau de bord Home Assistant complet pour gérer les plannings du
 [composant Scheduler](https://github.com/nielsfaber/scheduler-component).
 
+[![Ouvrir dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+
 > [!WARNING]
 > **Version précoce.** Elle n'a été testée qu'avec des données fictives, pas encore sur un vrai Home Assistant.
 > Sauvegarde ta configuration et fais tes essais sur un planning sans importance.
@@ -37,12 +39,24 @@ Un tableau de bord Home Assistant complet pour gérer les plannings du
 
 ## Installation
 
-### HACS (dépôt personnalisé)
+### Avec le Marketplace (recommandé)
 
-1. HACS → ⋮ → **Dépôts personnalisés**.
-2. Ajouter `https://github.com/aubierr/ha-scheduler-dashboard` avec le type **Tableau de bord**.
-3. Télécharger **Scheduler Dashboard**.
+Depuis Home Assistant 2026.11, le Marketplace intégré remplace HACS. Cliquer sur le bouton :
+
+[![Ouvrir dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+
+Ou l'ajouter à la main :
+
+1. **Paramètres → Marketplace → Ajouter depuis un lien** (*Add from link*).
+2. Saisir `https://github.com/aubierr/ha-scheduler-dashboard` et valider. Si un type est demandé, choisir **Tableau de bord**.
+3. Ouvrir **Scheduler Dashboard** et l'installer.
 4. Recharger la page du navigateur.
+
+L'ajout d'un dépôt par un lien demande de [connecter GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github) au Marketplace.
+Si les ressources des tableaux de bord sont gérées en YAML, ajouter la ligne affichée pendant l'installation.
+
+**Ancien Home Assistant avec HACS :** le même bouton ouvre HACS. À la main : HACS → ⋮ → **Dépôts personnalisés**,
+puis ajouter l'adresse ci-dessus avec le type **Tableau de bord**.
 
 ### Manuelle
 
@@ -55,6 +69,10 @@ Un tableau de bord Home Assistant complet pour gérer les plannings du
 ## Utilisation
 
 ### Comme tableau de bord dédié
+
+Ouvrir les tableaux de bord pour en ajouter un vide :
+
+[![Ouvrir vos tableaux de bord](https://my.home-assistant.io/badges/lovelace_dashboards.svg)](https://my.home-assistant.io/redirect/lovelace_dashboards/)
 
 Créer un tableau de bord vide, ouvrir l'éditeur de configuration brut et remplacer son contenu par :
 

@@ -3,11 +3,13 @@
 **English** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A full Home Assistant dashboard to manage the schedules of the
 [Scheduler component](https://github.com/nielsfaber/scheduler-component).
+
+[![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
 
 > [!WARNING]
 > **Early version.** It has only been tested with mock data, not yet on a real Home Assistant instance.
@@ -41,12 +43,24 @@ A full Home Assistant dashboard to manage the schedules of the
 
 ## Installation
 
-### HACS (custom repository)
+### With the Marketplace (recommended)
 
-1. HACS → ⋮ → **Custom repositories**.
-2. Add `https://github.com/aubierr/ha-scheduler-dashboard` with the type **Dashboard**.
-3. Download **Scheduler Dashboard**.
+Home Assistant 2026.11 or later has a built-in Marketplace, which replaces HACS. Click the button:
+
+[![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+
+Or add it by hand:
+
+1. **Settings → Marketplace → Add from link**.
+2. Enter `https://github.com/aubierr/ha-scheduler-dashboard` and select **Add**. If asked for a type, choose **Dashboard**.
+3. Open **Scheduler Dashboard** and install it.
 4. Reload the browser page.
+
+Adding a repository from a link requires [connecting GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github) to the Marketplace.
+If your dashboard resources are managed in YAML, add the resource line shown during installation.
+
+**Older Home Assistant with HACS:** the same button opens HACS. By hand: HACS → ⋮ → **Custom repositories**,
+then add the address above with the type **Dashboard**.
 
 ### Manual
 
@@ -59,6 +73,10 @@ A full Home Assistant dashboard to manage the schedules of the
 ## Usage
 
 ### As a dedicated dashboard
+
+Open your dashboards to add an empty one:
+
+[![Open your dashboards](https://my.home-assistant.io/badges/lovelace_dashboards.svg)](https://my.home-assistant.io/redirect/lovelace_dashboards/)
 
 Create an empty dashboard, open the raw configuration editor and replace its content with:
 

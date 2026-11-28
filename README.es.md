@@ -5,6 +5,8 @@
 Un panel completo de Home Assistant para gestionar las programaciones del
 [componente Scheduler](https://github.com/nielsfaber/scheduler-component).
 
+[![Abrir en el Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+
 > [!WARNING]
 > **Versión inicial.** Solo se ha probado con datos ficticios, todavía no en una instalación real de Home Assistant.
 > Haz una copia de seguridad y pruébalo con una programación que puedas perder.
@@ -31,12 +33,24 @@ Un panel completo de Home Assistant para gestionar las programaciones del
 
 ## Instalación
 
-### HACS (repositorio personalizado)
+### Con el Marketplace (recomendado)
 
-1. HACS → ⋮ → **Repositorios personalizados**.
-2. Añade `https://github.com/aubierr/ha-scheduler-dashboard` con el tipo **Panel** (*Dashboard*).
-3. Descarga **Scheduler Dashboard**.
+Desde Home Assistant 2026.11, el Marketplace integrado sustituye a HACS. Pulsa el botón:
+
+[![Abrir en el Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+
+O añádelo a mano:
+
+1. **Ajustes → Marketplace → Añadir desde un enlace** (*Add from link*).
+2. Introduce `https://github.com/aubierr/ha-scheduler-dashboard` y confirma. Si pide un tipo, elige **Panel** (*Dashboard*).
+3. Abre **Scheduler Dashboard** e instálalo.
 4. Recarga la página del navegador.
+
+Para añadir un repositorio desde un enlace hay que [conectar GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github) al Marketplace.
+Si los recursos se gestionan en YAML, añade la línea que se muestra durante la instalación.
+
+**Home Assistant anterior con HACS:** el mismo botón abre HACS. A mano: HACS → ⋮ → **Repositorios personalizados**,
+y añade la dirección anterior con el tipo **Panel** (*Dashboard*).
 
 ### Manual
 

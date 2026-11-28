@@ -5,6 +5,8 @@
 Ein vollständiges Home-Assistant-Dashboard zur Verwaltung der Zeitpläne der
 [Scheduler-Komponente](https://github.com/nielsfaber/scheduler-component).
 
+[![Im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+
 > [!WARNING]
 > **Frühe Version.** Sie wurde bisher nur mit Testdaten geprüft, noch nicht auf einer echten Home-Assistant-Instanz.
 > Sichere deine Konfiguration und probiere sie an einem entbehrlichen Zeitplan aus.
@@ -31,12 +33,24 @@ Ein vollständiges Home-Assistant-Dashboard zur Verwaltung der Zeitpläne der
 
 ## Installation
 
-### HACS (benutzerdefiniertes Repository)
+### Über den Marketplace (empfohlen)
 
-1. HACS → ⋮ → **Benutzerdefinierte Repositories**.
-2. `https://github.com/aubierr/ha-scheduler-dashboard` mit dem Typ **Dashboard** hinzufügen.
-3. **Scheduler Dashboard** herunterladen.
+Ab Home Assistant 2026.11 ersetzt der integrierte Marketplace HACS. Klicke auf den Button:
+
+[![Im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+
+Oder füge das Repository manuell hinzu:
+
+1. **Einstellungen → Marketplace → Über Link hinzufügen** (*Add from link*).
+2. `https://github.com/aubierr/ha-scheduler-dashboard` eingeben und bestätigen. Falls nach einem Typ gefragt wird, **Dashboard** wählen.
+3. **Scheduler Dashboard** öffnen und installieren.
 4. Browserseite neu laden.
+
+Dafür muss [GitHub mit dem Marketplace verbunden](https://www.home-assistant.io/integrations/marketplace/#connecting-github) werden.
+Werden Ressourcen in YAML verwaltet, die bei der Installation angezeigte Zeile hinzufügen.
+
+**Älteres Home Assistant mit HACS:** Derselbe Button öffnet HACS. Manuell: HACS → ⋮ → **Benutzerdefinierte Repositories**,
+dann die obige Adresse mit dem Typ **Dashboard** hinzufügen.
 
 ### Manuell
 
