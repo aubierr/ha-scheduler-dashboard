@@ -82,9 +82,9 @@ const devices: HassEntity[] = [
   entity('script.morning', 'Routine du matin'),
 ];
 
-const areas = { salon: { name: 'Salon' }, chambre: { name: 'Chambre' }, jardin: { name: 'Jardin' } };
+const areas = { sdb: { name: 'Salle de bain' }, salon: { name: 'Salon' }, chambre: { name: 'Chambre' }, jardin: { name: 'Jardin' } };
 const entities = {
-  'climate.living_room': { area_id: 'salon' }, 'light.living_room': { area_id: 'salon' },
+  'climate.living_room': { area_id: 'salon' }, 'light.living_room': { area_id: 'salon' }, 'select.bathroom_radiator': { area_id: 'sdb' },
   'cover.bedroom': { area_id: 'chambre' }, 'light.garden': { area_id: 'jardin' },
 };
 

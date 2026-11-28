@@ -77,7 +77,21 @@ Download `scheduler_dashboard.zip` from the [latest release](https://github.com/
 
 ## Usage
 
-Open **Schedules** in the sidebar. You can also use the interface as a card, preferably in a view of type *Panel*:
+Open **Schedules** in the sidebar to manage everything.
+
+On your dashboards, add the **compact card** (*Scheduler Dashboard – compact*, with a visual editor). It lists the
+schedules of a room, a tag or a device type, with the current mode, the day at a glance and on/off switches. Tap a
+schedule to edit it; the arrow opens the full panel. All settings are optional:
+
+```yaml
+type: custom:scheduler-planner-card
+area: living_room # area id
+tag: heating      # schedule tag
+domain: climate   # device type
+hide_disabled: true
+```
+
+The whole interface is also available as a card, preferably in a view of type *Panel*:
 
 ```yaml
 type: custom:scheduler-planner
@@ -105,7 +119,6 @@ strategy:
 
 ## Roadmap
 
-- Compact card
 - Detection of conflicting schedules
 
 ## Development

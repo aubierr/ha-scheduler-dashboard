@@ -32,4 +32,5 @@ export const es: Record<Key, string> = {
   d_light: 'Luces', d_climate: 'Climatización', d_cover: 'Persianas', d_switch: 'Enchufes e interruptores', d_fan: 'Ventiladores', d_water_heater: 'Calentador de agua', d_script: 'Scripts', d_scene: 'Escenas', d_input_boolean: 'Interruptores virtuales', d_media_player: 'Multimedia', d_vacuum: 'Aspiradoras', d_valve: 'Válvulas', d_humidifier: 'Humidificadores', d_input_number: 'Números', d_input_select: 'Listas', d_select: 'Selectores', d_other: 'Otros',
   unsupported: 'Las acciones de este dispositivo aún no son compatibles: las franjas existentes se conservan.',
   m_off: 'Apagado', m_heat: 'Calor', m_cool: 'Frío', m_heat_cool: 'Calor / frío', m_auto: 'Auto', m_dry: 'Deshumidificar', m_fan_only: 'Solo ventilador', m_comfort: 'Confort', m_comfort_1: 'Confort −1', m_comfort_2: 'Confort −2', m_eco: 'Eco', m_frost: 'Antihielo', m_away: 'Ausente',
+  openPanel: 'Abrir programaciones', cardTitle: 'Título', cardTitleHelp: 'Por defecto: nombre de la habitación, si no «Programaciones»', hideDisabled: 'Ocultar programaciones desactivadas',
 };

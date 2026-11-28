@@ -60,7 +60,20 @@ Fertig: **Zeitpläne** erscheint in der Seitenleiste, die Karte wird automatisch
 
 ## Verwendung
 
-Öffne **Zeitpläne** in der Seitenleiste. Auch als Karte nutzbar:
+Öffne **Zeitpläne** in der Seitenleiste, um alles zu verwalten.
+
+Für Dashboards gibt es die **kompakte Karte** (*Scheduler Dashboard – compact*, mit visuellem Editor): Zeitpläne eines
+Raums, Tags oder Gerätetyps mit aktuellem Modus, Tagesübersicht und Schaltern. Alle Einstellungen sind optional:
+
+```yaml
+type: custom:scheduler-planner-card
+area: living_room # Raum-ID
+tag: heating      # Tag
+domain: climate   # Gerätetyp
+hide_disabled: true
+```
+
+Die gesamte Oberfläche ist auch als Karte nutzbar:
 
 ```yaml
 type: custom:scheduler-planner

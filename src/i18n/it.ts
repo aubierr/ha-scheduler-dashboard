@@ -32,4 +32,5 @@ export const it: Record<Key, string> = {
   d_light: 'Luci', d_climate: 'Riscaldamento / clima', d_cover: 'Tapparelle', d_switch: 'Prese e interruttori', d_fan: 'Ventilatori', d_water_heater: 'Scaldabagno', d_script: 'Script', d_scene: 'Scene', d_input_boolean: 'Interruttori virtuali', d_media_player: 'Multimedia', d_vacuum: 'Aspirapolvere', d_valve: 'Valvole', d_humidifier: 'Umidificatori', d_input_number: 'Numeri', d_input_select: 'Elenchi', d_select: 'Selettori', d_other: 'Altro',
   unsupported: 'Le azioni di questo dispositivo non sono ancora supportate: le fasce esistenti vengono conservate.',
   m_off: 'Spento', m_heat: 'Riscaldamento', m_cool: 'Raffrescamento', m_heat_cool: 'Caldo / freddo', m_auto: 'Auto', m_dry: 'Deumidificazione', m_fan_only: 'Solo ventola', m_comfort: 'Comfort', m_comfort_1: 'Comfort −1', m_comfort_2: 'Comfort −2', m_eco: 'Eco', m_frost: 'Antigelo', m_away: 'Assente',
+  openPanel: 'Apri programmazioni', cardTitle: 'Titolo', cardTitleHelp: 'Predefinito: nome della stanza, altrimenti «Programmazioni»', hideDisabled: 'Nascondi programmazioni disattivate',
 };

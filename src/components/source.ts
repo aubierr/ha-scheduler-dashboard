@@ -1,0 +1,63 @@
+import { LitElement, PropertyDeclarations } from 'lit';
+import { fetchSchedules, subscribeSchedules } from '../api';
+import type { Hass, Schedule } from '../types';
+
+/** Lit les plannings du composant Scheduler et suit leurs changements. Base du tableau de bord et de la carte. */
+export class ScheduleSource extends LitElement {
+  static properties: PropertyDeclarations = {
+    hass: { attribute: false },
+    schedules: { state: true },
+    failed: { state: true },
+  };
+
+  declare hass?: Hass;
+  declare schedules: Schedule[] | null;
+  declare failed: boolean;
+
+  private unsubscribe?: Promise<() => unknown>;
+  private timer?: number;
+  private request = 0;
+
+  constructor() {
+    super();
+    this.schedules = null;
+    this.failed = false;
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    // L'heure courante fait avancer les plages « en cours » et le trait rouge.
+    this.timer = window.setInterval(() => this.requestUpdate(), 30_000);
+    if (this.hass) this.connect();
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    window.clearInterval(this.timer);
+    this.unsubscribe?.then((stop) => stop()).catch(() => {});
+    this.unsubscribe = undefined;
+  }
+
+  protected updated() {
+    if (this.hass && !this.unsubscribe && this.isConnected) this.connect();
+  }
+
+  private connect() {
+    if (this.unsubscribe || !this.hass) return;
+    this.unsubscribe = subscribeSchedules(this.hass, () => this.load());
+    this.unsubscribe.catch(() => (this.failed = true));
+    this.load();
+  }
+
+  protected async load() {
+    const request = ++this.request;
+    try {
+      const schedules = await fetchSchedules(this.hass!);
+      if (request !== this.request) return;
+      this.schedules = schedules;
+      this.failed = false;
+    } catch {
+      if (request === this.request) this.failed = true;
+    }
+  }
+}

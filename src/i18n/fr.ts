@@ -31,6 +31,7 @@ export const fr = {
   d_light: 'Lumières', d_climate: 'Chauffage / clim', d_cover: 'Volets', d_switch: 'Prises et interrupteurs', d_fan: 'Ventilateurs', d_water_heater: 'Chauffe-eau', d_script: 'Scripts', d_scene: 'Scènes', d_input_boolean: 'Interrupteurs virtuels', d_media_player: 'Multimédia', d_vacuum: 'Aspirateurs', d_valve: 'Vannes', d_humidifier: 'Humidificateurs', d_input_number: 'Nombres', d_input_select: 'Listes', d_select: 'Sélecteurs', d_other: 'Autres',
   unsupported: 'Les actions de cet appareil ne sont pas encore prises en charge : les plages existantes sont conservées.',
   m_off: 'Arrêt', m_heat: 'Chauffage', m_cool: 'Froid', m_heat_cool: 'Chaud / froid', m_auto: 'Auto', m_dry: 'Déshumidification', m_fan_only: 'Ventilation', m_comfort: 'Confort', m_comfort_1: 'Confort −1', m_comfort_2: 'Confort −2', m_eco: 'Éco', m_frost: 'Hors gel', m_away: 'Absent',
+  openPanel: 'Ouvrir les plannings', cardTitle: 'Titre', cardTitleHelp: 'Par défaut : nom de la pièce, sinon « Plannings »', hideDisabled: 'Masquer les plannings désactivés',
 };
 
 export type Key = keyof typeof fr;

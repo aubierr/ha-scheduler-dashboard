@@ -32,4 +32,5 @@ export const de: Record<Key, string> = {
   d_light: 'Beleuchtung', d_climate: 'Heizung / Klima', d_cover: 'Rollläden', d_switch: 'Steckdosen und Schalter', d_fan: 'Ventilatoren', d_water_heater: 'Warmwasserbereiter', d_script: 'Skripte', d_scene: 'Szenen', d_input_boolean: 'Virtuelle Schalter', d_media_player: 'Medien', d_vacuum: 'Staubsauger', d_valve: 'Ventile', d_humidifier: 'Luftbefeuchter', d_input_number: 'Zahlen', d_input_select: 'Auswahllisten', d_select: 'Auswahlfelder', d_other: 'Sonstige',
   unsupported: 'Aktionen für dieses Gerät werden noch nicht unterstützt: vorhandene Zeitfenster bleiben erhalten.',
   m_off: 'Aus', m_heat: 'Heizen', m_cool: 'Kühlen', m_heat_cool: 'Heizen / Kühlen', m_auto: 'Auto', m_dry: 'Entfeuchten', m_fan_only: 'Nur Lüfter', m_comfort: 'Komfort', m_comfort_1: 'Komfort −1', m_comfort_2: 'Komfort −2', m_eco: 'Eco', m_frost: 'Frostschutz', m_away: 'Abwesend',
+  openPanel: 'Zeitpläne öffnen', cardTitle: 'Titel', cardTitleHelp: 'Standard: Name des Raums, sonst „Zeitpläne“', hideDisabled: 'Deaktivierte Zeitpläne ausblenden',
 };

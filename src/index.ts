@@ -1,18 +1,32 @@
 import { SchedulerPlanner } from './components/planner';
+import { SchedulerPlannerCard } from './components/card';
+import './components/card-editor';
 import './strategy';
 
 declare global {
   interface Window {
-    customCards?: Array<{ type: string; name: string; description: string }>;
+    customCards?: Array<{ type: string; name: string; description: string; preview?: boolean; documentationURL?: string }>;
   }
 }
 
-window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'scheduler-planner'))
-  window.customCards.push({
-  type: 'scheduler-planner',
-  name: 'Scheduler Dashboard',
-  description: 'Dashboard to manage the schedules of the Scheduler component.',
-});
+const documentationURL = 'https://github.com/aubierr/ha-scheduler-dashboard#usage';
+const cards = [
+  {
+    type: 'scheduler-planner-card',
+    name: 'Scheduler Dashboard – compact',
+    description: 'Schedules of a room, tag or device type, with their current mode and switches.',
+    preview: true,
+    documentationURL,
+  },
+  {
+    type: 'scheduler-planner',
+    name: 'Scheduler Dashboard – full',
+    description: 'The whole dashboard (Today, Week, All). Best in a view of type Panel.',
+    documentationURL,
+  },
+];
 
-export { SchedulerPlanner };
+window.customCards = window.customCards || [];
+for (const card of cards) if (!window.customCards.some((c) => c.type === card.type)) window.customCards.push(card);
+
+export { SchedulerPlanner, SchedulerPlannerCard };

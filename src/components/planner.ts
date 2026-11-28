@@ -1,37 +1,25 @@
 import { mdiAlertCircle, mdiCalendarClock, mdiCalendarWeek, mdiFormatListBulleted, mdiMagnify, mdiMenu, mdiPlus } from '@mdi/js';
-import { LitElement, css, html, nothing } from 'lit';
-import { fetchSchedules, setEnabled, subscribeSchedules } from '../api';
+import { css, html, nothing } from 'lit';
 import { Key, Translate, languageOf, translator } from '../i18n';
 import { targetsOf } from '../model/actions';
 import { currentSlot, ranges, runsOn } from '../model/schedule';
-import { SunTimes, clock } from '../model/time';
-import { base } from '../styles';
-import type { Hass, Schedule } from '../types';
+import { SunTimes } from '../model/time';
+import { base, controls } from '../styles';
+import type { Schedule } from '../types';
 import {
-  actionLabel, domainLabel, domainStyle, friendly, icon, roomOf, scheduleDomain, scheduleName, sunTimes, toneColor, zonedMinutes, zonedNow,
+  actionLabel, domainLabel, domainStyle, friendly, icon, sunTimes, toneColor, zonedNow,
 } from '../view';
 import { dayBar } from './day-bar';
 import './editor';
+import { Item, buildItems, statusText, toggleItem, when } from './items';
+import { ScheduleSource } from './source';
 import { weekStyles, weekView } from './week-view';
 
 type View = 'today' | 'week' | 'all';
 
-interface Item {
-  schedule: Schedule;
-  name: string;
-  domain: string;
-  rooms: string[];
-  enabled: boolean;
-  state: string;
-  next: Date | null;
-  nextSlot: number | null;
-}
-
-export class SchedulerPlanner extends LitElement {
+export class SchedulerPlanner extends ScheduleSource {
   static properties = {
-    hass: { attribute: false },
     narrow: { type: Boolean },
-    schedules: { state: true },
     view: { state: true },
     search: { state: true },
     room: { state: true },
@@ -42,14 +30,11 @@ export class SchedulerPlanner extends LitElement {
     weekOffset: { state: true },
     weekDay: { state: true },
     showDisabled: { state: true },
-    failed: { state: true },
     error: { state: true },
   };
 
-  declare hass?: Hass;
   /** Fourni par Home Assistant au panneau : écran étroit, barre latérale repliée. */
   declare narrow: boolean;
-  declare schedules: Schedule[] | null;
   declare view: View;
   declare search: string;
   declare room: string;
@@ -58,7 +43,6 @@ export class SchedulerPlanner extends LitElement {
   declare sort: 'next' | 'name';
   /** undefined : fermé ; null : nouveau planning */
   declare editing: Schedule | null | undefined;
-  declare failed: boolean;
   declare weekOffset: number;
   /** undefined : choix automatique selon la largeur ; null : toute la semaine */
   declare weekDay: number | null | undefined;
@@ -66,18 +50,12 @@ export class SchedulerPlanner extends LitElement {
   private editingSlot = 0;
   declare error: string;
 
-  private unsubscribe?: Promise<() => unknown>;
-  private timer?: number;
-  private request = 0;
-
   constructor() {
     super();
     this.narrow = false;
-    this.schedules = null;
     this.view = 'today';
     this.search = this.room = this.type = this.tag = this.error = '';
     this.sort = 'next';
-    this.failed = false;
     this.weekOffset = 0;
     this.showDisabled = false;
   }
@@ -96,96 +74,20 @@ export class SchedulerPlanner extends LitElement {
     return 12;
   }
 
-  connectedCallback() {
-    super.connectedCallback();
-    this.timer = window.setInterval(() => this.requestUpdate(), 30_000);
-    if (this.hass) this.connect();
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback();
-    window.clearInterval(this.timer);
-    this.unsubscribe?.then((stop) => stop()).catch(() => {});
-    this.unsubscribe = undefined;
-  }
-
-  protected updated() {
-    if (this.hass && !this.unsubscribe && this.isConnected) this.connect();
-  }
-
-  private connect() {
-    if (this.unsubscribe || !this.hass) return;
-    this.unsubscribe = subscribeSchedules(this.hass, () => this.load());
-    this.unsubscribe.catch(() => (this.failed = true));
-    this.load();
-  }
-
-  private async load() {
-    const request = ++this.request;
-    try {
-      const schedules = await fetchSchedules(this.hass!);
-      if (request !== this.request) return;
-      this.schedules = schedules;
-      this.failed = false;
-    } catch {
-      if (request === this.request) this.failed = true;
-    }
-  }
-
   private items(): Item[] {
-    const hass = this.hass!;
-    return (this.schedules ?? []).map((schedule) => {
-      const state = hass.states[schedule.entity_id];
-      const next = state?.attributes.next_trigger ? new Date(state.attributes.next_trigger) : null;
-      const enabled = state ? state.state !== 'off' : schedule.enabled;
-      return {
-        schedule,
-        name: scheduleName(hass, schedule),
-        domain: scheduleDomain(schedule),
-        rooms: [...new Set(targetsOf(schedule.timeslots).map((e) => roomOf(hass, e)).filter((r): r is string => !!r))],
-        enabled,
-        state: state?.state ?? '',
-        next: enabled && next && !Number.isNaN(next.getTime()) ? next : null,
-        nextSlot: state?.attributes.next_slot ?? null,
-      };
-    });
+    return buildItems(this.hass!, this.schedules ?? []);
   }
 
   private when(date: Date, language: string): string {
-    const hass = this.hass!;
-    const time = clock(zonedMinutes(hass, date));
-    if (zonedNow(hass, date).toDateString() === zonedNow(hass).toDateString()) return time;
-    const day = date.toLocaleDateString(language, { weekday: 'short', timeZone: hass.config?.time_zone });
-    return `${day} ${time}`;
+    return when(this.hass!, date, language);
   }
 
   private status(item: Item, sun: SunTimes, t: Translate, language: string): string {
-    if (!item.enabled) return t('disabled');
-    if (item.state === 'unavailable') return t('unavailable');
-    if (item.state === 'completed') return t('completed');
-    const now = zonedNow(this.hass!);
-    const parts: string[] = [];
-    const current = runsOn(item.schedule, now)
-      ? currentSlot(item.schedule.timeslots, sun, now.getHours() * 60 + now.getMinutes())
-      : null;
-    if (current) parts.push(`${actionLabel(current.actions[0], t)} (${t('now').toLowerCase()})`);
-    const upcoming = item.nextSlot === null ? undefined : item.schedule.timeslots[item.nextSlot];
-    if (item.next && upcoming) {
-      const verb = actionLabel(upcoming.actions[0], t);
-      parts.push(`${current ? `${t('then')} ` : ''}${verb} · ${this.when(item.next, language)}`);
-    }
-    return parts.join(' · ') || t('nothing');
+    return statusText(this.hass!, item, sun, t, language);
   }
 
   private async toggle(item: Item, event: Event) {
-    const input = event.target as HTMLInputElement;
-    try {
-      await setEnabled(this.hass!, item.schedule.entity_id, input.checked);
-      this.error = '';
-    } catch (err) {
-      input.checked = item.enabled;
-      this.error = (err as Error)?.message ?? String(err);
-    }
+    this.error = await toggleItem(this.hass!, item, event);
   }
 
   private tile(item: Item, sun: SunTimes, t: Translate, language: string) {
@@ -379,6 +281,7 @@ export class SchedulerPlanner extends LitElement {
 
   static styles = [
     base,
+    controls,
     weekStyles,
     css`
       :host { display: block; background: var(--sp-bg); min-height: 100%; container-type: inline-size; }
@@ -412,19 +315,6 @@ export class SchedulerPlanner extends LitElement {
       .info h3 { margin: 0; font-size: 1rem; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
       .info p { margin: 2px 0 0; }
       .wide { grid-column: 1 / -1; }
-      .switch { position: relative; width: 44px; height: 26px; z-index: 1; }
-      .switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
-      .switch span { position: absolute; inset: 0; border-radius: 99px; background: #9aa4b266; pointer-events: none; transition: background 0.15s; }
-      .switch span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0005; transition: translate 0.15s; }
-      .switch input:checked + span { background: var(--sp-accent); }
-      .switch input:checked + span::after { translate: 18px; }
-      .switch input:focus-visible + span { outline: 2px solid var(--sp-accent); outline-offset: 2px; }
-      .bar { position: relative; height: 10px; margin: 2px 0 10px; border-radius: 99px; background: var(--sp-soft); }
-      .bar i { position: absolute; top: 0; bottom: 0; background: var(--c); }
-      .bar .seg { border-radius: 5px; box-shadow: inset 0 0 0 1px var(--sp-card); }
-      .bar .passive { background: color-mix(in srgb, var(--c) 28%, var(--sp-soft)); }
-      .bar .dot { width: 10px; border-radius: 50%; translate: -50%; }
-      .bar b { position: absolute; top: -4px; bottom: -4px; width: 2px; translate: -50%; border-radius: 2px; background: var(--sp-danger); }
       .chips { display: flex; flex-wrap: wrap; gap: 5px; }
       aside ol { list-style: none; margin: 0; padding: 6px; background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 18px; }
       aside li button { display: flex; gap: 12px; width: 100%; text-align: left; padding: 9px 10px; border-radius: 12px; }

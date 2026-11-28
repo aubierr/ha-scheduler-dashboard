@@ -60,7 +60,21 @@ Listo: **Programaciones** aparece en la barra lateral y la tarjeta se registra a
 
 ## Uso
 
-Abre **Programaciones** en la barra lateral. También puede usarse como tarjeta:
+Abre **Programaciones** en la barra lateral para gestionarlo todo.
+
+En los paneles, añade la **tarjeta compacta** (*Scheduler Dashboard – compact*, con editor visual): programaciones de una
+habitación, etiqueta o tipo de dispositivo, con el modo actual, el día de un vistazo e interruptores. Todos los ajustes
+son opcionales:
+
+```yaml
+type: custom:scheduler-planner-card
+area: living_room # id de la habitación
+tag: heating      # etiqueta
+domain: climate   # tipo de dispositivo
+hide_disabled: true
+```
+
+La interfaz completa también puede usarse como tarjeta:
 
 ```yaml
 type: custom:scheduler-planner

@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-11-28
+
+### Added
+
+- **Compact card** `custom:scheduler-planner-card` with a visual editor: the schedules of a room, tag or device type,
+  with the current mode, the day at a glance, on/off switches, editing, and a link to the full panel.
+
 ## [0.3.0] - 2026-11-28
 
 ### Added
@@ -28,6 +35,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - The card is added to the dashboard resources automatically.
 - Setup from *Devices & services*, integration icon, and tests against a real Home Assistant core.
 
+[0.4.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.4.0
 [0.3.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.3.0
 [0.2.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.2.0
 

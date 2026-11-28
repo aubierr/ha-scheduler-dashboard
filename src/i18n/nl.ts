@@ -32,4 +32,5 @@ export const nl: Record<Key, string> = {
   d_light: 'Verlichting', d_climate: 'Verwarming / klimaat', d_cover: 'Rolluiken', d_switch: 'Stopcontacten en schakelaars', d_fan: 'Ventilatoren', d_water_heater: 'Boiler', d_script: 'Scripts', d_scene: 'Scènes', d_input_boolean: 'Virtuele schakelaars', d_media_player: 'Media', d_vacuum: 'Stofzuigers', d_valve: 'Kleppen', d_humidifier: 'Luchtbevochtigers', d_input_number: 'Getallen', d_input_select: 'Keuzelijsten', d_select: 'Keuzeschakelaars', d_other: 'Overig',
   unsupported: 'Acties voor dit apparaat worden nog niet ondersteund: bestaande tijdvakken blijven behouden.',
   m_off: 'Uit', m_heat: 'Verwarmen', m_cool: 'Koelen', m_heat_cool: 'Verwarmen / koelen', m_auto: 'Auto', m_dry: 'Ontvochtigen', m_fan_only: 'Alleen ventilator', m_comfort: 'Comfort', m_comfort_1: 'Comfort −1', m_comfort_2: 'Comfort −2', m_eco: 'Eco', m_frost: 'Vorstbescherming', m_away: 'Afwezig',
+  openPanel: 'Schema’s openen', cardTitle: 'Titel', cardTitleHelp: 'Standaard: naam van de ruimte, anders „Schema’s”', hideDisabled: 'Uitgeschakelde schema’s verbergen',
 };

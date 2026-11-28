@@ -32,4 +32,5 @@ export const en: Record<Key, string> = {
   d_light: 'Lights', d_climate: 'Climate', d_cover: 'Covers', d_switch: 'Switches', d_fan: 'Fans', d_water_heater: 'Water heater', d_script: 'Scripts', d_scene: 'Scenes', d_input_boolean: 'Toggles', d_media_player: 'Media', d_vacuum: 'Vacuums', d_valve: 'Valves', d_humidifier: 'Humidifiers', d_input_number: 'Numbers', d_input_select: 'Selects', d_select: 'Selectors', d_other: 'Other',
   unsupported: 'Actions for this device are not supported yet: existing slots are kept.',
   m_off: 'Off', m_heat: 'Heat', m_cool: 'Cool', m_heat_cool: 'Heat / cool', m_auto: 'Auto', m_dry: 'Dry', m_fan_only: 'Fan only', m_comfort: 'Comfort', m_comfort_1: 'Comfort −1', m_comfort_2: 'Comfort −2', m_eco: 'Eco', m_frost: 'Frost protection', m_away: 'Away',
+  openPanel: 'Open schedules', cardTitle: 'Title', cardTitleHelp: 'Default: room name, otherwise “Schedules”', hideDisabled: 'Hide disabled schedules',
 };

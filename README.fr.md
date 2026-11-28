@@ -74,8 +74,22 @@ Télécharger `scheduler_dashboard.zip` depuis la [dernière release](https://gi
 
 ## Utilisation
 
-Ouvrir **Plannings** dans la barre latérale. L'interface est aussi disponible en carte, de préférence dans une vue de
-type *Panneau* :
+Ouvrir **Plannings** dans la barre latérale pour tout gérer.
+
+Sur tes tableaux de bord, ajoute la **carte compacte** (*Scheduler Dashboard – compact*, avec un éditeur visuel). Elle
+liste les plannings d'une pièce, d'un tag ou d'un type d'appareil, avec le mode en cours, la journée en un coup d'œil
+et les interrupteurs. Touche un planning pour le modifier ; la flèche ouvre le panneau complet. Tous les réglages sont
+facultatifs :
+
+```yaml
+type: custom:scheduler-planner-card
+area: living_room # identifiant de la pièce
+tag: heating      # tag des plannings
+domain: climate   # type d'appareil
+hide_disabled: true
+```
+
+L'interface complète est aussi disponible en carte, de préférence dans une vue de type *Panneau* :
 
 ```yaml
 type: custom:scheduler-planner
@@ -103,7 +117,6 @@ strategy:
 
 ## Prévu ensuite
 
-- Carte compacte
 - Détection des plannings contradictoires
 
 ## Développement

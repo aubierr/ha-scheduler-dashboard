@@ -48,9 +48,14 @@ export const friendly = (hass: Hass, entityId: string) =>
 export const scheduleName = (hass: Hass, s: Schedule) =>
   s.name || targetsOf(s.timeslots).map((e) => friendly(hass, e)).join(', ') || s.entity_id;
 
-export function roomOf(hass: Hass, entityId: string): string | null {
+/** Pièce de l'entité, sinon celle de son appareil. */
+export function areaOf(hass: Hass, entityId: string): string | null {
   const entry = hass.entities?.[entityId];
-  const areaId = entry?.area_id ?? (entry?.device_id ? hass.devices?.[entry.device_id]?.area_id : null);
+  return entry?.area_id ?? (entry?.device_id ? hass.devices?.[entry.device_id]?.area_id : null) ?? null;
+}
+
+export function roomOf(hass: Hass, entityId: string): string | null {
+  const areaId = areaOf(hass, entityId);
   return areaId ? (hass.areas?.[areaId]?.name ?? null) : null;
 }
 
