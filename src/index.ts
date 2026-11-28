@@ -8,7 +8,8 @@ declare global {
 }
 
 window.customCards = window.customCards || [];
-window.customCards.push({
+if (!window.customCards.some((c) => c.type === 'scheduler-planner'))
+  window.customCards.push({
   type: 'scheduler-planner',
   name: 'Scheduler Dashboard',
   description: 'Dashboard to manage the schedules of the Scheduler component.',

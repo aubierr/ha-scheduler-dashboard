@@ -1,6 +1,6 @@
 name: Release
 
-# Pousser une étiquette vX.Y.Z publie la release avec le fichier compilé.
+# Pousser une étiquette vX.Y.Z publie la release avec le zip de l'intégration.
 on:
   push:
     tags: ['v*']
@@ -18,15 +18,19 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Check that the tag matches package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Check that the tag matches package.json and manifest.json
+        run: |
+          test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+          test "v$(jq -r .version custom_components/scheduler_dashboard/manifest.json)" = "$GITHUB_REF_NAME"
       - run: npm test
       - run: npm run build
+      - name: Build the zip
+        run: (cd custom_components/scheduler_dashboard && zip -r ../../scheduler_dashboard.zip . -x '*__pycache__*')
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           flags=""
           case "$GITHUB_REF_NAME" in *-*) flags="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" dist/ha-scheduler-dashboard.js \
+          gh release create "$GITHUB_REF_NAME" scheduler_dashboard.zip \
             --title "$GITHUB_REF_NAME" --generate-notes $flags

@@ -1,5 +1,7 @@
 node_modules/
 .claude/
+__pycache__/
+.pytest_cache/
 *.log
 .env
 .DS_Store

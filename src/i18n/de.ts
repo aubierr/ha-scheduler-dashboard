@@ -2,6 +2,7 @@ import type { Key } from './fr';
 
 export const de: Record<Key, string> = {
   title: 'Zeitpläne', today: 'Heute', week: 'Woche', wholeWeek: 'Ganze Woche', thisWeek: 'Diese Woche', previousWeek: 'Vorherige Woche', nextWeek: 'Nächste Woche', showDisabled: 'Deaktivierte anzeigen', emptyDay: 'Nichts geplant.', sunApprox: 'Sonnenabhängige Zeiten sind Näherungswerte: Sie basieren auf dem nächsten bekannten Sonnenauf- und -untergang.', all: 'Alle Zeitpläne', new: 'Neuer Zeitplan',
+  menu: 'Menü',
   search: 'Suchen', room: 'Raum', type: 'Typ', tag: 'Tag', anyRoom: 'Alle Räume', anyType: 'Alle Typen', anyTag: 'Alle Tags',
   sort: 'Sortieren', sortNext: 'Nächste Ausführung', sortName: 'Name',
   statEnabled: 'aktiviert', statRunning: 'laufende Zeitfenster', statNext: 'nächste Ausführung',

@@ -2,6 +2,7 @@ import type { Key } from './fr';
 
 export const en: Record<Key, string> = {
   title: 'Schedules', today: 'Today', week: 'Week', wholeWeek: 'Whole week', thisWeek: 'This week', previousWeek: 'Previous week', nextWeek: 'Next week', showDisabled: 'Show disabled', emptyDay: 'Nothing planned.', sunApprox: 'Sun-based times are approximate: they use the next known sunrise and sunset.', all: 'All schedules', new: 'New schedule',
+  menu: 'Menu',
   search: 'Search', room: 'Room', type: 'Type', tag: 'Tag', anyRoom: 'All rooms', anyType: 'All types', anyTag: 'All tags',
   sort: 'Sort', sortNext: 'Next trigger', sortName: 'Name',
   statEnabled: 'enabled', statRunning: 'running slots', statNext: 'next trigger',

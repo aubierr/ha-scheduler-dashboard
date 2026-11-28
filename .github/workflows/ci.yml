@@ -2,14 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  frontend:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -20,3 +19,26 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Check that the committed frontend file is up to date
+        run: git diff --exit-code -- custom_components/scheduler_dashboard/frontend
+
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Install a real Home Assistant core
+        run: |
+          pip install pytest-homeassistant-custom-component
+          # The frontend package is not a dependency of the core: install the version it expects.
+          constraints=$(python -c "import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / 'package_constraints.txt')")
+          pip install home-assistant-frontend -c "$constraints"
+      - run: pytest -v
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: home-assistant/actions/hassfest@master

@@ -2,6 +2,7 @@ import type { Key } from './fr';
 
 export const it: Record<Key, string> = {
   title: 'Programmazioni', today: 'Oggi', week: 'Settimana', wholeWeek: 'Tutta la settimana', thisWeek: 'Questa settimana', previousWeek: 'Settimana precedente', nextWeek: 'Settimana successiva', showDisabled: 'Mostra disattivate', emptyDay: 'Niente in programma.', sunApprox: 'Gli orari legati al sole sono approssimativi: sono calcolati con la prossima alba e il prossimo tramonto noti.', all: 'Tutte le programmazioni', new: 'Nuova programmazione',
+  menu: 'Menu',
   search: 'Cerca', room: 'Stanza', type: 'Tipo', tag: 'Etichetta', anyRoom: 'Tutte le stanze', anyType: 'Tutti i tipi', anyTag: 'Tutte le etichette',
   sort: 'Ordina', sortNext: 'Prossima esecuzione', sortName: 'Nome',
   statEnabled: 'attive', statRunning: 'fasce in corso', statNext: 'prossima esecuzione',

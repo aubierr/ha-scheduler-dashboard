@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scheduler Dashboard",
+        "description": "Het schemapaneel aan de zijbalk toevoegen."
+      }
+    },
+    "abort": {
+      "scheduler_missing": "De Scheduler-component is niet geïnstalleerd of ingesteld. Installeer deze, voeg hem toe bij Apparaten en diensten en probeer opnieuw."
+    }
+  }
+}

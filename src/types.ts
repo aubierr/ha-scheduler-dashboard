@@ -58,6 +58,7 @@ export interface HassEntity {
 export interface Hass {
   states: Record<string, HassEntity>;
   language?: string;
+  dockedSidebar?: string;
   locale?: { language: string };
   config?: { time_zone?: string };
   entities?: Record<string, { area_id?: string | null; device_id?: string | null }>;

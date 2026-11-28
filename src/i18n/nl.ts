@@ -2,6 +2,7 @@ import type { Key } from './fr';
 
 export const nl: Record<Key, string> = {
   title: 'Schema’s', today: 'Vandaag', week: 'Week', wholeWeek: 'Hele week', thisWeek: 'Deze week', previousWeek: 'Vorige week', nextWeek: 'Volgende week', showDisabled: 'Uitgeschakelde tonen', emptyDay: 'Niets gepland.', sunApprox: 'Tijden op basis van de zon zijn bij benadering: ze gebruiken de eerstvolgende bekende zonsopkomst en zonsondergang.', all: 'Alle schema’s', new: 'Nieuw schema',
+  menu: 'Menu',
   search: 'Zoeken', room: 'Ruimte', type: 'Type', tag: 'Label', anyRoom: 'Alle ruimtes', anyType: 'Alle types', anyTag: 'Alle labels',
   sort: 'Sorteren', sortNext: 'Volgende uitvoering', sortName: 'Naam',
   statEnabled: 'ingeschakeld', statRunning: 'actieve tijdvakken', statNext: 'volgende uitvoering',

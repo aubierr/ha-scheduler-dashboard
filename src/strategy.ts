@@ -17,4 +17,5 @@ class SchedulerPlannerStrategy extends HTMLElement {
   }
 }
 
-customElements.define('ll-strategy-dashboard-scheduler-planner', SchedulerPlannerStrategy);
+if (!customElements.get('ll-strategy-dashboard-scheduler-planner'))
+  customElements.define('ll-strategy-dashboard-scheduler-planner', SchedulerPlannerStrategy);

@@ -556,4 +556,4 @@ export class SchedulerPlannerEditor extends LitElement {
   }
 }
 
-customElements.define('scheduler-planner-editor', SchedulerPlannerEditor);
+if (!customElements.get('scheduler-planner-editor')) customElements.define('scheduler-planner-editor', SchedulerPlannerEditor);

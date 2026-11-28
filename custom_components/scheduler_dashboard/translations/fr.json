@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scheduler Dashboard",
+        "description": "Ajouter le panneau des plannings dans la barre latérale."
+      }
+    },
+    "abort": {
+      "scheduler_missing": "Le composant Scheduler n’est pas installé ou pas configuré. Installez-le, ajoutez-le dans Appareils et services, puis réessayez."
+    }
+  }
+}

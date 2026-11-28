@@ -2,7 +2,12 @@ import '../src/index';
 import type { SchedulerPlanner } from '../src/components/planner';
 import { createMockHass } from './mock-hass';
 
-const planner = document.querySelector('scheduler-planner') as SchedulerPlanner;
+if (new URLSearchParams(location.search).has('panel')) {
+  const panelElement = document.createElement('scheduler-planner-panel') as SchedulerPlanner;
+  panelElement.narrow = window.innerWidth < 870;
+  document.querySelector('scheduler-planner')!.replaceWith(panelElement);
+}
+const planner = document.querySelector('scheduler-planner, scheduler-planner-panel') as SchedulerPlanner;
 const logBox = document.querySelector('#log')!;
 const params = new URLSearchParams(location.search);
 

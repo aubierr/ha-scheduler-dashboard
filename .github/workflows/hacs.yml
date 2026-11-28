@@ -13,6 +13,7 @@ jobs:
   hacs:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
       - uses: hacs/action@main
         with:
-          category: plugin
+          category: integration

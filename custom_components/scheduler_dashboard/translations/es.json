@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scheduler Dashboard",
+        "description": "Añadir el panel de programaciones a la barra lateral."
+      }
+    },
+    "abort": {
+      "scheduler_missing": "El componente Scheduler no está instalado o configurado. Instálalo, añádelo en Dispositivos y servicios y vuelve a intentarlo."
+    }
+  }
+}

@@ -740,6 +740,7 @@ var yt = (e) => e.callWS({ type: "scheduler" }), bt = (e, t) => e.connection.sub
 	sunApprox: "Sonnenabhängige Zeiten sind Näherungswerte: Sie basieren auf dem nächsten bekannten Sonnenauf- und -untergang.",
 	all: "Alle Zeitpläne",
 	new: "Neuer Zeitplan",
+	menu: "Menü",
 	search: "Suchen",
 	room: "Raum",
 	type: "Typ",
@@ -878,6 +879,7 @@ var yt = (e) => e.callWS({ type: "scheduler" }), bt = (e, t) => e.connection.sub
 	sunApprox: "Sun-based times are approximate: they use the next known sunrise and sunset.",
 	all: "All schedules",
 	new: "New schedule",
+	menu: "Menu",
 	search: "Search",
 	room: "Room",
 	type: "Type",
@@ -1018,6 +1020,7 @@ var yt = (e) => e.callWS({ type: "scheduler" }), bt = (e, t) => e.connection.sub
 		sunApprox: "Les heures liées au soleil sont approximatives : elles sont calculées avec le prochain lever et coucher connus.",
 		all: "Tous les plannings",
 		new: "Nouveau planning",
+		menu: "Menu",
 		search: "Rechercher",
 		room: "Pièce",
 		type: "Type",
@@ -1158,6 +1161,7 @@ var yt = (e) => e.callWS({ type: "scheduler" }), bt = (e, t) => e.connection.sub
 		sunApprox: "Las horas basadas en el sol son aproximadas: se calculan con el próximo amanecer y atardecer conocidos.",
 		all: "Todas las programaciones",
 		new: "Nueva programación",
+		menu: "Menú",
 		search: "Buscar",
 		room: "Estancia",
 		type: "Tipo",
@@ -1297,6 +1301,7 @@ var yt = (e) => e.callWS({ type: "scheduler" }), bt = (e, t) => e.connection.sub
 		sunApprox: "Gli orari legati al sole sono approssimativi: sono calcolati con la prossima alba e il prossimo tramonto noti.",
 		all: "Tutte le programmazioni",
 		new: "Nuova programmazione",
+		menu: "Menu",
 		search: "Cerca",
 		room: "Stanza",
 		type: "Tipo",
@@ -1436,6 +1441,7 @@ var yt = (e) => e.callWS({ type: "scheduler" }), bt = (e, t) => e.connection.sub
 		sunApprox: "Tijden op basis van de zon zijn bij benadering: ze gebruiken de eerstvolgende bekende zonsopkomst en zonsondergang.",
 		all: "Alle schema’s",
 		new: "Nieuw schema",
+		menu: "Menu",
 		search: "Zoeken",
 		room: "Ruimte",
 		type: "Type",
@@ -2350,7 +2356,7 @@ var en = h`
     </dialog>`;
 	}
 };
-customElements.define("scheduler-planner-editor", nn);
+customElements.get("scheduler-planner-editor") || customElements.define("scheduler-planner-editor", nn);
 // src/model/week.ts
 function rn(e, t = 0) {
 	let n = new Date(e.getFullYear(), e.getMonth(), e.getDate(), 12);
@@ -2498,6 +2504,7 @@ var ln = h`
 `, un = class extends A {
 	static properties = {
 		hass: { attribute: !1 },
+		narrow: { type: Boolean },
 		schedules: { state: !0 },
 		view: { state: !0 },
 		search: { state: !0 },
@@ -2517,7 +2524,7 @@ var ln = h`
 	timer;
 	request = 0;
 	constructor() {
-		super(), this.schedules = null, this.view = "today", this.search = this.room = this.type = this.tag = this.error = "", this.sort = "next", this.failed = !1, this.weekOffset = 0, this.showDisabled = !1;
+		super(), this.narrow = !1, this.schedules = null, this.view = "today", this.search = this.room = this.type = this.tag = this.error = "", this.sort = "next", this.failed = !1, this.weekOffset = 0, this.showDisabled = !1;
 	}
 	open(e, t = 0) {
 		this.editingSlot = t, this.editing = e;
@@ -2724,6 +2731,11 @@ var ln = h`
       </button>`;
 		return w`<div class="shell">
       <header>
+        ${this.hasAttribute("data-panel") && (this.narrow || this.hass.dockedSidebar === "always_hidden") ? w`<button class="btn menu" aria-label=${t("menu")}
+              @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", {
+			bubbles: !0,
+			composed: !0
+		}))}>${K("M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z")}</button>` : E}
         <h1>${t("title")}</h1>
         <nav>${a("today", "M15,13H16.5V15.82L18.94,17.23L18.19,18.53L15,16.69V13M19,8H5V19H9.67C9.24,18.09 9,17.07 9,16A7,7 0 0,1 16,9C17.07,9 18.09,9.24 19,9.67V8M5,21C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V11.1C22.24,12.36 23,14.09 23,16A7,7 0 0,1 16,23C14.09,23 12.36,22.24 11.1,21H5M16,11.15A4.85,4.85 0 0,0 11.15,16C11.15,18.68 13.32,20.85 16,20.85A4.85,4.85 0 0,0 20.85,16C20.85,13.32 18.68,11.15 16,11.15Z", t("today"))}${a("week", "M6 1H8V3H16V1H18V3H19C20.11 3 21 3.9 21 5V19C21 20.11 20.11 21 19 21H5C3.89 21 3 20.1 3 19V5C3 3.89 3.89 3 5 3H6V1M5 8V19H19V8H5M7 10H17V12H7V10Z", t("week"))}${a("all", "M7,5H21V7H7V5M7,13V11H21V13H7M4,4.5A1.5,1.5 0 0,1 5.5,6A1.5,1.5 0 0,1 4,7.5A1.5,1.5 0 0,1 2.5,6A1.5,1.5 0 0,1 4,4.5M4,10.5A1.5,1.5 0 0,1 5.5,12A1.5,1.5 0 0,1 4,13.5A1.5,1.5 0 0,1 2.5,12A1.5,1.5 0 0,1 4,10.5M7,19V17H21V19H7M4,16.5A1.5,1.5 0 0,1 5.5,18A1.5,1.5 0 0,1 4,19.5A1.5,1.5 0 0,1 2.5,18A1.5,1.5 0 0,1 4,16.5Z", t("all"))}</nav>
         <button class="btn primary new" aria-label=${t("new")} ?disabled=${!this.schedules} @click=${() => this.open(null)}>${K(l)}<span>${t("new")}</span></button>
@@ -2741,7 +2753,10 @@ var ln = h`
 		ln,
 		h`
       :host { display: block; background: var(--sp-bg); min-height: 100%; container-type: inline-size; }
+      /* En panneau latéral, l'élément gère lui-même le défilement et les marges de sécurité du téléphone. */
+      :host([data-panel]) { height: 100vh; height: 100dvh; overflow-y: auto; padding-top: var(--safe-area-inset-top, 0px); padding-bottom: var(--safe-area-inset-bottom, 0px); }
       .shell { max-width: 1500px; margin: 0 auto; padding: 16px; }
+      .menu { padding: 8px 10px; }
       header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
       h1 { margin: 0; font-size: 1.6rem; font-weight: 600; margin-right: auto; }
       h2 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
@@ -2809,9 +2824,15 @@ var ln = h`
     `
 	];
 };
-customElements.define("scheduler-planner", un);
+customElements.get("scheduler-planner") || customElements.define("scheduler-planner", un);
+var dn = class extends un {
+	connectedCallback() {
+		this.setAttribute("data-panel", ""), super.connectedCallback();
+	}
+};
+customElements.get("scheduler-planner-panel") || customElements.define("scheduler-planner-panel", dn);
 // src/strategy.ts
-var dn = class extends HTMLElement {
+var fn = class extends HTMLElement {
 	static async generate(e, t) {
 		let n = e.title ?? jt(t?.language ?? "en")("title");
 		return {
@@ -2826,7 +2847,7 @@ var dn = class extends HTMLElement {
 		};
 	}
 };
-customElements.define("ll-strategy-dashboard-scheduler-planner", dn), window.customCards = window.customCards || [], window.customCards.push({
+customElements.get("ll-strategy-dashboard-scheduler-planner") || customElements.define("ll-strategy-dashboard-scheduler-planner", fn), window.customCards = window.customCards || [], window.customCards.some((e) => e.type === "scheduler-planner") || window.customCards.push({
 	type: "scheduler-planner",
 	name: "Scheduler Dashboard",
 	description: "Dashboard to manage the schedules of the Scheduler component."

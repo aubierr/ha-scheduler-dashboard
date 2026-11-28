@@ -1,4 +1,4 @@
-import { mdiAlertCircle, mdiCalendarClock, mdiCalendarWeek, mdiFormatListBulleted, mdiMagnify, mdiPlus } from '@mdi/js';
+import { mdiAlertCircle, mdiCalendarClock, mdiCalendarWeek, mdiFormatListBulleted, mdiMagnify, mdiMenu, mdiPlus } from '@mdi/js';
 import { LitElement, css, html, nothing } from 'lit';
 import { fetchSchedules, setEnabled, subscribeSchedules } from '../api';
 import { Key, Translate, languageOf, translator } from '../i18n';
@@ -30,6 +30,7 @@ interface Item {
 export class SchedulerPlanner extends LitElement {
   static properties = {
     hass: { attribute: false },
+    narrow: { type: Boolean },
     schedules: { state: true },
     view: { state: true },
     search: { state: true },
@@ -46,6 +47,8 @@ export class SchedulerPlanner extends LitElement {
   };
 
   declare hass?: Hass;
+  /** Fourni par Home Assistant au panneau : écran étroit, barre latérale repliée. */
+  declare narrow: boolean;
   declare schedules: Schedule[] | null;
   declare view: View;
   declare search: string;
@@ -69,6 +72,7 @@ export class SchedulerPlanner extends LitElement {
 
   constructor() {
     super();
+    this.narrow = false;
     this.schedules = null;
     this.view = 'today';
     this.search = this.room = this.type = this.tag = this.error = '';
@@ -346,6 +350,10 @@ export class SchedulerPlanner extends LitElement {
       </button>`;
     return html`<div class="shell">
       <header>
+        ${this.hasAttribute('data-panel') && (this.narrow || this.hass.dockedSidebar === 'always_hidden')
+          ? html`<button class="btn menu" aria-label=${t('menu')}
+              @click=${() => this.dispatchEvent(new Event('hass-toggle-menu', { bubbles: true, composed: true }))}>${icon(mdiMenu)}</button>`
+          : nothing}
         <h1>${t('title')}</h1>
         <nav>${tab('today', mdiCalendarClock, t('today'))}${tab('week', mdiCalendarWeek, t('week'))}${tab('all', mdiFormatListBulleted, t('all'))}</nav>
         <button class="btn primary new" aria-label=${t('new')} ?disabled=${!this.schedules} @click=${() => this.open(null)}>${icon(mdiPlus)}<span>${t('new')}</span></button>
@@ -374,7 +382,10 @@ export class SchedulerPlanner extends LitElement {
     weekStyles,
     css`
       :host { display: block; background: var(--sp-bg); min-height: 100%; container-type: inline-size; }
+      /* En panneau latéral, l'élément gère lui-même le défilement et les marges de sécurité du téléphone. */
+      :host([data-panel]) { height: 100vh; height: 100dvh; overflow-y: auto; padding-top: var(--safe-area-inset-top, 0px); padding-bottom: var(--safe-area-inset-bottom, 0px); }
       .shell { max-width: 1500px; margin: 0 auto; padding: 16px; }
+      .menu { padding: 8px 10px; }
       header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
       h1 { margin: 0; font-size: 1.6rem; font-weight: 600; margin-right: auto; }
       h2 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
@@ -443,4 +454,15 @@ export class SchedulerPlanner extends LitElement {
   ];
 }
 
-customElements.define('scheduler-planner', SchedulerPlanner);
+// Le script peut être chargé deux fois (ancienne ressource restée en place) : on ne redéfinit rien.
+if (!customElements.get('scheduler-planner')) customElements.define('scheduler-planner', SchedulerPlanner);
+
+/** Même interface, affichée comme panneau de la barre latérale. */
+class SchedulerPlannerPanel extends SchedulerPlanner {
+  connectedCallback() {
+    this.setAttribute('data-panel', '');
+    super.connectedCallback();
+  }
+}
+
+if (!customElements.get('scheduler-planner-panel')) customElements.define('scheduler-planner-panel', SchedulerPlannerPanel);

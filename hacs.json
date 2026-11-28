@@ -1,5 +1,7 @@
 {
   "name": "Scheduler Dashboard",
-  "filename": "ha-scheduler-dashboard.js",
-  "render_readme": true
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "scheduler_dashboard.zip",
+  "homeassistant": "2025.1.0"
 }

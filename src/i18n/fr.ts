@@ -1,6 +1,7 @@
 /** Langue de référence : ses clés définissent celles de toutes les autres. */
 export const fr = {
   title: 'Plannings', today: "Aujourd'hui", week: 'Semaine', wholeWeek: 'Toute la semaine', thisWeek: 'Cette semaine', previousWeek: 'Semaine précédente', nextWeek: 'Semaine suivante', showDisabled: 'Afficher les désactivés', emptyDay: 'Rien de prévu.', sunApprox: "Les heures liées au soleil sont approximatives : elles sont calculées avec le prochain lever et coucher connus.", all: 'Tous les plannings', new: 'Nouveau planning',
+  menu: 'Menu',
   search: 'Rechercher', room: 'Pièce', type: 'Type', tag: 'Tag', anyRoom: 'Toutes les pièces', anyType: 'Tous les types', anyTag: 'Tous les tags',
   sort: 'Trier', sortNext: 'Prochain déclenchement', sortName: 'Nom',
   statEnabled: 'activés', statRunning: 'plages en cours', statNext: 'prochain déclenchement',

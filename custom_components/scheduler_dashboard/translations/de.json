@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scheduler Dashboard",
+        "description": "Das Zeitplan-Panel zur Seitenleiste hinzufügen."
+      }
+    },
+    "abort": {
+      "scheduler_missing": "Die Scheduler-Komponente ist nicht installiert oder nicht eingerichtet. Installiere sie, füge sie unter Geräte & Dienste hinzu und versuche es erneut."
+    }
+  }
+}

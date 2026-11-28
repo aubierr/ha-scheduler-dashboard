@@ -1,0 +1,15 @@
+{
+  "domain": "scheduler_dashboard",
+  "name": "Scheduler Dashboard",
+  "after_dependencies": ["scheduler"],
+  "codeowners": ["@aubierr"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "lovelace", "panel_custom"],
+  "documentation": "https://github.com/aubierr/ha-scheduler-dashboard",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/aubierr/ha-scheduler-dashboard/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.2.0"
+}
