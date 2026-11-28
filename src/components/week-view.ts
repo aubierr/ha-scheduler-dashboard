@@ -6,6 +6,7 @@ import { SunTimes, clock, isoDate, parseTime } from '../model/time';
 import { planWeek, weekDates } from '../model/week';
 import type { Schedule, Slot } from '../types';
 import { actionLabel, domainStyle, icon, isPassive, toneStyle } from '../view';
+import type { Live } from './items';
 import { percent } from './day-bar';
 
 export interface WeekItem {
@@ -13,6 +14,9 @@ export interface WeekItem {
   name: string;
   domain: string;
   enabled: boolean;
+  /** pièce ou tag, pour regrouper les lignes */
+  group?: string;
+  live?: Live;
 }
 
 export interface WeekOptions {
@@ -34,10 +38,11 @@ export interface WeekOptions {
 
 const usesSun = (slot: Slot) => [slot.start, slot.stop].some((v) => !!v && parseTime(v).type === 'sun');
 
-function lane(item: WeekItem, o: WeekOptions) {
+function lane(item: WeekItem, o: WeekOptions, isToday = false) {
   const { path, color } = domainStyle(item.domain);
   const slots = item.schedule.timeslots;
-  return html`<div class="lane ${item.enabled ? '' : 'off'}" style="--c:${item.enabled ? color : '#8a94a3'}">
+  const live = isToday ? item.live : null;
+  return html`<div class="lane ${item.enabled ? '' : 'off'} ${live ?? ''}" title=${live === 'blocked' ? o.t('liveBlocked') : ''} style="--c:${item.enabled ? color : '#8a94a3'}">
     <button class="lane-name" title=${item.enabled ? item.name : `${item.name} (${o.t('disabled')})`} @click=${() => o.onOpen(item.schedule)}>
       ${icon(path)}<span>${item.name}</span>
     </button>
@@ -62,13 +67,28 @@ function lane(item: WeekItem, o: WeekOptions) {
   </div>`;
 }
 
+/** Lignes du jour avec un intertitre à chaque changement de pièce. */
+function grouped(items: WeekItem[], o: WeekOptions, isToday: boolean) {
+  let last: string | undefined;
+  return items.map((i) => {
+    const group = (i.group ?? '').toLocaleLowerCase();
+    const head = group !== last ? html`<h3 class="lane-group">${i.group || o.t('noRoom')}</h3>` : nothing;
+    last = group;
+    return [head, lane(i, o, isToday)];
+  });
+}
+
 export function weekView(o: WeekOptions) {
   const dates = weekDates(o.now, o.offset);
   const today = isoDate(o.now);
   const minute = o.now.getHours() * 60 + o.now.getMinutes();
   const visible = o.items
     .filter((i) => o.showDisabled || i.enabled)
-    .sort((a, b) => a.domain.localeCompare(b.domain) || a.name.localeCompare(b.name));
+    .sort((a, b) => {
+      const ga = (a.group ?? '').toLocaleLowerCase();
+      const gb = (b.group ?? '').toLocaleLowerCase();
+      return (ga === gb ? 0 : ga === '' ? 1 : gb === '' ? -1 : ga.localeCompare(gb)) || a.name.localeCompare(b.name);
+    });
   const planned = planWeek(visible, dates);
   const short = (date: Date) => date.toLocaleDateString(o.language, { day: 'numeric', month: 'short' });
   const shown = planned.map((d, index) => ({ ...d, index })).filter((d) => o.day === null || d.index === o.day);
@@ -97,7 +117,7 @@ export function weekView(o: WeekOptions) {
           <h2>${d.date.toLocaleDateString(o.language, { weekday: 'long', day: 'numeric', month: 'long' })}
             ${isToday ? html`<span class="chip">${o.t('today')}</span>` : nothing}</h2>
           <div class="lanes">
-            ${d.items.length ? d.items.map((i) => lane(i, o)) : html`<p class="muted small">${o.t('emptyDay')}</p>`}
+            ${d.items.length ? grouped(d.items, o, isToday) : html`<p class="muted small">${o.t('emptyDay')}</p>`}
             ${isToday && d.items.length ? html`<div class="now-layer" aria-hidden="true"><i style="left:${percent(minute)}"></i></div>` : nothing}
           </div>
         </section>`;
@@ -110,6 +130,7 @@ export function weekView(o: WeekOptions) {
 }
 
 export const weekStyles = css`
+  @container (max-width: 1100px) { .week-grid { --name: 220px; } }
   .week-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
   .week-bar strong { min-width: 190px; text-align: center; }
   .week-check { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.85rem; }
@@ -118,28 +139,32 @@ export const weekStyles = css`
   .day-picker button.is-today { border-color: var(--sp-accent); }
   .day-picker button.on { background: var(--sp-accent); border-color: var(--sp-accent); color: var(--text-primary-color, #fff); }
   .day-picker b { font-size: 1rem; }
-  .week-grid { --name: 200px; background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 18px; padding: 6px 14px 10px; }
+  .week-grid { --name: 300px; background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 18px; padding: 6px 14px 10px; }
   .week-hours { margin-left: calc(var(--name) + 10px); padding: 4px 8px 0; }
   .week-hours div { position: relative; height: 18px; font-size: 0.72rem; color: var(--sp-muted); }
   .week-hours span { position: absolute; translate: -50%; }
   .week-day { border-top: 1px solid var(--sp-line); padding: 8px 0; }
-  .week-day h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 0.9rem; }
+  .week-day h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 1rem; }
   .week-day h2::first-letter { text-transform: uppercase; }
   .week-day.is-today h2 { color: var(--sp-accent); }
   .week-hours span:last-child { translate: -100%; }
   .lanes { position: relative; display: flex; flex-direction: column; gap: 4px; }
   .lanes p { margin: 0; }
   .lane { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); gap: 10px; align-items: center; }
-  .lane-name { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 2px 4px; text-align: left; font-size: 0.82rem; border-radius: 6px; }
+  .lane-name { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 3px 6px; text-align: left; font-size: 0.9rem; border-radius: 6px; }
+  .lane-group { margin: 8px 0 2px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sp-muted); }
+  .lane-group:first-child { margin-top: 0; }
+  .lane.running .lane-name { box-shadow: inset 3px 0 0 #3fb25a; }
+  .lane.blocked .lane-name { box-shadow: inset 3px 0 0 #e0a100; }
   .lane-name:hover { background: var(--sp-soft); }
   .lane-name svg { width: 16px; height: 16px; color: var(--c); }
   .lane-name span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .lane.off .lane-name span { color: var(--sp-muted); text-decoration: line-through; }
   .lane-track {
-    position: relative; height: 26px; margin: 0 8px; border-radius: 7px;
+    position: relative; height: 30px; margin: 0 8px; border-radius: 7px;
     background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), var(--sp-line) calc(12.5% - 1px) 12.5%), var(--sp-soft);
   }
-  .block { position: absolute; top: 0; bottom: 0; padding: 0; overflow: hidden; border-radius: 7px; background: var(--c); color: #16181c; font-size: 0.74rem; font-weight: 600; box-shadow: inset 0 0 0 1px var(--sp-card); }
+  .block { position: absolute; top: 0; bottom: 0; padding: 0; overflow: hidden; border-radius: 7px; background: var(--c); color: #16181c; font-size: 0.8rem; font-weight: 600; box-shadow: inset 0 0 0 1px var(--sp-card); }
   .block span { display: block; padding: 0 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .block.passive { background: color-mix(in srgb, var(--c) 28%, var(--sp-card)); color: var(--sp-text); font-weight: 400; }
   .block:hover { filter: brightness(1.08); }
@@ -156,6 +181,7 @@ export const weekStyles = css`
     .day-picker { grid-template-columns: repeat(7, 1fr); }
     .day-picker button:first-child { grid-column: 1 / -1; }
     .week-grid { --name: 0px; padding: 6px 8px 10px; }
+    .lane-group { margin-top: 6px; }
     .week-hours { margin-left: 0; }
     .week-hours .minor { display: none; }
     .lane { grid-template-columns: minmax(0, 1fr); gap: 2px; margin-bottom: 4px; }

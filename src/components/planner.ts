@@ -4,7 +4,7 @@ import {
 import { css, html, nothing } from 'lit';
 import { Key, Translate, languageOf, translator } from '../i18n';
 import { targetsOf } from '../model/actions';
-import { currentSlot, ranges, runsOn } from '../model/schedule';
+import { ranges, runsOn } from '../model/schedule';
 import { SunTimes } from '../model/time';
 import { base, controls } from '../styles';
 import type { Schedule } from '../types';
@@ -13,7 +13,8 @@ import {
 } from '../view';
 import './editor';
 import { scheduleTable, tableStyles } from './table';
-import { Item, buildItems, toggleItem, when } from './items';
+import { Item, buildItems, groupOf, liveState, toggleItem, when } from './items';
+import { liveStyles } from './live';
 import { ScheduleSource } from './source';
 import { isOutdated } from '../version';
 import { weekStyles, weekView } from './week-view';
@@ -115,9 +116,8 @@ export class SchedulerPlanner extends ScheduleSource {
 
   private todayView(items: Item[], sun: SunTimes, t: Translate, language: string) {
     const now = zonedNow(this.hass!);
-    const minute = now.getHours() * 60 + now.getMinutes();
     const todays = items.filter((i) => i.enabled && runsOn(i.schedule, now));
-    const running = todays.filter((i) => currentSlot(i.schedule.timeslots, sun, minute));
+    const running = todays.filter((i) => liveState(this.hass!, i, sun) === 'running');
     const upcoming = items.filter((i) => i.next).sort((a, b) => a.next!.getTime() - b.next!.getTime());
     const first = (i: Item) => ranges(i.schedule.timeslots, sun)[0]?.start ?? 0;
     return html`
@@ -214,7 +214,7 @@ export class SchedulerPlanner extends ScheduleSource {
     return html`
       ${this.filterBar(items, t)}
       ${weekView({
-        items: this.filtered(items), sun, now, language, t, day,
+        items: this.filtered(items).map((i) => ({ ...i, group: groupOf(i), live: liveState(this.hass!, i, sun) })), sun, now, language, t, day,
         offset: this.weekOffset, showDisabled: this.showDisabled,
         onOffset: (offset) => (this.weekOffset = offset),
         onDay: (next) => (this.weekDay = next),
@@ -274,13 +274,14 @@ export class SchedulerPlanner extends ScheduleSource {
     controls,
     weekStyles,
     tableStyles,
+    liveStyles,
     css`
       :host { display: block; background: var(--sp-bg); min-height: 100%; container-type: inline-size; }
       .update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sp-accent) 14%, var(--sp-card)); }
       .update .btn { margin-left: auto; }
       /* En panneau latéral, l'élément gère lui-même le défilement et les marges de sécurité du téléphone. */
       :host([data-panel]) { height: 100vh; height: 100dvh; overflow-y: auto; padding-top: var(--safe-area-inset-top, 0px); padding-bottom: var(--safe-area-inset-bottom, 0px); }
-      .shell { max-width: 1900px; margin: 0 auto; padding: 16px; }
+      .shell { max-width: none; margin: 0 auto; padding: 16px; }
       .menu { padding: 8px 10px; }
       header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
       h1 { margin: 0; font-size: 1.6rem; font-weight: 600; margin-right: auto; }

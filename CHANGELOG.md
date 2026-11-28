@@ -2,6 +2,23 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-11-28
+
+### Added
+
+- **Running** badge and green edge on schedules whose current slot is active with its conditions met; an orange
+  "Conditions not met" badge when a slot is in progress but its conditions block it.
+- The editor shows the current value of each condition entity and whether the condition is met.
+- Mode names inside the timelines of the table.
+
+### Changed
+
+- Schedules without a room are grouped by their first tag (a "Salon" tag joins the Salon room).
+- The Week view is grouped by room, with wider names and larger text.
+- The dashboard uses the whole width of the screen.
+- Editor: conditions moved to the middle column with the entity on its own line, explanation when the day is full,
+  hour marks every 3 hours, "click" instead of "tap".
+
 ## [0.6.0] - 2026-11-28
 
 ### Changed
@@ -55,6 +72,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - The card is added to the dashboard resources automatically.
 - Setup from *Devices & services*, integration icon, and tests against a real Home Assistant core.
 
+[0.7.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.7.0
 [0.6.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.6.0
 [0.5.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.5.0
 [0.4.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.4.0

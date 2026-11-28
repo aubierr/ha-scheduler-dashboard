@@ -1,6 +1,7 @@
 import { setEnabled } from '../api';
 import type { Translate } from '../i18n';
 import { targetsOf } from '../model/actions';
+import { slotConditionsMet } from '../model/conditions';
 import { currentSlot, runsOn } from '../model/schedule';
 import { SunTimes, clock } from '../model/time';
 import type { Hass, Schedule, Slot } from '../types';
@@ -67,6 +68,22 @@ export function runningSlot(hass: Hass, item: Item, sun: SunTimes): Slot | null 
     ? currentSlot(item.schedule.timeslots, sun, now.getHours() * 60 + now.getMinutes())
     : null;
 }
+
+/**
+ * « running » : une plage est en cours et ses conditions sont remplies (ou elle n'en a pas) ;
+ * « blocked » : une plage est en cours mais ses conditions ne sont pas remplies ; null : rien en cours.
+ */
+export type Live = 'running' | 'blocked' | null;
+
+export function liveState(hass: Hass, item: Item, sun: SunTimes): Live {
+  if (!item.enabled || item.state === 'unavailable') return null;
+  const slot = runningSlot(hass, item, sun);
+  if (!slot) return null;
+  return slotConditionsMet(hass, slot) === false ? 'blocked' : 'running';
+}
+
+/** Groupe d'affichage : la pièce des appareils, sinon le premier tag (souvent le nom de la pièce). */
+export const groupOf = (item: Item) => item.rooms[0] ?? item.schedule.tags[0] ?? '';
 
 /** « Éco (en cours) · puis Confort · 18:00 » */
 export function statusText(hass: Hass, item: Item, sun: SunTimes, t: Translate, language: string): string {

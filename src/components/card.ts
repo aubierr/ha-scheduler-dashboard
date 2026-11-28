@@ -8,7 +8,8 @@ import type { Schedule } from '../types';
 import { domainStyle, icon, sunTimes, toneColor, zonedNow } from '../view';
 import { dayBar } from './day-bar';
 import './editor';
-import { CardConfig, Item, buildItems, byNext, matchesCard, runningSlot, statusText, toggleItem } from './items';
+import { CardConfig, Item, buildItems, byNext, liveState, matchesCard, runningSlot, statusText, toggleItem } from './items';
+import { livePill, liveStyles } from './live';
 import { ScheduleSource } from './source';
 
 /** Adresse du panneau créé par l'intégration (voir const.py). */
@@ -88,6 +89,7 @@ export class SchedulerPlannerCard extends ScheduleSource {
       <span class="badge">${icon(path)}</span>
       <div class="info">
         <span class="name">${item.name}</span>
+        ${livePill(liveState(hass, item, sun), t)}
         <span class="muted small">${statusText(hass, item, sun, t, language)}</span>
       </div>
       <label class="switch">
@@ -130,6 +132,7 @@ export class SchedulerPlannerCard extends ScheduleSource {
   static styles = [
     base,
     controls,
+    liveStyles,
     css`
       :host { display: block; }
       /* Hors de Home Assistant (démo), ha-card n'existe pas : on imite son apparence. */
@@ -153,7 +156,7 @@ export class SchedulerPlannerCard extends ScheduleSource {
       .open { position: absolute; inset: 0; border-radius: inherit; }
       .badge { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--b); background: color-mix(in srgb, var(--b) 18%, transparent); }
       .badge svg { width: 22px; height: 22px; }
-      .info { display: flex; flex-direction: column; min-width: 0; }
+      .info { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
       /* Les noms passent sur deux lignes plutôt que d'être coupés. */
       .name { font-weight: 500; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
       .item.off .info { opacity: 0.65; }

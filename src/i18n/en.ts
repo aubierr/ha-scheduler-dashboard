@@ -5,7 +5,7 @@ export const en: Record<Key, string> = {
   menu: 'Menu',
   search: 'Search', room: 'Room', type: 'Type', tag: 'Tag', anyRoom: 'All rooms', anyType: 'All types', anyTag: 'All tags',
   sort: 'Sort', sortNext: 'Next trigger', sortName: 'Name',
-  statEnabled: 'enabled', statRunning: 'running slots', statNext: 'next trigger',
+  statEnabled: 'enabled', statRunning: 'running now', statNext: 'next trigger',
   upcoming: 'Coming up', runningToday: 'Planned today',
   empty: 'No schedule yet.', emptyFiltered: 'No matching schedule.', emptyToday: 'Nothing planned today.',
   loading: 'Loading…', loadError: 'Cannot read schedules. Is the Scheduler component installed?', retry: 'Retry',
@@ -13,7 +13,7 @@ export const en: Record<Key, string> = {
   edit: 'Edit', name: 'Name', namePlaceholder: 'e.g. Living room heating', devices: 'Devices', searchDevice: 'Search a device…',
   sameType: 'A schedule targets devices of the same type.', lockedDevices: 'Some slots hold custom actions: devices cannot be changed here.',
   pickDevice: 'Pick a device first.', timeline: 'Times', addSlot: 'Add slot', addPoint: 'Add time', fillGaps: 'Fill gaps', split: 'Split', delete: 'Delete',
-  timelineHelp: 'Tap an empty area to add a slot. Drag edges to adjust.',
+  timelineHelp: 'Click an empty area to add a slot. Drag the edges to adjust.',
   stopHelp: 'The action runs when the slot starts. Its end undoes nothing: to change state, add a slot starting at that time.',
   start: 'Start', end: 'End', hasEnd: 'Set an end', fixed: 'Time', sunrise: 'Sunrise', sunset: 'Sunset', offset: 'Offset (min)',
   action: 'Action', custom: 'Custom action (kept)', keep: 'Leave unset',
@@ -35,4 +35,5 @@ export const en: Record<Key, string> = {
   openPanel: 'Open schedules', cardTitle: 'Title', cardTitleHelp: 'Default: room name, otherwise “Schedules”', hideDisabled: 'Hide disabled schedules',
   outdated: 'A new version is installed: reload the page to use it.', reload: 'Reload', defaultView: 'View when opened', fullHelp: 'The card takes the full width. To fill the page, use a view of type Panel.',
   back: 'Back', selectedSlot: 'Selected slot', noSlotYet: 'Add a slot on the timeline.', state: 'State', noRoom: 'No room',
+  liveRunning: 'Running', liveBlocked: 'Conditions not met', runningHelp: 'A slot is in progress and its conditions are met.', blockedHelp: 'A slot is in progress but its conditions are not met: its action is not applied.', currently: 'currently', condMet: 'met', condUnmet: 'not met', dayFull: 'The day is full: split or shorten a slot to add another one.',
 };

@@ -5,7 +5,8 @@ import { SunTimes } from '../model/time';
 import type { Hass, Schedule } from '../types';
 import { domainStyle, icon, toneColor, zonedNow } from '../view';
 import { dayBar } from './day-bar';
-import { Item, daysLabel, runningSlot, statusText } from './items';
+import { Item, daysLabel, groupOf, liveState, runningSlot, statusText } from './items';
+import { livePill } from './live';
 
 export interface TableOptions {
   hass: Hass;
@@ -19,16 +20,26 @@ export interface TableOptions {
   onToggle(item: Item, event: Event): void;
 }
 
-/** Plannings regroupés par pièce (la première pièce des appareils visés), pièces par ordre alphabétique. */
+/**
+ * Plannings regroupés par pièce, ou à défaut par premier tag (« Salon » et « #salon » vont ensemble).
+ * Groupes par ordre alphabétique, plannings sans pièce ni tag à la fin.
+ */
 export function groupByRoom(items: Item[], compare: (a: Item, b: Item) => number): Array<[string, Item[]]> {
-  const groups = new Map<string, Item[]>();
+  const groups = new Map<string, { label: string; items: Item[] }>();
   for (const item of items) {
-    const room = item.rooms[0] ?? '';
-    groups.set(room, [...(groups.get(room) ?? []), item]);
+    const label = groupOf(item);
+    const key = label.toLocaleLowerCase();
+    const group = groups.get(key);
+    if (!group) groups.set(key, { label, items: [item] });
+    else {
+      group.items.push(item);
+      // Le nom de la pièce l'emporte sur l'écriture du tag.
+      if (item.rooms[0]) group.label = item.rooms[0];
+    }
   }
-  return [...groups.entries()]
-    .sort(([a], [b]) => (a === '' ? 1 : b === '' ? -1 : a.localeCompare(b)))
-    .map(([room, list]) => [room, list.sort(compare)]);
+  return [...groups.values()]
+    .sort((a, b) => (a.label === '' ? 1 : b.label === '' ? -1 : a.label.localeCompare(b.label)))
+    .map(({ label, items: list }): [string, Item[]] => [label, list.sort(compare)]);
 }
 
 function row(item: Item, o: TableOptions) {
@@ -38,7 +49,8 @@ function row(item: Item, o: TableOptions) {
   const main = item.enabled ? color : '#8a94a3';
   const badge = item.enabled ? (toneColor(current ?? undefined) ?? color) : main;
   const minute = runsOn(item.schedule, now) ? now.getHours() * 60 + now.getMinutes() : null;
-  return html`<div class="trow ${item.enabled ? '' : 'off'}" style="--c:${main};--b:${badge}">
+  const live = liveState(o.hass, item, o.sun);
+  return html`<div class="trow ${item.enabled ? '' : 'off'} ${live ?? ''}" style="--c:${main};--b:${badge}">
     <button class="open" aria-label="${o.t('edit')} ${item.name}" @click=${() => o.onOpen(item.schedule)}></button>
     <div class="tname">
       <span class="tbadge">${icon(path)}</span>
@@ -53,8 +65,8 @@ function row(item: Item, o: TableOptions) {
       </span>
     </div>
     <span class="tdays">${daysLabel(item.schedule.weekdays, o.t, o.language)}</span>
-    <span class="tstatus">${statusText(o.hass, item, o.sun, o.t, o.language)}</span>
-    <div class="tbar">${dayBar(item.schedule.timeslots, o.sun, minute, main, o.t, item.enabled)}</div>
+    <span class="tstatus">${livePill(live, o.t)}<span>${statusText(o.hass, item, o.sun, o.t, o.language)}</span></span>
+    <div class="tbar">${dayBar(item.schedule.timeslots, o.sun, minute, main, o.t, item.enabled, true)}</div>
     <label class="switch">
       <input type="checkbox" role="switch" .checked=${item.enabled} aria-label=${item.name} @change=${(e: Event) => o.onToggle(item, e)} />
       <span></span>
@@ -78,6 +90,7 @@ export function scheduleTable(o: TableOptions) {
 }
 
 export const tableStyles = css`
+  .tgroup h3 { display: flex; align-items: center; gap: 6px; }
   .table {
     --cols: minmax(220px, 1.4fr) 120px minmax(170px, 1fr) minmax(260px, 2.2fr) 48px;
     background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 18px; padding: 4px 0 8px;
@@ -102,10 +115,17 @@ export const tableStyles = css`
   .ttext strong { font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
   .ttext small { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.75rem; }
   .tdays, .tstatus { font-size: 0.85rem; }
+  .tstatus { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  /* Plannings en marche : liseré vert ; conditions non remplies : liseré orange. */
+  .trow.running { box-shadow: inset 4px 0 0 #3fb25a; background: color-mix(in srgb, #3fb25a 6%, transparent); }
+  .trow.blocked { box-shadow: inset 4px 0 0 #e0a100; }
   .tdays { color: var(--sp-muted); }
-  .tbar .bar { height: 16px; margin: 0; border-radius: 6px; }
+  .tbar .bar { height: 24px; margin: 0; border-radius: 6px; }
+  .tbar .bar .seg span { display: block; font-style: normal; text-align: center; padding: 0 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.72rem; font-weight: 600; line-height: 24px; color: #16181c; }
+  .tbar .bar .passive span { color: var(--sp-text); font-weight: 400; }
+  .tbar .bar b { top: -3px; bottom: -3px; }
   .tbar .bar .seg { border-radius: 4px; }
-  .tbar .bar .dot { width: 12px; height: 12px; top: 2px; }
+  .tbar .bar .dot { width: 12px; height: 12px; top: 6px; }
   .trow.off .tname, .trow.off .tstatus { opacity: 0.6; }
   @container (max-width: 1100px) {
     .table { --cols: minmax(200px, 1.3fr) minmax(160px, 1fr) minmax(220px, 1.8fr) 48px; }
@@ -118,6 +138,7 @@ export const tableStyles = css`
     .trow .switch { grid-column: 2; grid-row: 1; }
     .tstatus, .tbar { grid-column: 1 / -1; }
     .tstatus { padding-left: 44px; color: var(--sp-muted); }
-    .tbar .bar { height: 10px; }
+    .tbar .bar { height: 12px; }
+    .tbar .bar .seg span { display: none; }
   }
 `;

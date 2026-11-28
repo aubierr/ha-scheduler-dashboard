@@ -5,6 +5,7 @@ import { Key, Translate, languageOf, translator } from '../i18n';
 import {
   ActionDef, CATALOG, Field, buildActions, defaultData, displayValue, domainOf, findDef, resolveField, restAction, storedValue, targetsOf, uniformAction,
 } from '../model/actions';
+import { conditionMet, conditionValue } from '../model/conditions';
 import {
   addRange, clone, fillGaps, gaps, moveEdge, ranges, sharedConditions, sortSlots, splitSlot, toDraft, validate,
 } from '../model/schedule';
@@ -283,7 +284,7 @@ export class SchedulerPlannerEditor extends LitElement {
     const filler = restAction(chosen, this.hass);
     return html`<section>
       <h3>${t('timeline')}</h3>
-      <div class="hours" aria-hidden="true">${[0, 6, 12, 18, 24].map((h) => html`<span style="left:${(h / 24) * 100}%">${h}h</span>`)}</div>
+      <div class="hours" aria-hidden="true">${(this.page ? [0, 3, 6, 9, 12, 15, 18, 21, 24] : [0, 6, 12, 18, 24]).map((h) => html`<span style="left:${(h / 24) * 100}%">${h}h</span>`)}</div>
       <div class="track" style="--c:${color}" @click=${(e: MouseEvent) => {
           if (e.target === e.currentTarget && !hasPoints) this.add('range', sun, this.minuteAt(e));
         }}>
@@ -310,7 +311,7 @@ export class SchedulerPlannerEditor extends LitElement {
           </div>`;
         })}
       </div>
-      <p class="muted small">${t(ready ? 'timelineHelp' : chosen.length ? 'unsupported' : 'pickDevice')}</p>
+      <p class="muted small">${t(!ready ? (chosen.length ? 'unsupported' : 'pickDevice') : hasRanges && !gaps(slots, sun).length ? 'dayFull' : 'timelineHelp')}</p>
       <div class="row">
         ${hasPoints ? nothing : html`<button class="btn" ?disabled=${!ready || !gaps(slots, sun).length} @click=${() => this.add('range', sun)}>${icon(mdiPlus)} ${t('addSlot')}</button>`}
         ${hasRanges ? nothing : html`<button class="btn" ?disabled=${!ready} @click=${() => this.add('point', sun)}>${icon(mdiPlus)} ${t('addPoint')}</button>`}
@@ -469,21 +470,32 @@ export class SchedulerPlannerEditor extends LitElement {
     return html`<div class="field">
       <span>${t('conditions')}</span>
       <datalist id="entities">${Object.keys(this.hass.states).sort().map((id) => html`<option value=${id}>${friendly(this.hass, id)}</option>`)}</datalist>
-      ${shared.conditions.map((c, i) => html`<div class="row condition">
-        <input class="grow" list="entities" placeholder=${t('condEntity')} aria-label=${t('condEntity')} .value=${c.entity_id}
-          @change=${(e: Event) => patch(i, { entity_id: value(e).trim(), attribute: null })} />
-        <select @change=${(e: Event) => patch(i, { match_type: value(e) as MatchType })}>
-          ${(['is', 'not', 'below', 'above'] as const).map((m) => html`<option value=${m} ?selected=${m === c.match_type}>${t(m)}</option>`)}
-        </select>
-        <input class="short" placeholder=${t('condValue')} aria-label=${t('condValue')} .value=${String(c.value)}
-          @change=${(e: Event) => {
-            const text = value(e).trim();
-            const numeric = (c.match_type === 'below' || c.match_type === 'above') && text !== '' && !Number.isNaN(Number(text));
-            patch(i, { value: numeric ? Number(text) : text });
-          }} />
-        <button class="btn danger" aria-label=${t('delete')}
-          @click=${() => apply({ conditions: shared.conditions.filter((_, x) => x !== i) })}>${icon(mdiTrashCanOutline)}</button>
-      </div>`)}
+      ${shared.conditions.map((c, i) => {
+        const known = !!this.hass.states[c.entity_id];
+        const met = known && conditionMet(this.hass, c);
+        const current = conditionValue(this.hass, c);
+        return html`<div class="condition ${known ? (met ? 'met' : 'unmet') : ''}">
+          <input class="full" list="entities" placeholder=${t('condEntity')} aria-label=${t('condEntity')} .value=${c.entity_id}
+            @change=${(e: Event) => patch(i, { entity_id: value(e).trim(), attribute: null })} />
+          ${known
+            ? html`<small class="cond-state">${friendly(this.hass, c.entity_id)}${c.attribute ? ` (${c.attribute})` : ''} · ${t('currently')} <b>${String(current)}</b>
+                · ${met ? t('condMet') : t('condUnmet')}</small>`
+            : nothing}
+          <div class="row">
+            <select @change=${(e: Event) => patch(i, { match_type: value(e) as MatchType })}>
+              ${(['is', 'not', 'below', 'above'] as const).map((m) => html`<option value=${m} ?selected=${m === c.match_type}>${t(m)}</option>`)}
+            </select>
+            <input class="grow" placeholder=${t('condValue')} aria-label=${t('condValue')} .value=${String(c.value)}
+              @change=${(e: Event) => {
+                const text = value(e).trim();
+                const numeric = (c.match_type === 'below' || c.match_type === 'above') && text !== '' && !Number.isNaN(Number(text));
+                patch(i, { value: numeric ? Number(text) : text });
+              }} />
+            <button class="btn danger" aria-label=${t('delete')}
+              @click=${() => apply({ conditions: shared.conditions.filter((_, x) => x !== i) })}>${icon(mdiTrashCanOutline)}</button>
+          </div>
+        </div>`;
+      })}
       <div class="row">
         <button class="btn" @click=${() => apply({ conditions: [...shared.conditions, { entity_id: '', match_type: 'is', value: '' }] })}>${icon(mdiPlus)} ${t('addCondition')}</button>
         ${shared.conditions.length > 1
@@ -499,7 +511,7 @@ export class SchedulerPlannerEditor extends LitElement {
     </div>`;
   }
 
-  private options(t: Translate, open = false) {
+  private options(t: Translate, open = false, withConditions = true) {
     return html`<details ?open=${open}>
       <summary>${t('options')}</summary>
       <label class="field"><span>${t('tags')}</span>
@@ -517,7 +529,7 @@ export class SchedulerPlannerEditor extends LitElement {
           ${(['repeat', 'pause', 'single'] as const).map((r) => html`<option value=${r} ?selected=${r === this.draft.repeat_type}>${t(`repeat_${r}`)}</option>`)}
         </select>
       </label>
-      ${this.conditions(t)}
+      ${withConditions ? this.conditions(t) : nothing}
     </details>`;
   }
 
@@ -583,10 +595,11 @@ export class SchedulerPlannerEditor extends LitElement {
         <div class="box">
           ${this.nameField(t)}
           ${this.devices(t)}
+          <section>${this.conditions(t)}</section>
         </div>
         <div class="box">
           ${this.days(t)}
-          ${this.options(t, true)}
+          ${this.options(t, true, false)}
         </div>
       </div>
     </div>`;

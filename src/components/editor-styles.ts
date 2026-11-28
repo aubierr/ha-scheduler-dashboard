@@ -26,7 +26,11 @@ export const editorStyles = css`
   .full { width: 100%; }
   .spacer { flex: 1; }
   .check { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; }
-  .condition { margin-bottom: 6px; }
+  .condition { display: grid; gap: 6px; margin-bottom: 10px; padding: 10px; border: 1px solid var(--sp-line); border-radius: 12px; }
+  .condition.met { border-left: 4px solid #3fb25a; }
+  .condition.unmet { border-left: 4px solid #e0a100; }
+  .condition .row { flex-wrap: nowrap; }
+  .cond-state { color: var(--sp-muted); overflow-wrap: anywhere; }
   .target { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px 5px 10px; margin-bottom: 8px; border-radius: 99px; background: color-mix(in srgb, var(--c) 16%, transparent); }
   .target > svg { color: var(--c); }
   .target button { display: grid; place-items: center; padding: 2px; border-radius: 50%; }

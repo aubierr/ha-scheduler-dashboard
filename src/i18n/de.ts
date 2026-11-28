@@ -5,7 +5,7 @@ export const de: Record<Key, string> = {
   menu: 'Menü',
   search: 'Suchen', room: 'Raum', type: 'Typ', tag: 'Tag', anyRoom: 'Alle Räume', anyType: 'Alle Typen', anyTag: 'Alle Tags',
   sort: 'Sortieren', sortNext: 'Nächste Ausführung', sortName: 'Name',
-  statEnabled: 'aktiviert', statRunning: 'laufende Zeitfenster', statNext: 'nächste Ausführung',
+  statEnabled: 'aktiviert', statRunning: 'jetzt aktiv', statNext: 'nächste Ausführung',
   upcoming: 'Demnächst', runningToday: 'Heute geplant',
   empty: 'Noch kein Zeitplan.', emptyFiltered: 'Kein passender Zeitplan.', emptyToday: 'Heute ist nichts geplant.',
   loading: 'Wird geladen…', loadError: 'Zeitpläne können nicht gelesen werden. Ist die Scheduler-Komponente installiert?', retry: 'Erneut versuchen',
@@ -13,7 +13,7 @@ export const de: Record<Key, string> = {
   edit: 'Bearbeiten', name: 'Name', namePlaceholder: 'z. B. Heizung Wohnzimmer', devices: 'Geräte', searchDevice: 'Gerät suchen…',
   sameType: 'Ein Zeitplan steuert Geräte desselben Typs.', lockedDevices: 'Einige Zeitfenster enthalten eigene Aktionen: Die Geräte können hier nicht geändert werden.',
   pickDevice: 'Wähle zuerst ein Gerät.', timeline: 'Uhrzeiten', addSlot: 'Zeitfenster hinzufügen', addPoint: 'Uhrzeit hinzufügen', fillGaps: 'Lücken füllen', split: 'Teilen', delete: 'Löschen',
-  timelineHelp: 'Tippe auf eine freie Stelle, um ein Zeitfenster hinzuzufügen. Ziehe die Ränder zum Anpassen.',
+  timelineHelp: 'Klicke auf eine freie Stelle, um ein Zeitfenster hinzuzufügen. Ziehe die Ränder zum Anpassen.',
   stopHelp: 'Die Aktion wird zu Beginn des Zeitfensters ausgeführt. Das Ende macht nichts rückgängig: Füge zum Umschalten ein Zeitfenster hinzu, das dann beginnt.',
   start: 'Beginn', end: 'Ende', hasEnd: 'Ende festlegen', fixed: 'Uhrzeit', sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', offset: 'Versatz (Min.)',
   action: 'Aktion', custom: 'Eigene Aktion (bleibt erhalten)', keep: 'Nicht festlegen',
@@ -35,4 +35,5 @@ export const de: Record<Key, string> = {
   openPanel: 'Zeitpläne öffnen', cardTitle: 'Titel', cardTitleHelp: 'Standard: Name des Raums, sonst „Zeitpläne“', hideDisabled: 'Deaktivierte Zeitpläne ausblenden',
   outdated: 'Eine neue Version ist installiert: Seite neu laden, um sie zu verwenden.', reload: 'Neu laden', defaultView: 'Ansicht beim Öffnen', fullHelp: 'Die Karte nutzt die volle Breite. Für die ganze Seite eine Ansicht vom Typ Panel wählen.',
   back: 'Zurück', selectedSlot: 'Ausgewähltes Zeitfenster', noSlotYet: 'Füge auf der Zeitleiste ein Zeitfenster hinzu.', state: 'Status', noRoom: 'Ohne Raum',
+  liveRunning: 'Aktiv', liveBlocked: 'Bedingungen nicht erfüllt', runningHelp: 'Ein Zeitfenster läuft und seine Bedingungen sind erfüllt.', blockedHelp: 'Ein Zeitfenster läuft, aber seine Bedingungen sind nicht erfüllt: die Aktion wird nicht ausgeführt.', currently: 'aktuell', condMet: 'erfüllt', condUnmet: 'nicht erfüllt', dayFull: 'Der Tag ist voll: teile oder verkürze ein Zeitfenster, um ein weiteres hinzuzufügen.',
 };

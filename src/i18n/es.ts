@@ -5,7 +5,7 @@ export const es: Record<Key, string> = {
   menu: 'Menú',
   search: 'Buscar', room: 'Estancia', type: 'Tipo', tag: 'Etiqueta', anyRoom: 'Todas las estancias', anyType: 'Todos los tipos', anyTag: 'Todas las etiquetas',
   sort: 'Ordenar', sortNext: 'Próxima ejecución', sortName: 'Nombre',
-  statEnabled: 'activadas', statRunning: 'franjas en curso', statNext: 'próxima ejecución',
+  statEnabled: 'activadas', statRunning: 'en marcha ahora', statNext: 'próxima ejecución',
   upcoming: 'Próximas ejecuciones', runningToday: 'Previstas hoy',
   empty: 'Todavía no hay programaciones.', emptyFiltered: 'Ninguna programación coincide.', emptyToday: 'Nada previsto para hoy.',
   loading: 'Cargando…', loadError: 'No se pueden leer las programaciones. ¿Está instalado el componente Scheduler?', retry: 'Reintentar',
@@ -13,7 +13,7 @@ export const es: Record<Key, string> = {
   edit: 'Editar', name: 'Nombre', namePlaceholder: 'Ej. Calefacción salón', devices: 'Dispositivos', searchDevice: 'Buscar un dispositivo…',
   sameType: 'Una programación controla dispositivos del mismo tipo.', lockedDevices: 'Algunas franjas contienen acciones personalizadas: aquí no se pueden cambiar los dispositivos.',
   pickDevice: 'Elige primero un dispositivo.', timeline: 'Horarios', addSlot: 'Añadir franja', addPoint: 'Añadir hora', fillGaps: 'Rellenar huecos', split: 'Dividir', delete: 'Eliminar',
-  timelineHelp: 'Toca un hueco para añadir una franja. Arrastra los bordes para ajustarla.',
+  timelineHelp: 'Haz clic en un hueco para añadir una franja. Arrastra los bordes para ajustarla.',
   stopHelp: 'La acción se ejecuta al empezar la franja. El final no deshace nada: para cambiar de estado, añade una franja que empiece a esa hora.',
   start: 'Inicio', end: 'Fin', hasEnd: 'Definir un final', fixed: 'Hora', sunrise: 'Amanecer', sunset: 'Atardecer', offset: 'Desfase (min)',
   action: 'Acción', custom: 'Acción personalizada (se conserva)', keep: 'Sin especificar',
@@ -35,4 +35,5 @@ export const es: Record<Key, string> = {
   openPanel: 'Abrir programaciones', cardTitle: 'Título', cardTitleHelp: 'Por defecto: nombre de la habitación, si no «Programaciones»', hideDisabled: 'Ocultar programaciones desactivadas',
   outdated: 'Hay una nueva versión instalada: recarga la página para usarla.', reload: 'Recargar', defaultView: 'Vista al abrir', fullHelp: 'La tarjeta ocupa todo el ancho. Para llenar la página, usa una vista de tipo Panel.',
   back: 'Volver', selectedSlot: 'Franja seleccionada', noSlotYet: 'Añade una franja en la línea de tiempo.', state: 'Estado', noRoom: 'Sin habitación',
+  liveRunning: 'En marcha', liveBlocked: 'Condiciones no cumplidas', runningHelp: 'Hay una franja en curso y sus condiciones se cumplen.', blockedHelp: 'Hay una franja en curso pero sus condiciones no se cumplen: su acción no se aplica.', currently: 'ahora', condMet: 'cumplida', condUnmet: 'no cumplida', dayFull: 'El día está completo: divide o acorta una franja para añadir otra.',
 };

@@ -4,7 +4,7 @@ export const fr = {
   menu: 'Menu',
   search: 'Rechercher', room: 'Pièce', type: 'Type', tag: 'Tag', anyRoom: 'Toutes les pièces', anyType: 'Tous les types', anyTag: 'Tous les tags',
   sort: 'Trier', sortNext: 'Prochain déclenchement', sortName: 'Nom',
-  statEnabled: 'activés', statRunning: 'plages en cours', statNext: 'prochain déclenchement',
+  statEnabled: 'activés', statRunning: 'en marche maintenant', statNext: 'prochain déclenchement',
   upcoming: 'Prochains déclenchements', runningToday: "Prévus aujourd'hui",
   empty: 'Aucun planning pour le moment.', emptyFiltered: 'Aucun planning ne correspond.', emptyToday: "Rien de prévu aujourd'hui.",
   loading: 'Chargement…', loadError: "Impossible de lire les plannings. Le composant Scheduler est-il installé ?", retry: 'Réessayer',
@@ -12,7 +12,7 @@ export const fr = {
   edit: 'Modifier', name: 'Nom', namePlaceholder: 'Ex. Chauffage salon', devices: 'Appareils', searchDevice: 'Chercher un appareil…',
   sameType: 'Un planning vise des appareils du même type.', lockedDevices: 'Des plages contiennent des actions personnalisées : les appareils ne sont pas modifiables ici.',
   pickDevice: 'Choisis d’abord un appareil.', timeline: 'Horaires', addSlot: 'Ajouter une plage', addPoint: 'Ajouter une heure', fillGaps: 'Remplir les vides', split: 'Diviser', delete: 'Supprimer',
-  timelineHelp: 'Touche un vide pour ajouter une plage. Glisse les bords pour ajuster.',
+  timelineHelp: 'Clique sur un vide pour ajouter une plage. Fais glisser les bords pour ajuster.',
   stopHelp: "L'action est lancée au début de la plage. La fin n'annule rien : pour changer d'état, ajoute une plage qui commence à cette heure.",
   start: 'Début', end: 'Fin', hasEnd: 'Définir une fin', fixed: 'Heure', sunrise: 'Lever', sunset: 'Coucher', offset: 'Décalage (min)',
   action: 'Action', custom: 'Action personnalisée (conservée)', keep: 'Ne pas préciser',
@@ -34,6 +34,7 @@ export const fr = {
   openPanel: 'Ouvrir les plannings', cardTitle: 'Titre', cardTitleHelp: 'Par défaut : nom de la pièce, sinon « Plannings »', hideDisabled: 'Masquer les plannings désactivés',
   outdated: 'Une nouvelle version est installée : recharge la page pour l’utiliser.', reload: 'Recharger', defaultView: 'Vue à l’ouverture', fullHelp: 'La carte occupe toute la largeur. Pour qu’elle remplisse la page, choisis une vue de type Panneau.',
   back: 'Retour', selectedSlot: 'Plage sélectionnée', noSlotYet: 'Ajoute une plage dans la frise.', state: 'État', noRoom: 'Sans pièce',
+  liveRunning: 'En marche', liveBlocked: 'Conditions non remplies', runningHelp: 'Une plage est en cours et ses conditions sont remplies.', blockedHelp: 'Une plage est en cours, mais ses conditions ne sont pas remplies : son action n’est pas appliquée.', currently: 'actuellement', condMet: 'remplie', condUnmet: 'non remplie', dayFull: 'La journée est pleine : divise une plage ou raccourcis-en une pour en ajouter.',
 };
 
 export type Key = keyof typeof fr;
