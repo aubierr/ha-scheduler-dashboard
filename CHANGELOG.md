@@ -2,6 +2,17 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-11-28
+
+### Changed
+
+- Designed for a computer screen: schedules are shown as a table grouped by room, with a large timeline of the day.
+- The schedule editor opens as a full page, with a large timeline, the list of slots and three columns.
+
+### Removed
+
+- The full-screen button added in 0.5.0.
+
 ## [0.5.0] - 2026-11-28
 
 ### Added
@@ -44,6 +55,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - The card is added to the dashboard resources automatically.
 - Setup from *Devices & services*, integration icon, and tests against a real Home Assistant core.
 
+[0.6.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.6.0
 [0.5.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.5.0
 [0.4.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.4.0
 [0.3.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.3.0

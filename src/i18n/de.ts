@@ -33,5 +33,6 @@ export const de: Record<Key, string> = {
   unsupported: 'Aktionen für dieses Gerät werden noch nicht unterstützt: vorhandene Zeitfenster bleiben erhalten.',
   m_off: 'Aus', m_heat: 'Heizen', m_cool: 'Kühlen', m_heat_cool: 'Heizen / Kühlen', m_auto: 'Auto', m_dry: 'Entfeuchten', m_fan_only: 'Nur Lüfter', m_comfort: 'Komfort', m_comfort_1: 'Komfort −1', m_comfort_2: 'Komfort −2', m_eco: 'Eco', m_frost: 'Frostschutz', m_away: 'Abwesend',
   openPanel: 'Zeitpläne öffnen', cardTitle: 'Titel', cardTitleHelp: 'Standard: Name des Raums, sonst „Zeitpläne“', hideDisabled: 'Deaktivierte Zeitpläne ausblenden',
-  fullscreen: 'Vollbild', exitFullscreen: 'Vollbild beenden', outdated: 'Eine neue Version ist installiert: Seite neu laden, um sie zu verwenden.', reload: 'Neu laden', defaultView: 'Ansicht beim Öffnen', fullHelp: 'Die Karte nutzt die volle Breite. Für die ganze Seite eine Ansicht vom Typ Panel wählen; der Vollbild-Knopf blendet auch die Home-Assistant-Leiste aus.',
+  outdated: 'Eine neue Version ist installiert: Seite neu laden, um sie zu verwenden.', reload: 'Neu laden', defaultView: 'Ansicht beim Öffnen', fullHelp: 'Die Karte nutzt die volle Breite. Für die ganze Seite eine Ansicht vom Typ Panel wählen.',
+  back: 'Zurück', selectedSlot: 'Ausgewähltes Zeitfenster', noSlotYet: 'Füge auf der Zeitleiste ein Zeitfenster hinzu.', state: 'Status', noRoom: 'Ohne Raum',
 };

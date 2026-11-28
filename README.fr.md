@@ -90,8 +90,7 @@ hide_disabled: true
 ```
 
 L'interface complète est aussi disponible en carte (*Scheduler Dashboard – full*). Elle occupe toute la largeur d'une
-vue en sections ; pour remplir la page, choisis une vue de type *Panneau*. Son bouton plein écran masque aussi la barre
-de Home Assistant :
+vue en sections ; pour remplir la page, choisis une vue de type *Panneau* :
 
 ```yaml
 type: custom:scheduler-planner

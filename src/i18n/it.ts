@@ -33,5 +33,6 @@ export const it: Record<Key, string> = {
   unsupported: 'Le azioni di questo dispositivo non sono ancora supportate: le fasce esistenti vengono conservate.',
   m_off: 'Spento', m_heat: 'Riscaldamento', m_cool: 'Raffrescamento', m_heat_cool: 'Caldo / freddo', m_auto: 'Auto', m_dry: 'Deumidificazione', m_fan_only: 'Solo ventola', m_comfort: 'Comfort', m_comfort_1: 'Comfort −1', m_comfort_2: 'Comfort −2', m_eco: 'Eco', m_frost: 'Antigelo', m_away: 'Assente',
   openPanel: 'Apri programmazioni', cardTitle: 'Titolo', cardTitleHelp: 'Predefinito: nome della stanza, altrimenti «Programmazioni»', hideDisabled: 'Nascondi programmazioni disattivate',
-  fullscreen: 'Schermo intero', exitFullscreen: 'Esci da schermo intero', outdated: 'È installata una nuova versione: ricarica la pagina per usarla.', reload: 'Ricarica', defaultView: 'Vista all’apertura', fullHelp: 'La scheda occupa tutta la larghezza. Per riempire la pagina usa una vista di tipo Pannello; il pulsante schermo intero nasconde anche la barra di Home Assistant.',
+  outdated: 'È installata una nuova versione: ricarica la pagina per usarla.', reload: 'Ricarica', defaultView: 'Vista all’apertura', fullHelp: 'La scheda occupa tutta la larghezza. Per riempire la pagina usa una vista di tipo Pannello.',
+  back: 'Indietro', selectedSlot: 'Fascia selezionata', noSlotYet: 'Aggiungi una fascia sulla linea del tempo.', state: 'Stato', noRoom: 'Senza stanza',
 };

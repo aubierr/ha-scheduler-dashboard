@@ -1,4 +1,4 @@
-import { mdiClose, mdiContentCopy, mdiPlay, mdiPlus, mdiTrashCanOutline } from '@mdi/js';
+import { mdiArrowLeft, mdiClose, mdiContentCopy, mdiPlay, mdiPlus, mdiTrashCanOutline } from '@mdi/js';
 import { LitElement, PropertyValues, html, nothing } from 'lit';
 import { copySchedule, createSchedule, removeSchedule, runSchedule, saveSchedule } from '../api';
 import { Key, Translate, languageOf, translator } from '../i18n';
@@ -28,6 +28,7 @@ export class SchedulerPlannerEditor extends LitElement {
     hass: { attribute: false },
     schedule: { attribute: false },
     initialSlot: { attribute: false },
+    page: { type: Boolean, reflect: true },
     draft: { state: true },
     selected: { state: true },
     query: { state: true },
@@ -44,6 +45,8 @@ export class SchedulerPlannerEditor extends LitElement {
   declare draft: Draft;
   /** Index, dans `schedule.timeslots`, de la plage à sélectionner à l'ouverture. */
   declare initialSlot: number;
+  /** Page entière (tableau de bord sur ordinateur) plutôt que fenêtre latérale (carte). */
+  declare page: boolean;
   declare selected: number;
   declare query: string;
   declare tagText: string;
@@ -62,6 +65,7 @@ export class SchedulerPlannerEditor extends LitElement {
     this.schedule = null;
     this.draft = emptyDraft();
     this.initialSlot = 0;
+    this.page = false;
     this.selected = 0;
     this.query = this.tagText = this.error = '';
     this.armed = '';
@@ -81,7 +85,8 @@ export class SchedulerPlannerEditor extends LitElement {
   }
 
   protected firstUpdated() {
-    this.renderRoot.querySelector('dialog')!.showModal();
+    this.renderRoot.querySelector('dialog')?.showModal();
+    if (this.page) this.scrollIntoView({ block: 'start' });
   }
 
   private get dirty() {
@@ -494,8 +499,8 @@ export class SchedulerPlannerEditor extends LitElement {
     </div>`;
   }
 
-  private options(t: Translate) {
-    return html`<details>
+  private options(t: Translate, open = false) {
+    return html`<details ?open=${open}>
       <summary>${t('options')}</summary>
       <label class="field"><span>${t('tags')}</span>
         <input .value=${this.tagText} @input=${(e: Event) => {
@@ -516,22 +521,89 @@ export class SchedulerPlannerEditor extends LitElement {
     </details>`;
   }
 
+  /** Liste des plages, pratique à la souris : un clic sélectionne la plage. */
+  private slotList(sun: SunTimes, t: Translate) {
+    const slots = this.draft.slots;
+    if (!slots.length) return nothing;
+    return html`<ol class="slots">
+      ${ranges(slots, sun).map((r) => {
+        const slot = slots[r.index];
+        return html`<li><button class=${r.index === this.selected ? 'sel' : ''} aria-pressed=${r.index === this.selected}
+            style=${toneStyle(slot)} @click=${() => (this.selected = r.index)}>
+          <i></i><time>${clock(r.start)}${r.stop === null ? '' : ` – ${clock(r.stop)}`}</time><span>${actionLabel(slot.actions[0], t)}</span>
+        </button></li>`;
+      })}
+    </ol>`;
+  }
+
+  private actions(t: Translate) {
+    if (!this.schedule) return nothing;
+    return html`<button class="btn danger ${this.armed === 'delete' ? 'armed' : ''}" ?disabled=${this.busy} @click=${() => this.deleteSchedule()}
+        title=${t('delete')} aria-label=${this.armed === 'delete' ? t('confirmDelete') : t('delete')}>${icon(mdiTrashCanOutline)}${this.armed === 'delete' ? t('confirmDelete') : nothing}</button>
+      <button class="btn" ?disabled=${this.busy || this.dirty} title=${t('duplicate')} aria-label=${t('duplicate')} @click=${() => this.duplicate(t)}>${icon(mdiContentCopy)}</button>
+      <button class="btn" ?disabled=${this.busy || this.dirty} title=${t('run')} aria-label=${t('run')}
+        @click=${() => this.call(() => runSchedule(this.hass, this.schedule!.entity_id))}>${icon(mdiPlay)}</button>`;
+  }
+
+  private messages(t: Translate, problem: string | null) {
+    return html`${problem ? html`<p class="problem" role="alert">${t(`err_${problem}` as Key)}</p>` : nothing}
+      ${this.error ? html`<p class="problem" role="alert">${this.error}</p>` : nothing}
+      ${this.armed === 'discard'
+        ? html`<button class="btn danger armed full discard" @click=${() => this.close(true)}>${t('discard')}</button>`
+        : nothing}`;
+  }
+
+  private nameField(t: Translate) {
+    const name = this.draft.name.trim();
+    const renamed = !!this.schedule && name !== '' && name !== (this.schedule.name ?? '');
+    return html`<label class="field"><span>${t('name')}</span>
+        <input .value=${this.draft.name} placeholder=${t('namePlaceholder')} @input=${(e: Event) => this.patchDraft({ name: value(e) })} />
+      </label>
+      ${renamed ? html`<p class="warn small">${t('renameWarning')}</p>` : nothing}`;
+  }
+
+  /** Page entière, pour un écran d'ordinateur : grande frise puis trois colonnes. */
+  private renderPage(t: Translate, sun: SunTimes, problem: string | null) {
+    return html`<div class="page">
+      <div class="page-head">
+        <button class="btn" @click=${() => this.close()}>${icon(mdiArrowLeft)} ${t('back')}</button>
+        <h2>${this.schedule ? scheduleName(this.hass, this.schedule) : t('new')}</h2>
+        ${this.actions(t)}
+        <button class="btn" @click=${() => this.close()}>${t('cancel')}</button>
+        <button class="btn primary" ?disabled=${this.busy} @click=${() => this.save()}>${t('save')}</button>
+      </div>
+      ${this.messages(t, problem)}
+      <div class="box">${this.timeline(sun, t)}</div>
+      <div class="cols">
+        <div class="box">
+          <h3>${t('selectedSlot')}</h3>
+          ${this.draft.slots.length ? this.slotForm(sun, t) : html`<p class="muted small">${t('noSlotYet')}</p>`}
+          ${this.slotList(sun, t)}
+        </div>
+        <div class="box">
+          ${this.nameField(t)}
+          ${this.devices(t)}
+        </div>
+        <div class="box">
+          ${this.days(t)}
+          ${this.options(t, true)}
+        </div>
+      </div>
+    </div>`;
+  }
+
   render() {
     const t = translator(languageOf(this.hass));
     const sun = sunTimes(this.hass);
     const problem = this.attempted ? validate(this.draft, sun) : null;
-    const name = this.draft.name.trim();
-    const renamed = !!this.schedule && name !== '' && name !== (this.schedule.name ?? '');
+    if (this.page) return this.renderPage(t, sun, problem);
     return html`<dialog @cancel=${(e: Event) => { e.preventDefault(); this.close(); }}>
       <header>
         <h2>${this.schedule ? scheduleName(this.hass, this.schedule) : t('new')}</h2>
         <button class="btn" aria-label=${t('close')} @click=${() => this.close()}>${icon(mdiClose)}</button>
       </header>
       <div class="body">
-        <label class="field"><span>${t('name')}</span>
-          <input .value=${this.draft.name} placeholder=${t('namePlaceholder')} @input=${(e: Event) => this.patchDraft({ name: value(e) })} />
-        </label>
-        ${renamed ? html`<p class="warn small">${t('renameWarning')}</p>` : nothing}
+        ${this.nameField(t)}
         ${this.devices(t)}
         ${this.timeline(sun, t)}
         ${this.slotForm(sun, t)}
@@ -539,19 +611,9 @@ export class SchedulerPlannerEditor extends LitElement {
         ${this.options(t)}
       </div>
       <footer>
-        ${problem ? html`<p class="problem" role="alert">${t(`err_${problem}`)}</p>` : nothing}
-        ${this.error ? html`<p class="problem" role="alert">${this.error}</p>` : nothing}
-        ${this.armed === 'discard'
-          ? html`<button class="btn danger armed full discard" @click=${() => this.close(true)}>${t('discard')}</button>`
-          : nothing}
+        ${this.messages(t, problem)}
         <div class="row">
-          ${this.schedule
-            ? html`<button class="btn danger ${this.armed === 'delete' ? 'armed' : ''}" ?disabled=${this.busy} @click=${() => this.deleteSchedule()}
-                  aria-label=${this.armed === 'delete' ? t('confirmDelete') : t('delete')}>${icon(mdiTrashCanOutline)}${this.armed === 'delete' ? t('confirmDelete') : nothing}</button>
-                <button class="btn" ?disabled=${this.busy || this.dirty} title=${t('duplicate')} aria-label=${t('duplicate')} @click=${() => this.duplicate(t)}>${icon(mdiContentCopy)}</button>
-                <button class="btn" ?disabled=${this.busy || this.dirty} title=${t('run')} aria-label=${t('run')}
-                  @click=${() => this.call(() => runSchedule(this.hass, this.schedule!.entity_id))}>${icon(mdiPlay)}</button>`
-            : nothing}
+          ${this.actions(t)}
           <span class="spacer"></span>
           <button class="btn" @click=${() => this.close()}>${t('cancel')}</button>
           <button class="btn primary" ?disabled=${this.busy} @click=${() => this.save()}>${t('save')}</button>

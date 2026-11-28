@@ -1,5 +1,5 @@
 import {
-  mdiAlertCircle, mdiCalendarClock, mdiCalendarWeek, mdiFormatListBulleted, mdiFullscreen, mdiFullscreenExit, mdiMagnify, mdiMenu, mdiPlus, mdiRefresh,
+  mdiAlertCircle, mdiCalendarClock, mdiCalendarWeek, mdiFormatListBulleted, mdiMagnify, mdiMenu, mdiPlus, mdiRefresh,
 } from '@mdi/js';
 import { css, html, nothing } from 'lit';
 import { Key, Translate, languageOf, translator } from '../i18n';
@@ -11,9 +11,9 @@ import type { Schedule } from '../types';
 import {
   actionLabel, domainLabel, domainStyle, friendly, icon, sunTimes, toneColor, zonedNow,
 } from '../view';
-import { dayBar } from './day-bar';
 import './editor';
-import { Item, buildItems, statusText, toggleItem, when } from './items';
+import { scheduleTable, tableStyles } from './table';
+import { Item, buildItems, toggleItem, when } from './items';
 import { ScheduleSource } from './source';
 import { isOutdated } from '../version';
 import { weekStyles, weekView } from './week-view';
@@ -24,7 +24,6 @@ export class SchedulerPlanner extends ScheduleSource {
   static properties = {
     narrow: { type: Boolean },
     panel: { attribute: false },
-    fullscreen: { state: true },
     view: { state: true },
     search: { state: true },
     room: { state: true },
@@ -42,7 +41,6 @@ export class SchedulerPlanner extends ScheduleSource {
   declare narrow: boolean;
   /** Fourni par Home Assistant au panneau ; contient la version installée. */
   declare panel?: { config?: { version?: string } };
-  declare fullscreen: boolean;
   declare view: View;
   declare search: string;
   declare room: string;
@@ -61,7 +59,6 @@ export class SchedulerPlanner extends ScheduleSource {
   constructor() {
     super();
     this.narrow = false;
-    this.fullscreen = false;
     this.view = 'today';
     this.search = this.room = this.type = this.tag = this.error = '';
     this.sort = 'next';
@@ -96,23 +93,6 @@ export class SchedulerPlanner extends ScheduleSource {
     return { view: 'today' };
   }
 
-  private readonly onFullscreen = () => (this.fullscreen = document.fullscreenElement === this);
-
-  connectedCallback() {
-    super.connectedCallback();
-    document.addEventListener('fullscreenchange', this.onFullscreen);
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback();
-    document.removeEventListener('fullscreenchange', this.onFullscreen);
-  }
-
-  private toggleFullscreen() {
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    else this.requestFullscreen().catch(() => {});
-  }
-
   private items(): Item[] {
     return buildItems(this.hass!, this.schedules ?? []);
   }
@@ -121,51 +101,16 @@ export class SchedulerPlanner extends ScheduleSource {
     return when(this.hass!, date, language);
   }
 
-  private status(item: Item, sun: SunTimes, t: Translate, language: string): string {
-    return statusText(this.hass!, item, sun, t, language);
-  }
-
   private async toggle(item: Item, event: Event) {
     this.error = await toggleItem(this.hass!, item, event);
   }
 
-  private tile(item: Item, sun: SunTimes, t: Translate, language: string) {
-    const { schedule } = item;
-    const { path, color } = domainStyle(item.domain);
-    const today = zonedNow(this.hass!);
-    const devices = targetsOf(schedule.timeslots).map((e) => friendly(this.hass!, e)).join(', ');
-    return html`<article class="tile ${item.enabled ? '' : 'off'}" style="--c:${color}">
-      <button class="open" @click=${() => this.open(schedule)} aria-label="${t('edit')} ${item.name}"></button>
-      <span class="badge">${icon(path)}</span>
-      <div class="info">
-        <h3>${item.name}</h3>
-        <p class="muted small">${this.status(item, sun, t, language)}</p>
-      </div>
-      <label class="switch">
-        <input type="checkbox" role="switch" .checked=${item.enabled} @change=${(e: Event) => this.toggle(item, e)} aria-label=${item.name} />
-        <span></span>
-      </label>
-      <div class="wide" title=${devices}>
-        ${dayBar(schedule.timeslots, sun, runsOn(schedule, today) ? today.getHours() * 60 + today.getMinutes() : null, color, t, item.enabled)}
-        <div class="chips">
-          <span class="chip">${this.dayLabel(schedule.weekdays, t, language)}</span>
-          ${item.rooms.map((r) => html`<span class="chip">${r}</span>`)}
-          ${schedule.timeslots.some((s) => s.conditions?.length) ? html`<span class="chip">${t('conditions')}</span>` : nothing}
-          ${schedule.end_date ? html`<span class="chip">→ ${schedule.end_date}</span>` : nothing}
-          ${schedule.tags.map((tag) => html`<span class="chip">#${tag}</span>`)}
-        </div>
-      </div>
-    </article>`;
-  }
-
-  private dayLabel(weekdays: string[], t: Translate, language: string) {
-    for (const key of ['daily', 'workday', 'weekend'] as const) if (weekdays.includes(key)) return t(key);
-    const order = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-    // Le 1er janvier 2024 était un lundi.
-    return order
-      .filter((d) => weekdays.includes(d))
-      .map((d) => new Date(2024, 0, 1 + order.indexOf(d)).toLocaleDateString(language, { weekday: 'short' }))
-      .join(' ');
+  private table(items: Item[], sun: SunTimes, t: Translate, language: string, compare: (a: Item, b: Item) => number) {
+    return scheduleTable({
+      hass: this.hass!, items, sun, t, language, compare,
+      onOpen: (schedule) => this.open(schedule),
+      onToggle: (item, event) => this.toggle(item, event),
+    });
   }
 
   private todayView(items: Item[], sun: SunTimes, t: Translate, language: string) {
@@ -185,7 +130,7 @@ export class SchedulerPlanner extends ScheduleSource {
         <section>
           <h2>${t('runningToday')}</h2>
           ${todays.length
-            ? html`<div class="grid">${[...todays].sort((a, b) => first(a) - first(b)).map((i) => this.tile(i, sun, t, language))}</div>`
+            ? this.table(todays, sun, t, language, (a, b) => first(a) - first(b) || a.name.localeCompare(b.name))
             : html`<p class="empty">${t('emptyToday')}</p>`}
         </section>
         ${upcoming.length
@@ -245,11 +190,11 @@ export class SchedulerPlanner extends ScheduleSource {
   }
 
   private allView(items: Item[], sun: SunTimes, t: Translate, language: string) {
-    const shown = this.filtered(items).sort((a, b) =>
+    const shown = this.filtered(items);
+    const compare = (a: Item, b: Item) =>
       this.sort === 'next'
         ? (a.next?.getTime() ?? Infinity) - (b.next?.getTime() ?? Infinity) || a.name.localeCompare(b.name)
-        : a.name.localeCompare(b.name),
-    );
+        : a.name.localeCompare(b.name);
     const sorter = html`<select aria-label=${t('sort')} @change=${(e: Event) => (this.sort = (e.target as HTMLSelectElement).value as 'next' | 'name')}>
       ${(['next', 'name'] as const).map((s) =>
         html`<option value=${s} ?selected=${s === this.sort}>${t((s === 'next' ? 'sortNext' : 'sortName') as Key)}</option>`)}
@@ -257,7 +202,7 @@ export class SchedulerPlanner extends ScheduleSource {
     return html`
       ${this.filterBar(items, t, sorter)}
       ${shown.length
-        ? html`<div class="grid">${shown.map((i) => this.tile(i, sun, t, language))}</div>`
+        ? this.table(shown, sun, t, language, compare)
         : html`<p class="empty">${items.length ? t('emptyFiltered') : t('empty')}</p>`}
     `;
   }
@@ -289,6 +234,11 @@ export class SchedulerPlanner extends ScheduleSource {
       html`<button class=${this.view === view ? 'active' : ''} aria-current=${this.view === view ? 'page' : 'false'} @click=${() => (this.view = view)}>
         ${icon(path)}<span>${label}</span>
       </button>`;
+    if (this.editing !== undefined)
+      return html`<div class="shell">
+        <scheduler-planner-editor page .hass=${this.hass} .schedule=${this.editing} .initialSlot=${this.editingSlot}
+          @editor-close=${() => (this.editing = undefined)}></scheduler-planner-editor>
+      </div>`;
     return html`<div class="shell">
       <header>
         ${this.hasAttribute('data-panel') && (this.narrow || this.hass.dockedSidebar === 'always_hidden')
@@ -297,10 +247,6 @@ export class SchedulerPlanner extends ScheduleSource {
           : nothing}
         <h1>${t('title')}</h1>
         <nav>${tab('today', mdiCalendarClock, t('today'))}${tab('week', mdiCalendarWeek, t('week'))}${tab('all', mdiFormatListBulleted, t('all'))}</nav>
-        ${document.fullscreenEnabled
-          ? html`<button class="btn" title=${t(this.fullscreen ? 'exitFullscreen' : 'fullscreen')} aria-label=${t(this.fullscreen ? 'exitFullscreen' : 'fullscreen')}
-              @click=${() => this.toggleFullscreen()}>${icon(this.fullscreen ? mdiFullscreenExit : mdiFullscreen)}</button>`
-          : nothing}
         <button class="btn primary new" aria-label=${t('new')} ?disabled=${!this.schedules} @click=${() => this.open(null)}>${icon(mdiPlus)}<span>${t('new')}</span></button>
       </header>
       <main>
@@ -320,9 +266,6 @@ export class SchedulerPlanner extends ScheduleSource {
                 ? this.weekPage(items, sun, t, language)
                 : this.allView(items, sun, t, language)}
       </main>
-      ${this.editing === undefined
-        ? nothing
-        : html`<scheduler-planner-editor .hass=${this.hass} .schedule=${this.editing} .initialSlot=${this.editingSlot} @editor-close=${() => (this.editing = undefined)}></scheduler-planner-editor>`}
     </div>`;
   }
 
@@ -330,15 +273,14 @@ export class SchedulerPlanner extends ScheduleSource {
     base,
     controls,
     weekStyles,
+    tableStyles,
     css`
       :host { display: block; background: var(--sp-bg); min-height: 100%; container-type: inline-size; }
-      /* En panneau latéral, l'élément gère lui-même le défilement et les marges de sécurité du téléphone. */
-      /* Plein écran : l'élément défile lui-même. */
-      :host(:fullscreen) { overflow-y: auto; }
       .update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sp-accent) 14%, var(--sp-card)); }
       .update .btn { margin-left: auto; }
+      /* En panneau latéral, l'élément gère lui-même le défilement et les marges de sécurité du téléphone. */
       :host([data-panel]) { height: 100vh; height: 100dvh; overflow-y: auto; padding-top: var(--safe-area-inset-top, 0px); padding-bottom: var(--safe-area-inset-bottom, 0px); }
-      .shell { max-width: 1500px; margin: 0 auto; padding: 16px; }
+      .shell { max-width: 1900px; margin: 0 auto; padding: 16px; }
       .menu { padding: 8px 10px; }
       header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
       h1 { margin: 0; font-size: 1.6rem; font-weight: 600; margin-right: auto; }
@@ -378,8 +320,8 @@ export class SchedulerPlanner extends ScheduleSource {
       .search input { width: 100%; padding-left: 38px; }
       .empty { text-align: center; color: var(--sp-muted); padding: 32px 12px; }
       .alert { display: flex; gap: 8px; align-items: center; color: var(--sp-danger); }
-      @container (min-width: 1000px) {
-        .today { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+      @container (min-width: 1200px) {
+        .today { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
       }
       @container (max-width: 640px) {
         .shell { padding: 12px; }

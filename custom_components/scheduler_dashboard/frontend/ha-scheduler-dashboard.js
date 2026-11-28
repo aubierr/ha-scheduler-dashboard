@@ -1,39 +1,39 @@
 // node_modules/@mdi/js/mdi.js
-var e = "M19,18.31V20A2,2 0 0,1 17,22H7A2,2 0 0,1 5,20V16.3C4.54,16.12 3.95,16 3,16A1,1 0 0,1 2,15A1,1 0 0,1 3,14C3.82,14 4.47,14.08 5,14.21V12.3C4.54,12.12 3.95,12 3,12A1,1 0 0,1 2,11A1,1 0 0,1 3,10C3.82,10 4.47,10.08 5,10.21V8.3C4.54,8.12 3.95,8 3,8A1,1 0 0,1 2,7A1,1 0 0,1 3,6C3.82,6 4.47,6.08 5,6.21V4A2,2 0 0,1 7,2H17A2,2 0 0,1 19,4V6.16C20.78,6.47 21.54,7.13 21.71,7.29C22.1,7.68 22.1,8.32 21.71,8.71C21.32,9.1 20.8,9.09 20.29,8.71V8.71C20.29,8.71 19.25,8 17,8C15.74,8 14.91,8.41 13.95,8.9C12.91,9.41 11.74,10 10,10C9.64,10 9.31,10 9,9.96V7.95C9.3,8 9.63,8 10,8C11.26,8 12.09,7.59 13.05,7.11C14.09,6.59 15.27,6 17,6V4H7V20H17V18C18.5,18 18.97,18.29 19,18.31M17,10C15.27,10 14.09,10.59 13.05,11.11C12.09,11.59 11.26,12 10,12C9.63,12 9.3,12 9,11.95V13.96C9.31,14 9.64,14 10,14C11.74,14 12.91,13.41 13.95,12.9C14.91,12.42 15.74,12 17,12C19.25,12 20.29,12.71 20.29,12.71V12.71C20.8,13.1 21.32,13.1 21.71,12.71C22.1,12.32 22.1,11.69 21.71,11.29C21.5,11.08 20.25,10 17,10M17,14C15.27,14 14.09,14.59 13.05,15.11C12.09,15.59 11.26,16 10,16C9.63,16 9.3,16 9,15.95V17.96C9.31,18 9.64,18 10,18C11.74,18 12.91,17.41 13.95,16.9C14.91,16.42 15.74,16 17,16C19.25,16 20.29,16.71 20.29,16.71V16.71C20.8,17.1 21.32,17.1 21.71,16.71C22.1,16.32 22.1,15.69 21.71,15.29C21.5,15.08 20.25,14 17,14Z", t = "M11 9C8.79 9 7 10.79 7 13S8.79 17 11 17 15 15.21 15 13 13.21 9 11 9M11 15C9.9 15 9 14.11 9 13S9.9 11 11 11 13 11.9 13 13 12.11 15 11 15M7 4H14C16.21 4 18 5.79 18 8V9H16V8C16 6.9 15.11 6 14 6H7C5.9 6 5 6.9 5 8V20H16V18H18V22H3V8C3 5.79 4.79 4 7 4M19 10.5C19 10.5 21 12.67 21 14C21 15.1 20.1 16 19 16S17 15.1 17 14C17 12.67 19 10.5 19 10.5", n = "M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z", r = "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z", i = "M12,11A1,1 0 0,0 11,12A1,1 0 0,0 12,13A1,1 0 0,0 13,12A1,1 0 0,0 12,11M12.5,2C17,2 17.11,5.57 14.75,6.75C13.76,7.24 13.32,8.29 13.13,9.22C13.61,9.42 14.03,9.73 14.35,10.13C18.05,8.13 22.03,8.92 22.03,12.5C22.03,17 18.46,17.1 17.28,14.73C16.78,13.74 15.72,13.3 14.79,13.11C14.59,13.59 14.28,14 13.88,14.34C15.87,18.03 15.08,22 11.5,22C7,22 6.91,18.42 9.27,17.24C10.25,16.75 10.69,15.71 10.89,14.79C10.4,14.59 9.97,14.27 9.65,13.87C5.96,15.85 2,15.07 2,11.5C2,7 5.56,6.89 6.74,9.26C7.24,10.25 8.29,10.68 9.22,10.87C9.41,10.39 9.73,9.97 10.14,9.65C8.15,5.96 8.94,2 12.5,2Z", a = "M7,2V13H10V22L17,10H13L17,2H7Z", o = "M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z", s = "M17.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,9A1.5,1.5 0 0,1 19,10.5A1.5,1.5 0 0,1 17.5,12M14.5,8A1.5,1.5 0 0,1 13,6.5A1.5,1.5 0 0,1 14.5,5A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 14.5,8M9.5,8A1.5,1.5 0 0,1 8,6.5A1.5,1.5 0 0,1 9.5,5A1.5,1.5 0 0,1 11,6.5A1.5,1.5 0 0,1 9.5,8M6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A1.5,1.5 0 0,0 13.5,19.5C13.5,19.11 13.35,18.76 13.11,18.5C12.88,18.23 12.73,17.88 12.73,17.5A1.5,1.5 0 0,1 14.23,16H16A5,5 0 0,0 21,11C21,6.58 16.97,3 12,3Z", c = "M8,5.14V19.14L19,12.14L8,5.14Z", l = "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z", u = "M16,7V3H14V7H10V3H8V7H8C7,7 6,8 6,9V14.5L9.5,18V21H14.5V18L18,14.5V9C18,8 17,7 16,7Z", ee = "M12,2C14.65,2 17.19,3.06 19.07,4.93L17.65,6.35C16.15,4.85 14.12,4 12,4C9.88,4 7.84,4.84 6.35,6.35L4.93,4.93C6.81,3.06 9.35,2 12,2M3.66,6.5L5.11,7.94C4.39,9.17 4,10.57 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12C20,10.57 19.61,9.17 18.88,7.94L20.34,6.5C21.42,8.12 22,10.04 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12C2,10.04 2.58,8.12 3.66,6.5M12,6A6,6 0 0,1 18,12C18,13.59 17.37,15.12 16.24,16.24L14.83,14.83C14.08,15.58 13.06,16 12,16C10.94,16 9.92,15.58 9.17,14.83L7.76,16.24C6.63,15.12 6,13.59 6,12A6,6 0 0,1 12,6M12,8A1,1 0 0,0 11,9A1,1 0 0,0 12,10A1,1 0 0,0 13,9A1,1 0 0,0 12,8Z", te = "M12,12A3,3 0 0,0 9,15A3,3 0 0,0 12,18A3,3 0 0,0 15,15A3,3 0 0,0 12,12M12,20A5,5 0 0,1 7,15A5,5 0 0,1 12,10A5,5 0 0,1 17,15A5,5 0 0,1 12,20M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8C10.89,8 10,7.1 10,6C10,4.89 10.89,4 12,4M17,2H7C5.89,2 5,2.89 5,4V20A2,2 0 0,0 7,22H17A2,2 0 0,0 19,20V4C19,2.89 18.1,2 17,2Z", ne = "M16.95,16.95L14.83,14.83C15.55,14.1 16,13.1 16,12C16,11.26 15.79,10.57 15.43,10L17.6,7.81C18.5,9 19,10.43 19,12C19,13.93 18.22,15.68 16.95,16.95M12,5C13.57,5 15,5.5 16.19,6.4L14,8.56C13.43,8.21 12.74,8 12,8A4,4 0 0,0 8,12C8,13.1 8.45,14.1 9.17,14.83L7.05,16.95C5.78,15.68 5,13.93 5,12A7,7 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z", re = "M17,7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7M17,15A3,3 0 0,1 14,12A3,3 0 0,1 17,9A3,3 0 0,1 20,12A3,3 0 0,1 17,15Z", d = "M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z", ie = "M3,17V19H9V17H3M3,5V7H13V5H3M13,21V19H21V17H13V15H11V21H13M7,9V11H3V13H7V15H9V9H7M21,13V11H11V13H21M15,9H17V7H21V5H17V3H15V9Z", f = "M4 22H2V2H4M22 2H20V22H22M17.24 5.34L13.24 9.34A3 3 0 0 0 9.24 13.34L5.24 17.34L6.66 18.76L10.66 14.76A3 3 0 0 0 14.66 10.76L18.66 6.76Z", ae = "M8 2C6.89 2 6 2.89 6 4V16C6 17.11 6.89 18 8 18H9V20H6V22H9C10.11 22 11 21.11 11 20V18H13V20C13 21.11 13.89 22 15 22H18V20H15V18H16C17.11 18 18 17.11 18 16V4C18 2.89 17.11 2 16 2H8M12 4.97A2 2 0 0 1 14 6.97A2 2 0 0 1 12 8.97A2 2 0 0 1 10 6.97A2 2 0 0 1 12 4.97M10 14.5H14V16H10V14.5Z", oe = "M3 4H21V8H19V20H17V8H7V20H5V8H3V4M8 9H16V11H8V9M8 12H16V14H8V12M8 15H16V17H8V15M8 18H16V20H8V18Z", se = globalThis, ce = se.ShadowRoot && (se.ShadyCSS === void 0 || se.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, le = Symbol(), ue = /* @__PURE__ */ new WeakMap(), de = class {
+var e = "M19,18.31V20A2,2 0 0,1 17,22H7A2,2 0 0,1 5,20V16.3C4.54,16.12 3.95,16 3,16A1,1 0 0,1 2,15A1,1 0 0,1 3,14C3.82,14 4.47,14.08 5,14.21V12.3C4.54,12.12 3.95,12 3,12A1,1 0 0,1 2,11A1,1 0 0,1 3,10C3.82,10 4.47,10.08 5,10.21V8.3C4.54,8.12 3.95,8 3,8A1,1 0 0,1 2,7A1,1 0 0,1 3,6C3.82,6 4.47,6.08 5,6.21V4A2,2 0 0,1 7,2H17A2,2 0 0,1 19,4V6.16C20.78,6.47 21.54,7.13 21.71,7.29C22.1,7.68 22.1,8.32 21.71,8.71C21.32,9.1 20.8,9.09 20.29,8.71V8.71C20.29,8.71 19.25,8 17,8C15.74,8 14.91,8.41 13.95,8.9C12.91,9.41 11.74,10 10,10C9.64,10 9.31,10 9,9.96V7.95C9.3,8 9.63,8 10,8C11.26,8 12.09,7.59 13.05,7.11C14.09,6.59 15.27,6 17,6V4H7V20H17V18C18.5,18 18.97,18.29 19,18.31M17,10C15.27,10 14.09,10.59 13.05,11.11C12.09,11.59 11.26,12 10,12C9.63,12 9.3,12 9,11.95V13.96C9.31,14 9.64,14 10,14C11.74,14 12.91,13.41 13.95,12.9C14.91,12.42 15.74,12 17,12C19.25,12 20.29,12.71 20.29,12.71V12.71C20.8,13.1 21.32,13.1 21.71,12.71C22.1,12.32 22.1,11.69 21.71,11.29C21.5,11.08 20.25,10 17,10M17,14C15.27,14 14.09,14.59 13.05,15.11C12.09,15.59 11.26,16 10,16C9.63,16 9.3,16 9,15.95V17.96C9.31,18 9.64,18 10,18C11.74,18 12.91,17.41 13.95,16.9C14.91,16.42 15.74,16 17,16C19.25,16 20.29,16.71 20.29,16.71V16.71C20.8,17.1 21.32,17.1 21.71,16.71C22.1,16.32 22.1,15.69 21.71,15.29C21.5,15.08 20.25,14 17,14Z", t = "M11 9C8.79 9 7 10.79 7 13S8.79 17 11 17 15 15.21 15 13 13.21 9 11 9M11 15C9.9 15 9 14.11 9 13S9.9 11 11 11 13 11.9 13 13 12.11 15 11 15M7 4H14C16.21 4 18 5.79 18 8V9H16V8C16 6.9 15.11 6 14 6H7C5.9 6 5 6.9 5 8V20H16V18H18V22H3V8C3 5.79 4.79 4 7 4M19 10.5C19 10.5 21 12.67 21 14C21 15.1 20.1 16 19 16S17 15.1 17 14C17 12.67 19 10.5 19 10.5", n = "M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z", r = "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z", i = "M12,11A1,1 0 0,0 11,12A1,1 0 0,0 12,13A1,1 0 0,0 13,12A1,1 0 0,0 12,11M12.5,2C17,2 17.11,5.57 14.75,6.75C13.76,7.24 13.32,8.29 13.13,9.22C13.61,9.42 14.03,9.73 14.35,10.13C18.05,8.13 22.03,8.92 22.03,12.5C22.03,17 18.46,17.1 17.28,14.73C16.78,13.74 15.72,13.3 14.79,13.11C14.59,13.59 14.28,14 13.88,14.34C15.87,18.03 15.08,22 11.5,22C7,22 6.91,18.42 9.27,17.24C10.25,16.75 10.69,15.71 10.89,14.79C10.4,14.59 9.97,14.27 9.65,13.87C5.96,15.85 2,15.07 2,11.5C2,7 5.56,6.89 6.74,9.26C7.24,10.25 8.29,10.68 9.22,10.87C9.41,10.39 9.73,9.97 10.14,9.65C8.15,5.96 8.94,2 12.5,2Z", a = "M7,2V13H10V22L17,10H13L17,2H7Z", o = "M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z", s = "M17.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,9A1.5,1.5 0 0,1 19,10.5A1.5,1.5 0 0,1 17.5,12M14.5,8A1.5,1.5 0 0,1 13,6.5A1.5,1.5 0 0,1 14.5,5A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 14.5,8M9.5,8A1.5,1.5 0 0,1 8,6.5A1.5,1.5 0 0,1 9.5,5A1.5,1.5 0 0,1 11,6.5A1.5,1.5 0 0,1 9.5,8M6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A1.5,1.5 0 0,0 13.5,19.5C13.5,19.11 13.35,18.76 13.11,18.5C12.88,18.23 12.73,17.88 12.73,17.5A1.5,1.5 0 0,1 14.23,16H16A5,5 0 0,0 21,11C21,6.58 16.97,3 12,3Z", c = "M8,5.14V19.14L19,12.14L8,5.14Z", l = "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z", u = "M16,7V3H14V7H10V3H8V7H8C7,7 6,8 6,9V14.5L9.5,18V21H14.5V18L18,14.5V9C18,8 17,7 16,7Z", ee = "M12,2C14.65,2 17.19,3.06 19.07,4.93L17.65,6.35C16.15,4.85 14.12,4 12,4C9.88,4 7.84,4.84 6.35,6.35L4.93,4.93C6.81,3.06 9.35,2 12,2M3.66,6.5L5.11,7.94C4.39,9.17 4,10.57 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12C20,10.57 19.61,9.17 18.88,7.94L20.34,6.5C21.42,8.12 22,10.04 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12C2,10.04 2.58,8.12 3.66,6.5M12,6A6,6 0 0,1 18,12C18,13.59 17.37,15.12 16.24,16.24L14.83,14.83C14.08,15.58 13.06,16 12,16C10.94,16 9.92,15.58 9.17,14.83L7.76,16.24C6.63,15.12 6,13.59 6,12A6,6 0 0,1 12,6M12,8A1,1 0 0,0 11,9A1,1 0 0,0 12,10A1,1 0 0,0 13,9A1,1 0 0,0 12,8Z", te = "M12,12A3,3 0 0,0 9,15A3,3 0 0,0 12,18A3,3 0 0,0 15,15A3,3 0 0,0 12,12M12,20A5,5 0 0,1 7,15A5,5 0 0,1 12,10A5,5 0 0,1 17,15A5,5 0 0,1 12,20M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8C10.89,8 10,7.1 10,6C10,4.89 10.89,4 12,4M17,2H7C5.89,2 5,2.89 5,4V20A2,2 0 0,0 7,22H17A2,2 0 0,0 19,20V4C19,2.89 18.1,2 17,2Z", ne = "M16.95,16.95L14.83,14.83C15.55,14.1 16,13.1 16,12C16,11.26 15.79,10.57 15.43,10L17.6,7.81C18.5,9 19,10.43 19,12C19,13.93 18.22,15.68 16.95,16.95M12,5C13.57,5 15,5.5 16.19,6.4L14,8.56C13.43,8.21 12.74,8 12,8A4,4 0 0,0 8,12C8,13.1 8.45,14.1 9.17,14.83L7.05,16.95C5.78,15.68 5,13.93 5,12A7,7 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z", re = "M17,7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7M17,15A3,3 0 0,1 14,12A3,3 0 0,1 17,9A3,3 0 0,1 20,12A3,3 0 0,1 17,15Z", d = "M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z", ie = "M3,17V19H9V17H3M3,5V7H13V5H3M13,21V19H21V17H13V15H11V21H13M7,9V11H3V13H7V15H9V9H7M21,13V11H11V13H21M15,9H17V7H21V5H17V3H15V9Z", ae = "M4 22H2V2H4M22 2H20V22H22M17.24 5.34L13.24 9.34A3 3 0 0 0 9.24 13.34L5.24 17.34L6.66 18.76L10.66 14.76A3 3 0 0 0 14.66 10.76L18.66 6.76Z", oe = "M8 2C6.89 2 6 2.89 6 4V16C6 17.11 6.89 18 8 18H9V20H6V22H9C10.11 22 11 21.11 11 20V18H13V20C13 21.11 13.89 22 15 22H18V20H15V18H16C17.11 18 18 17.11 18 16V4C18 2.89 17.11 2 16 2H8M12 4.97A2 2 0 0 1 14 6.97A2 2 0 0 1 12 8.97A2 2 0 0 1 10 6.97A2 2 0 0 1 12 4.97M10 14.5H14V16H10V14.5Z", se = "M3 4H21V8H19V20H17V8H7V20H5V8H3V4M8 9H16V11H8V9M8 12H16V14H8V12M8 15H16V17H8V15M8 18H16V20H8V18Z", ce = globalThis, le = ce.ShadowRoot && (ce.ShadyCSS === void 0 || ce.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ue = Symbol(), de = /* @__PURE__ */ new WeakMap(), fe = class {
 	constructor(e, t, n) {
-		if (this._$cssResult$ = !0, n !== le) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+		if (this._$cssResult$ = !0, n !== ue) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
 		this.cssText = e, this.t = t;
 	}
 	get styleSheet() {
 		let e = this.o, t = this.t;
-		if (ce && e === void 0) {
+		if (le && e === void 0) {
 			let n = t !== void 0 && t.length === 1;
-			n && (e = ue.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), n && ue.set(t, e));
+			n && (e = de.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), n && de.set(t, e));
 		}
 		return e;
 	}
 	toString() {
 		return this.cssText;
 	}
-}, fe = (e) => new de(typeof e == "string" ? e : e + "", void 0, le), p = (e, ...t) => new de(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
+}, pe = (e) => new fe(typeof e == "string" ? e : e + "", void 0, ue), f = (e, ...t) => new fe(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
 	if (!0 === e._$cssResult$) return e.cssText;
 	if (typeof e == "number") return e;
 	throw Error("Value passed to 'css' function must be a 'css' function result: " + e + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-})(n) + e[r + 1], e[0]), e, le), pe = (e, t) => {
-	if (ce) e.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
+})(n) + e[r + 1], e[0]), e, ue), me = (e, t) => {
+	if (le) e.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
 	else for (let n of t) {
-		let t = document.createElement("style"), r = se.litNonce;
+		let t = document.createElement("style"), r = ce.litNonce;
 		r !== void 0 && t.setAttribute("nonce", r), t.textContent = n.cssText, e.appendChild(t);
 	}
-}, me = ce ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
+}, he = le ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
-	return fe(t);
-})(e) : e, { is: he, defineProperty: ge, getOwnPropertyDescriptor: _e, getOwnPropertyNames: ve, getOwnPropertySymbols: ye, getPrototypeOf: be } = Object, xe = globalThis, Se = xe.trustedTypes, Ce = Se ? Se.emptyScript : "", we = xe.reactiveElementPolyfillSupport, Te = (e, t) => e, Ee = {
+	return pe(t);
+})(e) : e, { is: ge, defineProperty: _e, getOwnPropertyDescriptor: ve, getOwnPropertyNames: ye, getOwnPropertySymbols: be, getPrototypeOf: xe } = Object, Se = globalThis, Ce = Se.trustedTypes, we = Ce ? Ce.emptyScript : "", Te = Se.reactiveElementPolyfillSupport, Ee = (e, t) => e, De = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
-				e = e ? Ce : null;
+				e = e ? we : null;
 				break;
 			case Object:
 			case Array: e = e == null ? e : JSON.stringify(e);
@@ -58,30 +58,30 @@ var e = "M19,18.31V20A2,2 0 0,1 17,22H7A2,2 0 0,1 5,20V16.3C4.54,16.12 3.95,16 3
 		}
 		return n;
 	}
-}, De = (e, t) => !he(e, t), Oe = {
+}, Oe = (e, t) => !ge(e, t), ke = {
 	attribute: !0,
 	type: String,
-	converter: Ee,
+	converter: De,
 	reflect: !1,
 	useDefault: !1,
-	hasChanged: De
+	hasChanged: Oe
 };
-Symbol.metadata ??= Symbol("metadata"), xe.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var m = class extends HTMLElement {
+Symbol.metadata ??= Symbol("metadata"), Se.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+var p = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
 	}
 	static get observedAttributes() {
 		return this.finalize(), this._$Eh && [...this._$Eh.keys()];
 	}
-	static createProperty(e, t = Oe) {
+	static createProperty(e, t = ke) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
-			r !== void 0 && ge(this.prototype, e, r);
+			r !== void 0 && _e(this.prototype, e, r);
 		}
 	}
 	static getPropertyDescriptor(e, t, n) {
-		let { get: r, set: i } = _e(this.prototype, e) ?? {
+		let { get: r, set: i } = ve(this.prototype, e) ?? {
 			get() {
 				return this[t];
 			},
@@ -100,17 +100,17 @@ var m = class extends HTMLElement {
 		};
 	}
 	static getPropertyOptions(e) {
-		return this.elementProperties.get(e) ?? Oe;
+		return this.elementProperties.get(e) ?? ke;
 	}
 	static _$Ei() {
-		if (this.hasOwnProperty(Te("elementProperties"))) return;
-		let e = be(this);
+		if (this.hasOwnProperty(Ee("elementProperties"))) return;
+		let e = xe(this);
 		e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
 	}
 	static finalize() {
-		if (this.hasOwnProperty(Te("finalized"))) return;
-		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(Te("properties"))) {
-			let e = this.properties, t = [...ve(e), ...ye(e)];
+		if (this.hasOwnProperty(Ee("finalized"))) return;
+		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(Ee("properties"))) {
+			let e = this.properties, t = [...ye(e), ...be(e)];
 			for (let n of t) this.createProperty(n, e[n]);
 		}
 		let e = this[Symbol.metadata];
@@ -129,8 +129,8 @@ var m = class extends HTMLElement {
 		let t = [];
 		if (Array.isArray(e)) {
 			let n = new Set(e.flat(1 / 0).reverse());
-			for (let e of n) t.unshift(me(e));
-		} else e !== void 0 && t.push(me(e));
+			for (let e of n) t.unshift(he(e));
+		} else e !== void 0 && t.push(he(e));
 		return t;
 	}
 	static _$Eu(e, t) {
@@ -156,7 +156,7 @@ var m = class extends HTMLElement {
 	}
 	createRenderRoot() {
 		let e = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-		return pe(e, this.constructor.elementStyles), e;
+		return me(e, this.constructor.elementStyles), e;
 	}
 	connectedCallback() {
 		this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((e) => e.hostConnected?.());
@@ -171,14 +171,14 @@ var m = class extends HTMLElement {
 	_$ET(e, t) {
 		let n = this.constructor.elementProperties.get(e), r = this.constructor._$Eu(e, n);
 		if (r !== void 0 && !0 === n.reflect) {
-			let i = (n.converter?.toAttribute === void 0 ? Ee : n.converter).toAttribute(t, n.type);
+			let i = (n.converter?.toAttribute === void 0 ? De : n.converter).toAttribute(t, n.type);
 			this._$Em = e, i == null ? this.removeAttribute(r) : this.setAttribute(r, i), this._$Em = null;
 		}
 	}
 	_$AK(e, t) {
 		let n = this.constructor, r = n._$Eh.get(e);
 		if (r !== void 0 && this._$Em !== r) {
-			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? Ee : e.converter;
+			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? De : e.converter;
 			this._$Em = r;
 			let a = i.fromAttribute(t, e.type);
 			this[r] = a ?? this._$Ej?.get(r) ?? a, this._$Em = null;
@@ -187,7 +187,7 @@ var m = class extends HTMLElement {
 	requestUpdate(e, t, n, r = !1, i) {
 		if (e !== void 0) {
 			let a = this.constructor;
-			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? De)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
+			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? Oe)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
 			this.C(e, t, n);
 		}
 		!1 === this.isUpdatePending && (this._$ES = this._$EP());
@@ -251,88 +251,88 @@ var m = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-m.elementStyles = [], m.shadowRootOptions = { mode: "open" }, m[Te("elementProperties")] = /* @__PURE__ */ new Map(), m[Te("finalized")] = /* @__PURE__ */ new Map(), we?.({ ReactiveElement: m }), (xe.reactiveElementVersions ??= []).push("2.1.2");
+p.elementStyles = [], p.shadowRootOptions = { mode: "open" }, p[Ee("elementProperties")] = /* @__PURE__ */ new Map(), p[Ee("finalized")] = /* @__PURE__ */ new Map(), Te?.({ ReactiveElement: p }), (Se.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var ke = globalThis, Ae = (e) => e, je = ke.trustedTypes, Me = je ? je.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Ne = "$lit$", h = `lit$${Math.random().toFixed(9).slice(2)}$`, Pe = "?" + h, Fe = `<${Pe}>`, g = document, _ = () => g.createComment(""), v = (e) => e === null || typeof e != "object" && typeof e != "function", Ie = Array.isArray, Le = (e) => Ie(e) || typeof e?.[Symbol.iterator] == "function", Re = "[ 	\n\f\r]", y = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ze = /-->/g, Be = />/g, b = RegExp(`>|${Re}(?:([^\\s"'>=/]+)(${Re}*=${Re}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), Ve = /'/g, He = /"/g, Ue = /^(?:script|style|textarea|title)$/i, We = (e) => (t, ...n) => ({
+var Ae = globalThis, je = (e) => e, Me = Ae.trustedTypes, Ne = Me ? Me.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Pe = "$lit$", m = `lit$${Math.random().toFixed(9).slice(2)}$`, Fe = "?" + m, Ie = `<${Fe}>`, h = document, g = () => h.createComment(""), _ = (e) => e === null || typeof e != "object" && typeof e != "function", Le = Array.isArray, Re = (e) => Le(e) || typeof e?.[Symbol.iterator] == "function", ze = "[ 	\n\f\r]", v = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Be = /-->/g, Ve = />/g, y = RegExp(`>|${ze}(?:([^\\s"'>=/]+)(${ze}*=${ze}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), He = /'/g, Ue = /"/g, We = /^(?:script|style|textarea|title)$/i, Ge = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), x = We(1), Ge = We(2), S = Symbol.for("lit-noChange"), C = Symbol.for("lit-nothing"), Ke = /* @__PURE__ */ new WeakMap(), w = g.createTreeWalker(g, 129);
-function qe(e, t) {
-	if (!Ie(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return Me === void 0 ? t : Me.createHTML(t);
+}), b = Ge(1), Ke = Ge(2), x = Symbol.for("lit-noChange"), S = Symbol.for("lit-nothing"), qe = /* @__PURE__ */ new WeakMap(), C = h.createTreeWalker(h, 129);
+function Je(e, t) {
+	if (!Le(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return Ne === void 0 ? t : Ne.createHTML(t);
 }
-var Je = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = y;
+var Ye = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = v;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === y ? c[1] === "!--" ? o = ze : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = b) : (Ue.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = b) : o = Be : o === b ? c[0] === ">" ? (o = i ?? y, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? b : c[3] === "\"" ? He : Ve) : o === He || o === Ve ? o = b : o === ze || o === Be ? o = y : (o = b, i = void 0);
-		let ee = o === b && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === y ? n + Fe : l >= 0 ? (r.push(s), n.slice(0, l) + Ne + n.slice(l) + h + ee) : n + h + (l === -2 ? t : ee);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === v ? c[1] === "!--" ? o = Be : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = y) : (We.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = y) : o = Ve : o === y ? c[0] === ">" ? (o = i ?? v, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? y : c[3] === "\"" ? Ue : He) : o === Ue || o === He ? o = y : o === Be || o === Ve ? o = v : (o = y, i = void 0);
+		let ee = o === y && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === v ? n + Ie : l >= 0 ? (r.push(s), n.slice(0, l) + Pe + n.slice(l) + m + ee) : n + m + (l === -2 ? t : ee);
 	}
-	return [qe(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, Ye = class e {
+	return [Je(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, Xe = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = Je(t, n);
-		if (this.el = e.createElement(l, r), w.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = Ye(t, n);
+		if (this.el = e.createElement(l, r), C.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = w.nextNode()) !== null && c.length < s;) {
+		for (; (i = C.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(Ne)) {
-					let t = u[o++], n = i.getAttribute(e).split(h), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(Pe)) {
+					let t = u[o++], n = i.getAttribute(e).split(m), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? $e : r[1] === "?" ? et : r[1] === "@" ? tt : Qe
+						ctor: r[1] === "." ? et : r[1] === "?" ? tt : r[1] === "@" ? nt : $e
 					}), i.removeAttribute(e);
-				} else e.startsWith(h) && (c.push({
+				} else e.startsWith(m) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (Ue.test(i.tagName)) {
-					let e = i.textContent.split(h), t = e.length - 1;
+				if (We.test(i.tagName)) {
+					let e = i.textContent.split(m), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = je ? je.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], _()), w.nextNode(), c.push({
+						i.textContent = Me ? Me.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], g()), C.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], _());
+						i.append(e[t], g());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === Pe) c.push({
+				if (i.data === Fe) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(h, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(m, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += h.length - 1;
+					}), e += m.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = g.createElement("template");
+		let n = h.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function T(e, t, n = e, r) {
-	if (t === S) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = v(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = T(e, i._$AS(e, t.values), i, r)), t;
+function w(e, t, n = e, r) {
+	if (t === x) return t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = _(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = w(e, i._$AS(e, t.values), i, r)), t;
 }
-var Xe = class {
+var Ze = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -343,28 +343,28 @@ var Xe = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? g).importNode(t, !0);
-		w.currentNode = r;
-		let i = w.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? h).importNode(t, !0);
+		C.currentNode = r;
+		let i = C.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new Ze(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new nt(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new Qe(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new rt(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = w.nextNode(), a++);
+			a !== s?.index && (i = C.nextNode(), a++);
 		}
-		return w.currentNode = g, r;
+		return C.currentNode = h, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, Ze = class e {
+}, Qe = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = C, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = S, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -377,7 +377,7 @@ var Xe = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = T(this, e, t), v(e) ? e === C || e == null || e === "" ? (this._$AH !== C && this._$AR(), this._$AH = C) : e !== this._$AH && e !== S && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? Le(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = w(this, e, t), _(e) ? e === S || e == null || e === "" ? (this._$AH !== S && this._$AR(), this._$AH = S) : e !== this._$AH && e !== x && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? Re(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,36 +386,36 @@ var Xe = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== C && v(this._$AH) ? this._$AA.nextSibling.data = e : this.T(g.createTextNode(e)), this._$AH = e;
+		this._$AH !== S && _(this._$AH) ? this._$AA.nextSibling.data = e : this.T(h.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = Ye.createElement(qe(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = Xe.createElement(Je(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new Xe(r, this), n = e.u(this.options);
+			let e = new Ze(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = Ke.get(e.strings);
-		return t === void 0 && Ke.set(e.strings, t = new Ye(e)), t;
+		let t = qe.get(e.strings);
+		return t === void 0 && qe.set(e.strings, t = new Xe(e)), t;
 	}
 	k(t) {
-		Ie(this._$AH) || (this._$AH = [], this._$AR());
+		Le(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(_()), this.O(_()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(g()), this.O(g()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = Ae(e).nextSibling;
-			Ae(e).remove(), e = t;
+			let t = je(e).nextSibling;
+			je(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, Qe = class {
+}, $e = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -423,47 +423,47 @@ var Xe = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = C, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = C;
+		this.type = 1, this._$AH = S, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = S;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = T(this, e, t, 0), a = !v(e) || e !== this._$AH && e !== S, a && (this._$AH = e);
+		if (i === void 0) e = w(this, e, t, 0), a = !_(e) || e !== this._$AH && e !== x, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = T(this, r[n + o], t, o), s === S && (s = this._$AH[o]), a ||= !v(s) || s !== this._$AH[o], s === C ? e = C : e !== C && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = w(this, r[n + o], t, o), s === x && (s = this._$AH[o]), a ||= !_(s) || s !== this._$AH[o], s === S ? e = S : e !== S && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === C ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === S ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, $e = class extends Qe {
+}, et = class extends $e {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === C ? void 0 : e;
+		this.element[this.name] = e === S ? void 0 : e;
 	}
-}, et = class extends Qe {
+}, tt = class extends $e {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== C);
+		this.element.toggleAttribute(this.name, !!e && e !== S);
 	}
-}, tt = class extends Qe {
+}, nt = class extends $e {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = T(this, e, t, 0) ?? C) === S) return;
-		let n = this._$AH, r = e === C && n !== C || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== C && (n === C || r);
+		if ((e = w(this, e, t, 0) ?? S) === x) return;
+		let n = this._$AH, r = e === S && n !== S || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== S && (n === S || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, nt = class {
+}, rt = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,18 +471,18 @@ var Xe = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		T(this, e);
+		w(this, e);
 	}
 };
-(0, ke.litHtmlPolyfillSupport)?.(Ye, Ze), (ke.litHtmlVersions ??= []).push("3.3.3");
-var rt = (e, t, n) => {
+(0, Ae.litHtmlPolyfillSupport)?.(Xe, Qe), (Ae.litHtmlVersions ??= []).push("3.3.3");
+var it = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new Ze(t.insertBefore(_(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new Qe(t.insertBefore(g(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, it = globalThis, E = class extends m {
+}, at = globalThis, T = class extends p {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -492,7 +492,7 @@ var rt = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = rt(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = it(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -501,12 +501,12 @@ var rt = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return S;
+		return x;
 	}
 };
-E._$litElement$ = !0, E.finalized = !0, it.litElementHydrateSupport?.({ LitElement: E }), (0, it.litElementPolyfillSupport)?.({ LitElement: E }), (it.litElementVersions ??= []).push("4.2.2");
+T._$litElement$ = !0, T.finalized = !0, at.litElementHydrateSupport?.({ LitElement: T }), (0, at.litElementPolyfillSupport)?.({ LitElement: T }), (at.litElementVersions ??= []).push("4.2.2");
 // src/i18n/de.ts
-var at = {
+var ot = {
 	title: "Zeitpläne",
 	today: "Heute",
 	week: "Woche",
@@ -664,13 +664,16 @@ var at = {
 	cardTitle: "Titel",
 	cardTitleHelp: "Standard: Name des Raums, sonst „Zeitpläne“",
 	hideDisabled: "Deaktivierte Zeitpläne ausblenden",
-	fullscreen: "Vollbild",
-	exitFullscreen: "Vollbild beenden",
 	outdated: "Eine neue Version ist installiert: Seite neu laden, um sie zu verwenden.",
 	reload: "Neu laden",
 	defaultView: "Ansicht beim Öffnen",
-	fullHelp: "Die Karte nutzt die volle Breite. Für die ganze Seite eine Ansicht vom Typ Panel wählen; der Vollbild-Knopf blendet auch die Home-Assistant-Leiste aus."
-}, ot = {
+	fullHelp: "Die Karte nutzt die volle Breite. Für die ganze Seite eine Ansicht vom Typ Panel wählen.",
+	back: "Zurück",
+	selectedSlot: "Ausgewähltes Zeitfenster",
+	noSlotYet: "Füge auf der Zeitleiste ein Zeitfenster hinzu.",
+	state: "Status",
+	noRoom: "Ohne Raum"
+}, st = {
 	title: "Schedules",
 	today: "Today",
 	week: "Week",
@@ -828,14 +831,17 @@ var at = {
 	cardTitle: "Title",
 	cardTitleHelp: "Default: room name, otherwise “Schedules”",
 	hideDisabled: "Hide disabled schedules",
-	fullscreen: "Full screen",
-	exitFullscreen: "Exit full screen",
 	outdated: "A new version is installed: reload the page to use it.",
 	reload: "Reload",
 	defaultView: "View when opened",
-	fullHelp: "The card takes the full width. To fill the page, use a view of type Panel; the full-screen button also hides the Home Assistant bar."
-}, st = {
-	en: ot,
+	fullHelp: "The card takes the full width. To fill the page, use a view of type Panel.",
+	back: "Back",
+	selectedSlot: "Selected slot",
+	noSlotYet: "Add a slot on the timeline.",
+	state: "State",
+	noRoom: "No room"
+}, ct = {
+	en: st,
 	fr: {
 		title: "Plannings",
 		today: "Aujourd'hui",
@@ -994,14 +1000,17 @@ var at = {
 		cardTitle: "Titre",
 		cardTitleHelp: "Par défaut : nom de la pièce, sinon « Plannings »",
 		hideDisabled: "Masquer les plannings désactivés",
-		fullscreen: "Plein écran",
-		exitFullscreen: "Quitter le plein écran",
 		outdated: "Une nouvelle version est installée : recharge la page pour l’utiliser.",
 		reload: "Recharger",
 		defaultView: "Vue à l’ouverture",
-		fullHelp: "La carte occupe toute la largeur. Pour qu’elle remplisse la page, choisis une vue de type Panneau ; le bouton plein écran masque aussi la barre de Home Assistant."
+		fullHelp: "La carte occupe toute la largeur. Pour qu’elle remplisse la page, choisis une vue de type Panneau.",
+		back: "Retour",
+		selectedSlot: "Plage sélectionnée",
+		noSlotYet: "Ajoute une plage dans la frise.",
+		state: "État",
+		noRoom: "Sans pièce"
 	},
-	de: at,
+	de: ot,
 	es: {
 		title: "Programaciones",
 		today: "Hoy",
@@ -1160,12 +1169,15 @@ var at = {
 		cardTitle: "Título",
 		cardTitleHelp: "Por defecto: nombre de la habitación, si no «Programaciones»",
 		hideDisabled: "Ocultar programaciones desactivadas",
-		fullscreen: "Pantalla completa",
-		exitFullscreen: "Salir de pantalla completa",
 		outdated: "Hay una nueva versión instalada: recarga la página para usarla.",
 		reload: "Recargar",
 		defaultView: "Vista al abrir",
-		fullHelp: "La tarjeta ocupa todo el ancho. Para llenar la página, usa una vista de tipo Panel; el botón de pantalla completa también oculta la barra de Home Assistant."
+		fullHelp: "La tarjeta ocupa todo el ancho. Para llenar la página, usa una vista de tipo Panel.",
+		back: "Volver",
+		selectedSlot: "Franja seleccionada",
+		noSlotYet: "Añade una franja en la línea de tiempo.",
+		state: "Estado",
+		noRoom: "Sin habitación"
 	},
 	it: {
 		title: "Programmazioni",
@@ -1325,12 +1337,15 @@ var at = {
 		cardTitle: "Titolo",
 		cardTitleHelp: "Predefinito: nome della stanza, altrimenti «Programmazioni»",
 		hideDisabled: "Nascondi programmazioni disattivate",
-		fullscreen: "Schermo intero",
-		exitFullscreen: "Esci da schermo intero",
 		outdated: "È installata una nuova versione: ricarica la pagina per usarla.",
 		reload: "Ricarica",
 		defaultView: "Vista all’apertura",
-		fullHelp: "La scheda occupa tutta la larghezza. Per riempire la pagina usa una vista di tipo Pannello; il pulsante schermo intero nasconde anche la barra di Home Assistant."
+		fullHelp: "La scheda occupa tutta la larghezza. Per riempire la pagina usa una vista di tipo Pannello.",
+		back: "Indietro",
+		selectedSlot: "Fascia selezionata",
+		noSlotYet: "Aggiungi una fascia sulla linea del tempo.",
+		state: "Stato",
+		noRoom: "Senza stanza"
 	},
 	nl: {
 		title: "Schema’s",
@@ -1490,20 +1505,23 @@ var at = {
 		cardTitle: "Titel",
 		cardTitleHelp: "Standaard: naam van de ruimte, anders „Schema’s”",
 		hideDisabled: "Uitgeschakelde schema’s verbergen",
-		fullscreen: "Volledig scherm",
-		exitFullscreen: "Volledig scherm sluiten",
 		outdated: "Er is een nieuwe versie geïnstalleerd: herlaad de pagina om die te gebruiken.",
 		reload: "Herladen",
 		defaultView: "Weergave bij openen",
-		fullHelp: "De kaart gebruikt de volle breedte. Kies een weergave van het type Paneel om de pagina te vullen; de knop volledig scherm verbergt ook de Home Assistant-balk."
+		fullHelp: "De kaart gebruikt de volle breedte. Kies een weergave van het type Paneel om de pagina te vullen.",
+		back: "Terug",
+		selectedSlot: "Geselecteerd tijdvak",
+		noSlotYet: "Voeg een tijdvak toe op de tijdlijn.",
+		state: "Status",
+		noRoom: "Zonder ruimte"
 	}
-}, D = (e) => e?.locale?.language ?? e?.language ?? "en";
-function O(e) {
-	let t = st[e.toLowerCase().split("-")[0]] ?? ot;
-	return (e) => t[e] ?? ot[e] ?? e;
+}, E = (e) => e?.locale?.language ?? e?.language ?? "en";
+function D(e) {
+	let t = ct[e.toLowerCase().split("-")[0]] ?? st;
+	return (e) => t[e] ?? st[e] ?? e;
 }
 // src/model/modes.ts
-var ct = [
+var lt = [
 	[/^(off|arr[eê]t|arr[eê]té|stop|[eé]teint)$/, "off"],
 	[/^[eé]co/, "eco"],
 	[/^(comfort|confort)[ _]?-/, "comfort_low"],
@@ -1513,12 +1531,12 @@ var ct = [
 	[/^(heat(?!_cool)|chauff)/, "heat"],
 	[/^(fan|ventil|souffl|dry)/, "air"]
 ];
-function lt(e) {
+function ut(e) {
 	if (typeof e != "string") return null;
 	let t = e.trim().toLowerCase();
-	return ct.find(([e]) => e.test(t))?.[1] ?? null;
+	return lt.find(([e]) => e.test(t))?.[1] ?? null;
 }
-var ut = {
+var dt = {
 	off: "m_off",
 	heat: "m_heat",
 	cool: "m_cool",
@@ -1532,13 +1550,13 @@ var ut = {
 	eco: "m_eco",
 	frost_protection: "m_frost",
 	away: "m_away"
-}, k = (e) => [{
+}, O = (e) => [{
 	service: `${e}.turn_on`,
 	label: "turn_on"
 }, {
 	service: `${e}.turn_off`,
 	label: "turn_off"
-}], dt = {
+}], ft = {
 	key: "temperature",
 	type: "number",
 	unit: "°",
@@ -1549,11 +1567,11 @@ var ut = {
 	minAttr: "min_temp",
 	maxAttr: "max_temp",
 	stepAttr: "target_temp_step"
-}, A = (e, t) => ({
+}, k = (e, t) => ({
 	key: e,
 	type: "select",
 	optionsAttr: t
-}), j = {
+}), A = {
 	light: [{
 		service: "light.turn_on",
 		label: "turn_on",
@@ -1572,30 +1590,30 @@ var ut = {
 		service: "light.turn_off",
 		label: "turn_off"
 	}],
-	switch: k("switch"),
-	input_boolean: k("input_boolean"),
-	fan: k("fan"),
-	humidifier: k("humidifier"),
-	media_player: k("media_player"),
+	switch: O("switch"),
+	input_boolean: O("input_boolean"),
+	fan: O("fan"),
+	humidifier: O("humidifier"),
+	media_player: O("media_player"),
 	climate: [
 		{
 			service: "climate.set_temperature",
 			label: "set_temperature",
-			field: dt,
+			field: ft,
 			extra: {
-				...A("hvac_mode", "hvac_modes"),
+				...k("hvac_mode", "hvac_modes"),
 				optional: !0
 			}
 		},
 		{
 			service: "climate.set_preset_mode",
 			label: "set_preset_mode",
-			field: A("preset_mode", "preset_modes")
+			field: k("preset_mode", "preset_modes")
 		},
 		{
 			service: "climate.set_hvac_mode",
 			label: "set_hvac_mode",
-			field: A("hvac_mode", "hvac_modes")
+			field: k("hvac_mode", "hvac_modes")
 		},
 		{
 			service: "climate.turn_off",
@@ -1606,13 +1624,13 @@ var ut = {
 		service: "water_heater.set_temperature",
 		label: "set_temperature",
 		field: {
-			...dt,
+			...ft,
 			min: 30,
 			max: 70,
 			step: 1,
 			initial: 55
 		}
-	}, ...k("water_heater")],
+	}, ...O("water_heater")],
 	cover: [
 		{
 			service: "cover.open_cover",
@@ -1673,36 +1691,36 @@ var ut = {
 	input_select: [{
 		service: "input_select.select_option",
 		label: "select_option",
-		field: A("option", "options")
+		field: k("option", "options")
 	}],
 	select: [{
 		service: "select.select_option",
 		label: "select_option",
-		field: A("option", "options")
+		field: k("option", "options")
 	}]
-}, M = (e) => e.split(".")[0];
-function ft(e) {
-	let t = j[M(e.service)]?.find((t) => t.service === e.service);
+}, j = (e) => e.split(".")[0];
+function pt(e) {
+	let t = A[j(e.service)]?.find((t) => t.service === e.service);
 	return t && Object.keys(e.service_data ?? {}).every((e) => e === t.field?.key || e === t.extra?.key) ? t : null;
 }
-function N(e) {
+function mt(e) {
 	return [...new Set(e.flatMap((e) => e.actions.map((e) => e.entity_id).filter((e) => !!e)))];
 }
-var pt = (e) => JSON.stringify(Object.entries(e ?? {}).sort(([e], [t]) => e.localeCompare(t)));
-function mt(e, t) {
+var ht = (e) => JSON.stringify(Object.entries(e ?? {}).sort(([e], [t]) => e.localeCompare(t)));
+function gt(e, t) {
 	let [n] = e.actions;
-	if (!n || !ft(n)) return null;
-	let r = e.actions.every((e) => e.service === n.service && pt(e.service_data) === pt(n.service_data)), i = e.actions.length === t.length && t.every((t) => e.actions.some((e) => e.entity_id === t));
+	if (!n || !pt(n)) return null;
+	let r = e.actions.every((e) => e.service === n.service && ht(e.service_data) === ht(n.service_data)), i = e.actions.length === t.length && t.every((t) => e.actions.some((e) => e.entity_id === t));
 	return r && i ? n : null;
 }
-function P(e, t, n = {}) {
+function M(e, t, n = {}) {
 	return e.map((e) => ({
 		service: t,
 		entity_id: e,
 		...Object.keys(n).length ? { service_data: { ...n } } : {}
 	}));
 }
-function ht(e, t, n) {
+function _t(e, t, n) {
 	let r = t.states[n]?.attributes ?? {}, i = (e, t) => e && typeof r[e] == "number" ? r[e] : t;
 	return {
 		min: i(e.minAttr, e.min),
@@ -1711,35 +1729,35 @@ function ht(e, t, n) {
 		options: (e.optionsAttr ? r[e.optionsAttr] : void 0) ?? []
 	};
 }
-function gt(e, t, n) {
+function vt(e, t, n) {
 	let r = e.field;
 	if (!r || r.optional) return {};
-	let i = ht(r, t, n);
+	let i = _t(r, t, n);
 	return r.type === "select" ? { [r.key]: i.options[0] ?? "" } : { [r.key]: Math.min(i.max ?? 1e400, Math.max(i.min ?? -1e400, r.initial ?? 0)) };
 }
-var _t = /\.(turn_off|close_cover|close_valve|return_to_base)$/;
-function vt(e, t) {
-	let [n] = e, r = n ? j[M(n)] ?? [] : [];
+var yt = /\.(turn_off|close_cover|close_valve|return_to_base)$/;
+function bt(e, t) {
+	let [n] = e, r = n ? A[j(n)] ?? [] : [];
 	if (!r.length) return [];
 	let i = (i) => {
 		for (let a of [...r].reverse()) {
 			if (a.field?.type !== "select") continue;
-			let r = ht(a.field, t, n).options.find((e) => lt(e) === i);
-			if (r !== void 0) return P(e, a.service, { [a.field.key]: r });
+			let r = _t(a.field, t, n).options.find((e) => ut(e) === i);
+			if (r !== void 0) return M(e, a.service, { [a.field.key]: r });
 		}
 		return null;
 	}, a = i("off");
 	if (a) return a;
-	let o = r.find((e) => _t.test(e.service));
-	if (o) return P(e, o.service);
+	let o = r.find((e) => yt.test(e.service));
+	if (o) return M(e, o.service);
 	let s = i("eco");
 	if (s) return s;
-	let c = [r[1], r[0]].find((e) => e && !Object.values(gt(e, t, n)).includes(""));
-	return c ? P(e, c.service, gt(c, t, n)) : [];
+	let c = [r[1], r[0]].find((e) => e && !Object.values(vt(e, t, n)).includes(""));
+	return c ? M(e, c.service, vt(c, t, n)) : [];
 }
-var yt = (e, t) => e.scale ? Math.round(Number(t) / e.scale) : Number(t), bt = (e, t) => e.scale ? Math.round(t * e.scale) : t, F = 1440, xt = /^(sunrise|sunset)([+-])(\d{1,2}):(\d{2})(?::\d{2})?$/;
-function I(e) {
-	let t = xt.exec(e);
+var xt = (e, t) => e.scale ? Math.round(Number(t) / e.scale) : Number(t), St = (e, t) => e.scale ? Math.round(t * e.scale) : t, N = 1440, Ct = /^(sunrise|sunset)([+-])(\d{1,2}):(\d{2})(?::\d{2})?$/;
+function P(e) {
+	let t = Ct.exec(e);
 	if (t) {
 		let e = Number(t[3]) * 60 + Number(t[4]);
 		return {
@@ -1754,26 +1772,26 @@ function I(e) {
 		minutes: n * 60 + (r || 0)
 	};
 }
-var L = (e) => String(e).padStart(2, "0");
-function R(e) {
-	let t = (Math.round(e) % F + F) % F;
-	return `${L(Math.floor(t / 60))}:${L(t % 60)}:00`;
+var F = (e) => String(e).padStart(2, "0");
+function I(e) {
+	let t = (Math.round(e) % N + N) % N;
+	return `${F(Math.floor(t / 60))}:${F(t % 60)}:00`;
 }
-function St(e, t) {
+function wt(e, t) {
 	let n = Math.abs(Math.round(t));
-	return `${e}${t < 0 ? "-" : "+"}${L(Math.floor(n / 60))}:${L(n % 60)}:00`;
+	return `${e}${t < 0 ? "-" : "+"}${F(Math.floor(n / 60))}:${F(n % 60)}:00`;
 }
-function z(e, t) {
-	let n = I(e);
+function L(e, t) {
+	let n = P(e);
 	return n.type === "fixed" ? n.minutes : Math.min(1439, Math.max(0, t[n.event] + n.offset));
 }
-function Ct(e, t) {
-	return z(e, t) || 1440;
+function Tt(e, t) {
+	return L(e, t) || 1440;
 }
-function B(e) {
-	return e >= 1440 ? "24:00" : R(e).slice(0, 5);
+function R(e) {
+	return e >= 1440 ? "24:00" : I(e).slice(0, 5);
 }
-var V = [
+var z = [
 	"mon",
 	"tue",
 	"wed",
@@ -1782,79 +1800,79 @@ var V = [
 	"sat",
 	"sun"
 ];
-function wt(e) {
-	if (e.includes("daily")) return [...V];
+function Et(e) {
+	if (e.includes("daily")) return [...z];
 	let t = /* @__PURE__ */ new Set();
-	for (let n of e) n === "workday" ? V.slice(0, 5).forEach((e) => t.add(e)) : n === "weekend" ? V.slice(5).forEach((e) => t.add(e)) : t.add(n);
-	return V.filter((e) => t.has(e));
+	for (let n of e) n === "workday" ? z.slice(0, 5).forEach((e) => t.add(e)) : n === "weekend" ? z.slice(5).forEach((e) => t.add(e)) : t.add(n);
+	return z.filter((e) => t.has(e));
 }
-function Tt(e) {
-	return V[(e.getDay() + 6) % 7];
+function Dt(e) {
+	return z[(e.getDay() + 6) % 7];
 }
-function H(e) {
-	return `${e.getFullYear()}-${L(e.getMonth() + 1)}-${L(e.getDate())}`;
+function B(e) {
+	return `${e.getFullYear()}-${F(e.getMonth() + 1)}-${F(e.getDate())}`;
 }
 // src/model/schedule.ts
-var U = (e) => JSON.parse(JSON.stringify(e));
-function W(e, t) {
+var V = (e) => JSON.parse(JSON.stringify(e));
+function H(e, t) {
 	return e.map((e, n) => ({
 		index: n,
-		start: z(e.start, t),
-		stop: e.stop ? Ct(e.stop, t) : null
+		start: L(e.start, t),
+		stop: e.stop ? Tt(e.stop, t) : null
 	})).sort((e, t) => e.start - t.start);
 }
-function G(e, t) {
-	return W(e, t).map((t) => e[t.index]);
+function U(e, t) {
+	return H(e, t).map((t) => e[t.index]);
 }
-function Et(e, t, n) {
-	let r = W(e, t).find((e) => e.stop !== null && e.start <= n && n < e.stop);
+function Ot(e, t, n) {
+	let r = H(e, t).find((e) => e.stop !== null && e.start <= n && n < e.stop);
 	return r ? e[r.index] : null;
 }
-function Dt(e, t) {
-	let n = H(t);
-	return e.start_date && n < e.start_date || e.end_date && n > e.end_date ? !1 : wt(e.weekdays).includes(Tt(t));
+function W(e, t) {
+	let n = B(t);
+	return e.start_date && n < e.start_date || e.end_date && n > e.end_date ? !1 : Et(e.weekdays).includes(Dt(t));
 }
-function Ot(e, t) {
+function kt(e, t) {
 	let n = [], r = 0;
-	for (let i of W(e, t)) i.stop !== null && (i.start > r && n.push([r, i.start]), r = Math.max(r, i.stop));
-	return r < 1440 && n.push([r, F]), n;
+	for (let i of H(e, t)) i.stop !== null && (i.start > r && n.push([r, i.start]), r = Math.max(r, i.stop));
+	return r < 1440 && n.push([r, N]), n;
 }
-var kt = (e, t) => Math.round(e / t) * t;
-function At(e, t, n, r, i, a) {
-	let o = W(e, t), s = o.findIndex((e) => e.index === n), c = o[s], l = e[n][r];
-	if (!l || I(l).type === "sun") return e;
-	let u = r === "start" ? o[s - 1] : o[s + 1], ee = r === "start" ? c.start : c.stop, te = !!u && u.stop !== null && (r === "start" ? u.stop : u.start) === ee, ne = r === "start" ? "stop" : "start", re = te ? e[u.index][ne] : null, d = !!re && I(re).type === "fixed";
+var At = (e, t) => Math.round(e / t) * t;
+function jt(e, t, n, r, i, a) {
+	let o = H(e, t), s = o.findIndex((e) => e.index === n), c = o[s], l = e[n][r];
+	if (!l || P(l).type === "sun") return e;
+	let u = r === "start" ? o[s - 1] : o[s + 1], ee = r === "start" ? c.start : c.stop, te = !!u && u.stop !== null && (r === "start" ? u.stop : u.start) === ee, ne = r === "start" ? "stop" : "start", re = te ? e[u.index][ne] : null, d = !!re && P(re).type === "fixed";
 	if (te && !d) return e;
-	let ie, f;
-	if (r === "start" ? (ie = u ? d ? u.start + a : u.stop ?? u.start + a : 0, f = c.stop === null ? o[s + 1] ? o[s + 1].start - a : F - a : c.stop - a) : (ie = c.start + a, f = u ? d ? (u.stop ?? 1440) - a : u.start : F), ie > f) return e;
-	let ae = U(e), oe = R(Math.min(f, Math.max(ie, kt(i, a))));
-	return ae[n][r] = oe, d && (ae[u.index][ne] = oe), ae;
+	let ie, ae;
+	if (r === "start" ? (ie = u ? d ? u.start + a : u.stop ?? u.start + a : 0, ae = c.stop === null ? o[s + 1] ? o[s + 1].start - a : N - a : c.stop - a) : (ie = c.start + a, ae = u ? d ? (u.stop ?? 1440) - a : u.start : N), ie > ae) return e;
+	let oe = V(e), se = I(Math.min(ae, Math.max(ie, At(i, a))));
+	return oe[n][r] = se, d && (oe[u.index][ne] = se), oe;
 }
-function jt(e, t, n, r, i = 120, a = 15) {
-	let o = Ot(e, t).find(([e, t]) => n >= e && n < t);
+function Mt(e, t, n, r, i = 120, a = 15) {
+	let o = kt(e, t).find(([e, t]) => n >= e && n < t);
 	if (!o) return null;
-	let s = Math.max(o[0], Math.min(kt(n - i / 2, a), o[1] - i)), c = Math.min(o[1], s + i), l = {
-		...Ft(e),
-		start: R(s),
-		stop: R(c),
-		actions: U(r)
+	let s = Math.max(o[0], Math.min(At(n - i / 2, a), o[1] - i)), c = Math.min(o[1], s + i), l = {
+		...It(e),
+		start: I(s),
+		stop: I(c),
+		actions: V(r)
 	};
 	return {
-		slots: G([...e, l], t),
+		slots: U([...e, l], t),
 		added: l
 	};
 }
-function Mt(e, t, n, r = 15) {
+function Nt(e, t, n, r = 15) {
 	let i = e[n];
 	if (!i.stop) return e;
-	let a = z(i.start, t), o = Ct(i.stop, t), s = kt((a + o) / 2, r);
+	let a = L(i.start, t), o = Tt(i.stop, t), s = At((a + o) / 2, r);
 	if (s <= a || s >= o) return e;
 	let c = {
-		...U(i),
-		start: R(s)
+		...V(i),
+		start: I(s)
 	}, l = {
-		...U(i),
-		stop: R(s)
+		...V(i),
+		stop: I(s)
 	};
 	return [
 		...e.slice(0, n),
@@ -1863,16 +1881,16 @@ function Mt(e, t, n, r = 15) {
 		...e.slice(n + 1)
 	];
 }
-function Nt(e, t, n) {
-	let r = Ot(e, t).map(([t, r]) => ({
-		...Ft(e),
-		start: R(t),
-		stop: R(r),
-		actions: U(n)
+function Pt(e, t, n) {
+	let r = kt(e, t).map(([t, r]) => ({
+		...It(e),
+		start: I(t),
+		stop: I(r),
+		actions: V(n)
 	}));
-	return G([...e, ...r], t);
+	return U([...e, ...r], t);
 }
-function Pt(e) {
+function Ft(e) {
 	let t = (e) => JSON.stringify([
 		(e.conditions ?? []).map((e) => [
 			e.entity_id,
@@ -1884,21 +1902,21 @@ function Pt(e) {
 		!!e.track_conditions
 	]);
 	return e.some((n) => t(n) !== t(e[0])) ? null : {
-		conditions: U(e[0]?.conditions ?? []),
+		conditions: V(e[0]?.conditions ?? []),
 		condition_type: e[0]?.condition_type ?? "and",
 		track_conditions: !!e[0]?.track_conditions
 	};
 }
-function Ft(e) {
-	let t = e.length ? Pt(e) : null;
+function It(e) {
+	let t = e.length ? Ft(e) : null;
 	return t?.conditions.length ? t : {};
 }
-function It(e, t) {
+function Lt(e, t) {
 	if (!e.slots.length) return "noSlot";
 	if (!e.weekdays.length) return "noDay";
 	if (e.slots.some((e) => !e.actions.length || e.actions.some((e) => !e.service))) return "noAction";
 	if (e.slots.some((e) => e.conditions?.some((e) => !e.entity_id || e.value === ""))) return "badCondition";
-	let n = W(e.slots, t);
+	let n = H(e.slots, t);
 	if (n.some((e) => e.stop !== null && e.stop <= e.start)) return "badRange";
 	for (let e = 1; e < n.length; e++) {
 		let t = n[e - 1];
@@ -1906,13 +1924,13 @@ function It(e, t) {
 	}
 	return e.start_date && e.end_date && e.start_date > e.end_date ? "badDates" : null;
 }
-function Lt(e) {
+function Rt(e) {
 	let t = {
 		start: e.start,
 		actions: e.actions.map((e) => ({
 			service: e.service,
 			...e.entity_id ? { entity_id: e.entity_id } : {},
-			...e.service_data && Object.keys(e.service_data).length ? { service_data: U(e.service_data) } : {}
+			...e.service_data && Object.keys(e.service_data).length ? { service_data: V(e.service_data) } : {}
 		}))
 	};
 	return e.stop && (t.stop = e.stop), e.conditions?.length && (t.conditions = e.conditions.map((e) => ({
@@ -1922,20 +1940,20 @@ function Lt(e) {
 		...e.attribute ? { attribute: e.attribute } : {}
 	})), t.condition_type = e.condition_type ?? "and", t.track_conditions = !!e.track_conditions), t;
 }
-function Rt(e) {
+function zt(e) {
 	let t = e.name.trim();
 	return {
 		weekdays: [...e.weekdays],
 		start_date: e.start_date || null,
 		end_date: e.end_date || null,
-		timeslots: e.slots.map(Lt),
+		timeslots: e.slots.map(Rt),
 		repeat_type: e.repeat_type,
 		...t ? { name: t } : {},
 		...e.tags.length ? { tags: [...e.tags] } : {}
 	};
 }
-function zt(e, t) {
-	let { name: n, tags: r, ...i } = Rt(t), a = t.name.trim();
+function Bt(e, t) {
+	let { name: n, tags: r, ...i } = zt(t), a = t.name.trim();
 	return {
 		entity_id: e.entity_id,
 		...i,
@@ -1943,8 +1961,8 @@ function zt(e, t) {
 		...a && a !== (e.name ?? "") ? { name: a } : {}
 	};
 }
-function Bt(e) {
-	return U({
+function Vt(e) {
+	return V({
 		name: e.name ?? "",
 		weekdays: e.weekdays,
 		start_date: e.start_date,
@@ -1955,7 +1973,7 @@ function Bt(e) {
 	});
 }
 // src/styles.ts
-var Vt = p`
+var Ht = f`
   :host {
     --sp-text: var(--primary-text-color, #1c2430);
     --sp-muted: var(--secondary-text-color, #667085);
@@ -1992,7 +2010,7 @@ var Vt = p`
     display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 99px;
     background: var(--sp-soft); color: var(--sp-muted); font-size: 0.74rem; white-space: nowrap;
   }
-`, Ht = p`
+`, Ut = f`
   .switch { position: relative; width: 44px; height: 26px; z-index: 1; }
   .switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
   .switch span { position: absolute; inset: 0; border-radius: 99px; background: #9aa4b266; pointer-events: none; transition: background 0.15s; }
@@ -2006,44 +2024,44 @@ var Vt = p`
   .bar .passive { background: color-mix(in srgb, var(--c) 28%, var(--sp-soft)); }
   .bar .dot { width: 10px; border-radius: 50%; translate: -50%; }
   .bar b { position: absolute; top: -4px; bottom: -4px; width: 2px; translate: -50%; border-radius: 2px; background: var(--sp-danger); }
-`, K = (e) => Ge`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${e} fill="currentColor"/></svg>`, Ut = {
+`, G = (e) => Ke`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${e} fill="currentColor"/></svg>`, Wt = {
 	light: [o, "#e0a100"],
 	climate: [ne, "#ee7b2d"],
-	cover: [oe, "#3d8fe0"],
+	cover: [se, "#3d8fe0"],
 	switch: [u, "#7a68d9"],
 	input_boolean: [re, "#7a68d9"],
 	fan: [i, "#17a2a8"],
-	water_heater: [ae, "#2f9fc4"],
+	water_heater: [oe, "#2f9fc4"],
 	script: [c, "#3f9d5b"],
 	scene: [s, "#c65a9e"],
 	media_player: [te, "#c65a9e"],
 	vacuum: [ee, "#3f9d5b"],
-	valve: [f, "#2f9fc4"],
+	valve: [ae, "#2f9fc4"],
 	humidifier: [t, "#17a2a8"],
 	input_number: [e, "#6b7c93"],
 	input_select: [a, "#6b7c93"],
 	select: [ie, "#6b7c93"]
 };
-function q(e) {
-	let [t, n] = Ut[e] ?? ["M15,13H16.5V15.82L18.94,17.23L18.19,18.53L15,16.69V13M19,8H5V19H9.67C9.24,18.09 9,17.07 9,16A7,7 0 0,1 16,9C17.07,9 18.09,9.24 19,9.67V8M5,21C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V11.1C22.24,12.36 23,14.09 23,16A7,7 0 0,1 16,23C14.09,23 12.36,22.24 11.1,21H5M16,11.15A4.85,4.85 0 0,0 11.15,16C11.15,18.68 13.32,20.85 16,20.85A4.85,4.85 0 0,0 20.85,16C20.85,13.32 18.68,11.15 16,11.15Z", "#6b7c93"];
+function K(e) {
+	let [t, n] = Wt[e] ?? ["M15,13H16.5V15.82L18.94,17.23L18.19,18.53L15,16.69V13M19,8H5V19H9.67C9.24,18.09 9,17.07 9,16A7,7 0 0,1 16,9C17.07,9 18.09,9.24 19,9.67V8M5,21C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V11.1C22.24,12.36 23,14.09 23,16A7,7 0 0,1 16,23C14.09,23 12.36,22.24 11.1,21H5M16,11.15A4.85,4.85 0 0,0 11.15,16C11.15,18.68 13.32,20.85 16,20.85A4.85,4.85 0 0,0 20.85,16C20.85,13.32 18.68,11.15 16,11.15Z", "#6b7c93"];
 	return {
 		path: t,
 		color: n
 	};
 }
-var Wt = (e, t) => t(e in Ut ? `d_${e}` : "d_other"), Gt = (e) => {
+var Gt = (e, t) => t(e in Wt ? `d_${e}` : "d_other"), Kt = (e) => {
 	let t = e.timeslots[0]?.actions[0];
-	return M(N(e.timeslots)[0] ?? t?.service ?? "");
-}, J = (e, t) => e.states[t]?.attributes.friendly_name ?? t, Kt = (e, t) => t.name || N(t.timeslots).map((t) => J(e, t)).join(", ") || t.entity_id;
-function qt(e, t) {
+	return j(mt(e.timeslots)[0] ?? t?.service ?? "");
+}, q = (e, t) => e.states[t]?.attributes.friendly_name ?? t, qt = (e, t) => t.name || mt(t.timeslots).map((t) => q(e, t)).join(", ") || t.entity_id;
+function Jt(e, t) {
 	let n = e.entities?.[t];
 	return n?.area_id ?? (n?.device_id ? e.devices?.[n.device_id]?.area_id : null) ?? null;
 }
-function Jt(e, t) {
+function Yt(e, t) {
 	let n = String(e);
-	return Object.hasOwn(ut, n) ? t(ut[n]) : n;
+	return Object.hasOwn(dt, n) ? t(dt[n]) : n;
 }
-var Yt = {
+var Xt = {
 	off: "#8a94a3",
 	eco: "#5cb878",
 	comfort: "#ee7b2d",
@@ -2052,37 +2070,37 @@ var Yt = {
 	cool: "#4f9ee8",
 	frost: "#4f9ee8",
 	air: "#2fb5ba"
-}, Xt = (e) => {
+}, Zt = (e) => {
 	let t = e?.service_data;
-	return lt(t?.hvac_mode ?? t?.preset_mode ?? t?.option);
+	return ut(t?.hvac_mode ?? t?.preset_mode ?? t?.option);
 };
-function Zt(e) {
-	let t = Xt(e?.actions[0]);
-	return t && Yt[t];
+function Qt(e) {
+	let t = Zt(e?.actions[0]);
+	return t && Xt[t];
 }
-var Qt = (e) => {
-	let t = Zt(e);
+var J = (e) => {
+	let t = Qt(e);
 	return t ? `--c:${t}` : "";
 };
 function Y(e, t) {
 	if (!e) return "";
-	let n = ft(e);
+	let n = pt(e);
 	if (!n) return e.service.split(".")[1]?.replace(/_/g, " ") ?? e.service;
 	let r = n.field ? e.service_data?.[n.field.key] : void 0;
 	if (n.field && r !== void 0) {
-		if (n.field.type === "select") return Jt(r, t);
-		let i = n.field.unit ?? "", a = `${yt(n.field, r)}${i === "%" ? " %" : i}`, o = n.extra && e.service_data?.[n.extra.key];
-		return o === void 0 ? a : lt(o) === "off" ? Jt(o, t) : `${a} · ${Jt(o, t)}`;
+		if (n.field.type === "select") return Yt(r, t);
+		let i = n.field.unit ?? "", a = `${xt(n.field, r)}${i === "%" ? " %" : i}`, o = n.extra && e.service_data?.[n.extra.key];
+		return o === void 0 ? a : ut(o) === "off" ? Yt(o, t) : `${a} · ${Yt(o, t)}`;
 	}
 	let i = n.extra && e.service_data?.[n.extra.key];
-	return i === void 0 ? t(`a_${n.label}`) : Jt(i, t);
+	return i === void 0 ? t(`a_${n.label}`) : Yt(i, t);
 }
 var $t = /\.(turn_off|close_cover|close_valve|return_to_base)$/, en = (e) => {
-	let t = e.actions[0], n = t && ft(t), r = n?.field?.type === "number" ? t.service_data?.[n.field.key] : void 0;
+	let t = e.actions[0], n = t && pt(t), r = n?.field?.type === "number" ? t.service_data?.[n.field.key] : void 0;
 	return typeof r == "number" ? r : null;
 };
 function tn(e, t) {
-	if ($t.test(e.actions[0]?.service ?? "") || Xt(e.actions[0]) === "off") return !0;
+	if ($t.test(e.actions[0]?.service ?? "") || Zt(e.actions[0]) === "off") return !0;
 	let n = en(e);
 	if (n === null) return !1;
 	let r = e.actions[0].service_data?.hvac_mode, i = t.filter((t) => t.actions[0]?.service === e.actions[0].service && t.actions[0].service_data?.hvac_mode === r).map(en).filter((e) => e !== null);
@@ -2103,22 +2121,22 @@ function nn(e, t) {
 	let n = Z(e, t);
 	return n.getHours() * 60 + n.getMinutes();
 }
-// src/components/day-bar.ts
-var Q = (e) => `${e / F * 100}%`;
-function rn(e, t, n, r, i, a = !0) {
-	return x`<div class="bar" style="--c:${r}">
-    ${W(e, t).map((t) => {
-		let n = e[t.index], r = `${B(t.start)}${t.stop === null ? "" : ` – ${B(t.stop)}`} · ${Y(n.actions[0], i)}`;
-		return t.stop === null ? x`<i class="dot" style="left:${Q(t.start)};${a ? Qt(n) : ""}" title=${r}></i>` : x`<i class="seg ${tn(n, e) ? "passive" : ""}" style="left:${Q(t.start)};width:${Q(t.stop - t.start)};${a ? Qt(n) : ""}" title=${r}></i>`;
-	})}
-    ${n === null ? "" : x`<b style="left:${Q(n)}"></b>`}
-  </div>`;
-}
 // src/api.ts
-var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.subscribeMessage(() => t(), { type: "scheduler_updated" }), sn = (e, t) => e.callService("scheduler", "add", Rt(t)), cn = (e, t, n) => e.callService("scheduler", "edit", zt(t, n)), ln = (e, t) => e.callService("scheduler", "remove", { entity_id: t }), un = (e, t, n) => e.callService("scheduler", "copy", {
+var rn = (e) => e.callWS({ type: "scheduler" }), an = (e, t) => e.connection.subscribeMessage(() => t(), { type: "scheduler_updated" }), on = (e, t) => e.callService("scheduler", "add", zt(t)), sn = (e, t, n) => e.callService("scheduler", "edit", Bt(t, n)), cn = (e, t) => e.callService("scheduler", "remove", { entity_id: t }), ln = (e, t, n) => e.callService("scheduler", "copy", {
 	entity_id: t,
 	name: n
-}), dn = (e, t) => e.callService("scheduler", "run_action", { entity_id: t }), fn = (e, t, n) => e.callService("switch", n ? "turn_on" : "turn_off", { entity_id: t }), pn = p`
+}), un = (e, t) => e.callService("scheduler", "run_action", { entity_id: t }), dn = (e, t, n) => e.callService("switch", n ? "turn_on" : "turn_off", { entity_id: t }), Q = (e) => `${e / N * 100}%`;
+function fn(e, t, n, r, i, a = !0) {
+	return b`<div class="bar" style="--c:${r}">
+    ${H(e, t).map((t) => {
+		let n = e[t.index], r = `${R(t.start)}${t.stop === null ? "" : ` – ${R(t.stop)}`} · ${Y(n.actions[0], i)}`;
+		return t.stop === null ? b`<i class="dot" style="left:${Q(t.start)};${a ? J(n) : ""}" title=${r}></i>` : b`<i class="seg ${tn(n, e) ? "passive" : ""}" style="left:${Q(t.start)};width:${Q(t.stop - t.start)};${a ? J(n) : ""}" title=${r}></i>`;
+	})}
+    ${n === null ? "" : b`<b style="left:${Q(n)}"></b>`}
+  </div>`;
+}
+// src/components/editor-styles.ts
+var pn = f`
   dialog {
     position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0; width: min(540px, 100%);
     height: 100%; height: 100dvh; max-height: none; max-width: 100%; background: var(--sp-card); color: var(--sp-text); box-shadow: -8px 0 30px #0004;
@@ -2182,6 +2200,29 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
   .warn { color: var(--warning-color, #b26a00); margin: -10px 0 0; }
   .problem { color: var(--sp-danger); margin: 0 0 8px; }
   .discard { margin-bottom: 8px; }
+  /* ---- Page entière ---- */
+  :host([page]) { display: block; container-type: inline-size; }
+  .page { display: flex; flex-direction: column; gap: 16px; }
+  .page-head { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; background: var(--sp-bg); border-bottom: 1px solid var(--sp-line); }
+  .page-head h2 { margin: 0 auto 0 8px; font-size: 1.4rem; font-weight: 600; white-space: normal; }
+  .box { background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 18px; padding: 18px; min-width: 0; }
+  .box > section + *, .box > * + section { margin-top: 18px; }
+  .box .panel { border: 0; padding: 0; }
+  .page .hours { font-size: 0.8rem; height: 20px; }
+  .page .track { height: 96px; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), var(--sp-line) calc(12.5% - 1px) 12.5%), var(--sp-soft); }
+  .page .slot > button { font-size: 0.9rem; }
+  .page .slot > button span { white-space: normal; line-height: 1.2; }
+  .page .results { max-height: 320px; }
+  .page .problem { margin: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .slots { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; border-top: 1px solid var(--sp-line); padding-top: 12px; }
+  .slots button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 10px; text-align: left; }
+  .slots button:hover { background: var(--sp-soft); }
+  .slots button.sel { background: color-mix(in srgb, var(--c, var(--sp-accent)) 16%, var(--sp-card)); font-weight: 500; }
+  .slots i { width: 12px; height: 12px; border-radius: 4px; background: var(--c, var(--sp-muted)); flex: none; }
+  .slots time { min-width: 110px; font-variant-numeric: tabular-nums; }
+  @container (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cols > :first-child { grid-column: 1 / -1; } }
+  @container (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); } .page .track { height: 64px; } }
 `, mn = () => ({
 	name: "",
 	weekdays: ["daily"],
@@ -2190,12 +2231,16 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 	slots: [],
 	repeat_type: "repeat",
 	tags: []
-}), $ = (e) => e.target.value, hn = class extends E {
-	static styles = [Vt, pn];
+}), $ = (e) => e.target.value, hn = class extends T {
+	static styles = [Ht, pn];
 	static properties = {
 		hass: { attribute: !1 },
 		schedule: { attribute: !1 },
 		initialSlot: { attribute: !1 },
+		page: {
+			type: Boolean,
+			reflect: !0
+		},
 		draft: { state: !0 },
 		selected: { state: !0 },
 		query: { state: !0 },
@@ -2209,17 +2254,17 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 	drag;
 	pendingTargets = [];
 	constructor() {
-		super(), this.schedule = null, this.draft = mn(), this.initialSlot = 0, this.selected = 0, this.query = this.tagText = this.error = "", this.armed = "", this.busy = this.attempted = !1;
+		super(), this.schedule = null, this.draft = mn(), this.initialSlot = 0, this.page = !1, this.selected = 0, this.query = this.tagText = this.error = "", this.armed = "", this.busy = this.attempted = !1;
 	}
 	willUpdate(e) {
 		if (!this.initial) {
-			this.draft = this.schedule ? Bt(this.schedule) : mn();
-			let e = W(this.draft.slots, X(this.hass));
-			this.selected = Math.max(0, e.findIndex((e) => e.index === this.initialSlot)), this.draft.slots = G(this.draft.slots, X(this.hass)), this.tagText = this.draft.tags.join(", "), this.initial = JSON.stringify(this.draft);
+			this.draft = this.schedule ? Vt(this.schedule) : mn();
+			let e = H(this.draft.slots, X(this.hass));
+			this.selected = Math.max(0, e.findIndex((e) => e.index === this.initialSlot)), this.draft.slots = U(this.draft.slots, X(this.hass)), this.tagText = this.draft.tags.join(", "), this.initial = JSON.stringify(this.draft);
 		}
 	}
 	firstUpdated() {
-		this.renderRoot.querySelector("dialog").showModal();
+		this.renderRoot.querySelector("dialog")?.showModal(), this.page && this.scrollIntoView({ block: "start" });
 	}
 	get dirty() {
 		return JSON.stringify(this.draft) !== this.initial;
@@ -2238,7 +2283,7 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 			...this.draft.slots[this.selected],
 			...e
 		}, r = this.draft.slots.map((e, t) => t === this.selected ? n : e);
-		t && (r = G(r, X(this.hass))), this.setSlots(r, n);
+		t && (r = U(r, X(this.hass))), this.setSlots(r, n);
 	}
 	close(e = !1) {
 		!e && this.dirty && this.armed !== "discard" ? this.armed = "discard" : this.dispatchEvent(new CustomEvent("editor-close"));
@@ -2254,61 +2299,61 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 		}
 	}
 	async save() {
-		if (this.attempted = !0, It(this.draft, X(this.hass))) return;
+		if (this.attempted = !0, Lt(this.draft, X(this.hass))) return;
 		let e = this.draft;
-		await this.call(() => this.schedule ? cn(this.hass, this.schedule, e) : sn(this.hass, e)) && this.close(!0);
+		await this.call(() => this.schedule ? sn(this.hass, this.schedule, e) : on(this.hass, e)) && this.close(!0);
 	}
 	async deleteSchedule() {
-		this.armed === "delete" ? await this.call(() => ln(this.hass, this.schedule.entity_id)) && this.close(!0) : this.armed = "delete";
+		this.armed === "delete" ? await this.call(() => cn(this.hass, this.schedule.entity_id)) && this.close(!0) : this.armed = "delete";
 	}
 	async duplicate(e) {
-		let t = `${Kt(this.hass, this.schedule)} ${e("copySuffix")}`;
-		await this.call(() => un(this.hass, this.schedule.entity_id, t)) && this.close(!0);
+		let t = `${qt(this.hass, this.schedule)} ${e("copySuffix")}`;
+		await this.call(() => ln(this.hass, this.schedule.entity_id, t)) && this.close(!0);
 	}
 	get targets() {
-		return N(this.draft.slots);
+		return mt(this.draft.slots);
 	}
 	get chosen() {
 		return this.draft.slots.some((e) => e.actions.length) ? this.targets : this.pendingTargets;
 	}
 	get devicesLocked() {
 		let e = this.targets;
-		return this.draft.slots.some((t) => t.actions.length && !mt(t, e));
+		return this.draft.slots.some((t) => t.actions.length && !gt(t, e));
 	}
 	defaultActions(e) {
-		let t = e.length ? j[M(e[0])]?.[0] : void 0;
-		return t ? P(e, t.service, gt(t, this.hass, e[0])) : [];
+		let t = e.length ? A[j(e[0])]?.[0] : void 0;
+		return t ? M(e, t.service, vt(t, this.hass, e[0])) : [];
 	}
 	setTargets(e) {
 		let t = this.chosen, n = this.draft.slots.map((n) => {
-			let r = mt(n, t), i = r && e.length && M(r.service) === M(e[0]);
+			let r = gt(n, t), i = r && e.length && j(r.service) === j(e[0]);
 			return {
 				...n,
-				actions: i ? P(e, r.service, r.service_data) : this.defaultActions(e)
+				actions: i ? M(e, r.service, r.service_data) : this.defaultActions(e)
 			};
 		});
 		this.pendingTargets = e, this.query = "", this.setSlots(n), this.requestUpdate();
 	}
 	devices(e) {
-		let t = this.chosen, n = this.devicesLocked, i = t[0] ? M(t[0]) : null, a = this.query.trim().toLowerCase(), o = n ? [] : Object.keys(this.hass.states).filter((e) => i ? M(e) === i : M(e) in j).filter((e) => !e.startsWith("switch.schedule_")).filter((e) => !t.includes(e) && `${J(this.hass, e)} ${e}`.toLowerCase().includes(a)).sort((e, t) => J(this.hass, e).localeCompare(J(this.hass, t))), s = a !== "" || !t.length;
-		return x`<section>
+		let t = this.chosen, n = this.devicesLocked, i = t[0] ? j(t[0]) : null, a = this.query.trim().toLowerCase(), o = n ? [] : Object.keys(this.hass.states).filter((e) => i ? j(e) === i : j(e) in A).filter((e) => !e.startsWith("switch.schedule_")).filter((e) => !t.includes(e) && `${q(this.hass, e)} ${e}`.toLowerCase().includes(a)).sort((e, t) => q(this.hass, e).localeCompare(q(this.hass, t))), s = a !== "" || !t.length;
+		return b`<section>
       <h3>${e("devices")}</h3>
       <div class="row">
-        ${t.map((i) => x`<span class="target" style="--c:${q(M(i)).color}">
-          ${K(q(M(i)).path)} ${J(this.hass, i)}
-          ${n ? C : x`<button aria-label="${e("delete")} ${J(this.hass, i)}"
-            @click=${() => this.setTargets(t.filter((e) => e !== i))}>${K(r)}</button>`}
+        ${t.map((i) => b`<span class="target" style="--c:${K(j(i)).color}">
+          ${G(K(j(i)).path)} ${q(this.hass, i)}
+          ${n ? S : b`<button aria-label="${e("delete")} ${q(this.hass, i)}"
+            @click=${() => this.setTargets(t.filter((e) => e !== i))}>${G(r)}</button>`}
         </span>`)}
       </div>
-      ${n ? x`<p class="muted small">${e("lockedDevices")}</p>` : x`<input type="search" class="full" placeholder=${e("searchDevice")} .value=${this.query} @input=${(e) => this.query = $(e)} />
-            ${s ? x`<ul class="results">
-                  ${o.slice(0, 40).map((e) => x`<li>
+      ${n ? b`<p class="muted small">${e("lockedDevices")}</p>` : b`<input type="search" class="full" placeholder=${e("searchDevice")} .value=${this.query} @input=${(e) => this.query = $(e)} />
+            ${s ? b`<ul class="results">
+                  ${o.slice(0, 40).map((e) => b`<li>
                     <button @click=${() => this.setTargets([...t, e])}>
-                      ${K(q(M(e)).path)}<span>${J(this.hass, e)}<small class="muted">${e}</small></span>
+                      ${G(K(j(e)).path)}<span>${q(this.hass, e)}<small class="muted">${e}</small></span>
                     </button>
                   </li>`)}
-                </ul>` : C}
-            ${i ? x`<p class="muted small">${e("sameType")}</p>` : C}`}
+                </ul>` : S}
+            ${i ? b`<p class="muted small">${e("sameType")}</p>` : S}`}
     </section>`;
 	}
 	add(e, t, n) {
@@ -2316,27 +2361,27 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 		if (!r.length) return;
 		let i = this.draft.slots;
 		if (e === "point") {
-			let e = new Set(W(i, t).map((e) => e.start)), n = i.length ? 720 : 420;
-			for (; e.has(n);) n = (n + 60) % F;
+			let e = new Set(H(i, t).map((e) => e.start)), n = i.length ? 720 : 420;
+			for (; e.has(n);) n = (n + 60) % N;
 			let a = {
-				start: R(n),
+				start: I(n),
 				actions: r
 			};
-			this.setSlots(G([...i, a], t), a);
+			this.setSlots(U([...i, a], t), a);
 			return;
 		}
 		let a = n;
 		if (a === void 0) {
-			let e = Ot(i, t).sort((e, t) => t[1] - t[0] - (e[1] - e[0]))[0];
+			let e = kt(i, t).sort((e, t) => t[1] - t[0] - (e[1] - e[0]))[0];
 			if (!e) return;
 			a = i.length ? Math.floor((e[0] + e[1]) / 2) : 480;
 		}
-		let o = jt(i, t, a, r);
+		let o = Mt(i, t, a, r);
 		o && this.setSlots(o.slots, o.added);
 	}
 	minuteAt(e) {
 		let t = this.renderRoot.querySelector(".track").getBoundingClientRect();
-		return Math.min(F, Math.max(0, (e.clientX - t.left) / t.width * F));
+		return Math.min(N, Math.max(0, (e.clientX - t.left) / t.width * N));
 	}
 	startDrag(e, t, n) {
 		e.preventDefault(), e.stopPropagation(), e.currentTarget.setPointerCapture(e.pointerId), this.selected = t, this.drag = {
@@ -2347,12 +2392,12 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 	}
 	onDrag(e, t) {
 		if (this.drag?.pointer !== e.pointerId) return;
-		let { index: n, edge: r } = this.drag, i = At(this.draft.slots, t, n, r, this.minuteAt(e), 15);
+		let { index: n, edge: r } = this.drag, i = jt(this.draft.slots, t, n, r, this.minuteAt(e), 15);
 		i !== this.draft.slots && this.patchDraft({ slots: i });
 	}
 	timeline(e, t) {
-		let n = this.draft.slots, r = this.chosen, i = q(r[0] ? M(r[0]) : "").color, a = n.some((e) => e.stop), o = n.some((e) => !e.stop), s = this.defaultActions(r).length > 0, c = vt(r, this.hass);
-		return x`<section>
+		let n = this.draft.slots, r = this.chosen, i = K(r[0] ? j(r[0]) : "").color, a = n.some((e) => e.stop), o = n.some((e) => !e.stop), s = this.defaultActions(r).length > 0, c = bt(r, this.hass);
+		return b`<section>
       <h3>${t("timeline")}</h3>
       <div class="hours" aria-hidden="true">${[
 			0,
@@ -2360,112 +2405,112 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 			12,
 			18,
 			24
-		].map((e) => x`<span style="left:${e / 24 * 100}%">${e}h</span>`)}</div>
+		].map((e) => b`<span style="left:${e / 24 * 100}%">${e}h</span>`)}</div>
       <div class="track" style="--c:${i}" @click=${(t) => {
 			t.target === t.currentTarget && !o && this.add("range", e, this.minuteAt(t));
 		}}>
-        ${W(n, e).map((r) => {
-			let i = n[r.index], a = Y(i.actions[0], t), o = `${B(r.start)}${r.stop === null ? "" : ` – ${B(r.stop)}`} · ${a}`, s = `${r.index === this.selected ? "sel" : ""} ${tn(i, n) ? "passive" : ""}`;
-			if (r.stop === null) return x`<button class="point ${s}" style="left:${Q(r.start)};${Qt(i)}" title=${o} aria-label=${o}
+        ${H(n, e).map((r) => {
+			let i = n[r.index], a = Y(i.actions[0], t), o = `${R(r.start)}${r.stop === null ? "" : ` – ${R(r.stop)}`} · ${a}`, s = `${r.index === this.selected ? "sel" : ""} ${tn(i, n) ? "passive" : ""}`;
+			if (r.stop === null) return b`<button class="point ${s}" style="left:${Q(r.start)};${J(i)}" title=${o} aria-label=${o}
               @click=${() => this.selected = r.index}></button>`;
-			let c = (t) => I(i[t]).type === "sun" ? C : x`<i class="handle ${t}"
+			let c = (t) => P(i[t]).type === "sun" ? S : b`<i class="handle ${t}"
                   @pointerdown=${(e) => this.startDrag(e, r.index, t)}
                   @pointermove=${(t) => this.onDrag(t, e)}
                   @pointerup=${() => this.drag = void 0}
                   @pointercancel=${() => this.drag = void 0}
                   @click=${(e) => e.stopPropagation()}></i>`;
-			return x`<div class="slot ${s}" style="left:${Q(r.start)};width:${Q(Math.max(0, r.stop - r.start))};${Qt(i)}">
+			return b`<div class="slot ${s}" style="left:${Q(r.start)};width:${Q(Math.max(0, r.stop - r.start))};${J(i)}">
             <button title=${o} aria-label=${o} @click=${() => this.selected = r.index}><span>${a}</span></button>
-            ${r.index === this.selected ? [c("start"), c("stop")] : C}
+            ${r.index === this.selected ? [c("start"), c("stop")] : S}
           </div>`;
 		})}
       </div>
       <p class="muted small">${t(s ? "timelineHelp" : r.length ? "unsupported" : "pickDevice")}</p>
       <div class="row">
-        ${o ? C : x`<button class="btn" ?disabled=${!s || !Ot(n, e).length} @click=${() => this.add("range", e)}>${K(l)} ${t("addSlot")}</button>`}
-        ${a ? C : x`<button class="btn" ?disabled=${!s} @click=${() => this.add("point", e)}>${K(l)} ${t("addPoint")}</button>`}
-        ${a && c.length && Ot(n, e).length ? x`<button class="btn" @click=${() => this.setSlots(Nt(n, e, c), n[this.selected])}>${t("fillGaps")} (${Y(c[0], t)})</button>` : C}
+        ${o ? S : b`<button class="btn" ?disabled=${!s || !kt(n, e).length} @click=${() => this.add("range", e)}>${G(l)} ${t("addSlot")}</button>`}
+        ${a ? S : b`<button class="btn" ?disabled=${!s} @click=${() => this.add("point", e)}>${G(l)} ${t("addPoint")}</button>`}
+        ${a && c.length && kt(n, e).length ? b`<button class="btn" @click=${() => this.setSlots(Pt(n, e, c), n[this.selected])}>${t("fillGaps")} (${Y(c[0], t)})</button>` : S}
       </div>
-      ${a ? x`<p class="muted small">${t("stopHelp")}</p>` : C}
+      ${a ? b`<p class="muted small">${t("stopHelp")}</p>` : S}
     </section>`;
 	}
 	timeInput(e, t, n, r) {
-		let i = I(t), a = (t) => this.patchSlot({ [e]: t }, e === "start"), o = e === "stop" ? Ct(t, n) : z(t, n), s = r(e === "start" ? "start" : "end");
-		return x`<div class="field">
+		let i = P(t), a = (t) => this.patchSlot({ [e]: t }, e === "start"), o = e === "stop" ? Tt(t, n) : L(t, n), s = r(e === "start" ? "start" : "end");
+		return b`<div class="field">
       <span>${s}</span>
       <div class="row">
         <select aria-label=${s} @change=${(e) => {
 			let t = $(e);
-			a(t === "fixed" ? R(o) : St(t, 0));
+			a(t === "fixed" ? I(o) : wt(t, 0));
 		}}>
           ${[
 			"fixed",
 			"sunrise",
 			"sunset"
-		].map((e) => x`<option value=${e} ?selected=${(i.type === "sun" ? i.event : "fixed") === e}>${r(e)}</option>`)}
+		].map((e) => b`<option value=${e} ?selected=${(i.type === "sun" ? i.event : "fixed") === e}>${r(e)}</option>`)}
         </select>
-        ${i.type === "fixed" ? x`<input type="time" aria-label=${s} .value=${R(i.minutes).slice(0, 5)}
-              @change=${(e) => $(e) && a(`${$(e)}:00`)} />` : x`<input type="number" class="num" step="5" min="-720" max="720" aria-label=${r("offset")} title=${r("offset")} .value=${String(i.offset)}
-                @change=${(e) => a(St(i.event, Math.max(-720, Math.min(720, Number($(e)) || 0))))} />
-              <span class="muted small">min · ≈ ${B(o)}</span>`}
+        ${i.type === "fixed" ? b`<input type="time" aria-label=${s} .value=${I(i.minutes).slice(0, 5)}
+              @change=${(e) => $(e) && a(`${$(e)}:00`)} />` : b`<input type="number" class="num" step="5" min="-720" max="720" aria-label=${r("offset")} title=${r("offset")} .value=${String(i.offset)}
+                @change=${(e) => a(wt(i.event, Math.max(-720, Math.min(720, Number($(e)) || 0))))} />
+              <span class="muted small">min · ≈ ${R(o)}</span>`}
       </div>
     </div>`;
 	}
 	fieldInput(e, t, n, r, i) {
-		let a = ht(t, this.hass, r[0]), o = n.service_data?.[t.key], s = i(t === e.extra ? "a_set_hvac_mode" : `a_${e.label}`), c = (i) => {
+		let a = _t(t, this.hass, r[0]), o = n.service_data?.[t.key], s = i(t === e.extra ? "a_set_hvac_mode" : `a_${e.label}`), c = (i) => {
 			let a = { ...n.service_data };
-			i === void 0 ? delete a[t.key] : a[t.key] = i, this.patchSlot({ actions: P(r, e.service, a) });
+			i === void 0 ? delete a[t.key] : a[t.key] = i, this.patchSlot({ actions: M(r, e.service, a) });
 		};
 		if (t.type === "select") {
 			let e = [.../* @__PURE__ */ new Set([...a.options, ...o === void 0 ? [] : [String(o)]])];
-			return t.optional && !e.length ? C : x`<select aria-label=${s} @change=${(e) => c($(e) || void 0)}>
-        ${t.optional ? x`<option value="" ?selected=${o === void 0}>${s} : ${i("keep")}</option>` : C}
-        ${e.map((e) => x`<option value=${e} ?selected=${e === o}>${Jt(e, i)}</option>`)}
+			return t.optional && !e.length ? S : b`<select aria-label=${s} @change=${(e) => c($(e) || void 0)}>
+        ${t.optional ? b`<option value="" ?selected=${o === void 0}>${s} : ${i("keep")}</option>` : S}
+        ${e.map((e) => b`<option value=${e} ?selected=${e === o}>${Yt(e, i)}</option>`)}
       </select>`;
 		}
-		return x`<input type="number" class="num" aria-label=${s}
-        min=${a.min ?? C} max=${a.max ?? C} step=${a.step ?? "any"}
+		return b`<input type="number" class="num" aria-label=${s}
+        min=${a.min ?? S} max=${a.max ?? S} step=${a.step ?? "any"}
         placeholder=${t.optional ? i("keep") : ""}
-        .value=${o === void 0 ? "" : String(yt(t, o))}
+        .value=${o === void 0 ? "" : String(xt(t, o))}
         @change=${(e) => {
 			if ($(e) === "") {
-				t.optional ? c(void 0) : e.target.value = String(yt(t, o));
+				t.optional ? c(void 0) : e.target.value = String(xt(t, o));
 				return;
 			}
 			let n = Math.min(a.max ?? 1e400, Math.max(a.min ?? -1e400, Number($(e))));
-			c(bt(t, n));
+			c(St(t, n));
 		}} />
       <span class="muted">${t.unit ?? ""}</span>`;
 	}
 	slotForm(e, t) {
 		let n = this.draft.slots[this.selected];
-		if (!n) return C;
-		let r = this.targets, i = mt(n, r), a = j[M(r[0] ?? "")] ?? [], o = i ? ft(i) : null;
-		return x`<section class="panel">
+		if (!n) return S;
+		let r = this.targets, i = gt(n, r), a = A[j(r[0] ?? "")] ?? [], o = i ? pt(i) : null;
+		return b`<section class="panel">
       ${this.timeInput("start", n.start, e, t)}
-      ${n.stop ? this.timeInput("stop", n.stop, e, t) : C}
-      ${this.draft.slots.length === 1 ? x`<label class="check"><input type="checkbox" .checked=${!!n.stop}
-              @change=${(t) => this.patchSlot({ stop: t.target.checked ? R(Math.min(F, z(n.start, e) + 120)) : null })} /> ${t("hasEnd")}</label>` : C}
+      ${n.stop ? this.timeInput("stop", n.stop, e, t) : S}
+      ${this.draft.slots.length === 1 ? b`<label class="check"><input type="checkbox" .checked=${!!n.stop}
+              @change=${(t) => this.patchSlot({ stop: t.target.checked ? I(Math.min(N, L(n.start, e) + 120)) : null })} /> ${t("hasEnd")}</label>` : S}
       <div class="field">
         <span>${t("action")}</span>
         <div class="row">
           <select aria-label=${t("action")} ?disabled=${!a.length} @change=${(e) => {
 			let t = a.find((t) => t.service === $(e));
-			t && this.patchSlot({ actions: P(r, t.service, gt(t, this.hass, r[0])) });
+			t && this.patchSlot({ actions: M(r, t.service, vt(t, this.hass, r[0])) });
 		}}>
-            ${o ? C : x`<option value="" selected>${t("custom")}</option>`}
-            ${a.map((e) => x`<option value=${e.service} ?selected=${e.service === o?.service}>${t(`a_${e.label}`)}</option>`)}
+            ${o ? S : b`<option value="" selected>${t("custom")}</option>`}
+            ${a.map((e) => b`<option value=${e.service} ?selected=${e.service === o?.service}>${t(`a_${e.label}`)}</option>`)}
           </select>
-          ${o?.field && i ? this.fieldInput(o, o.field, i, r, t) : C}
-          ${o?.extra && i ? this.fieldInput(o, o.extra, i, r, t) : C}
+          ${o?.field && i ? this.fieldInput(o, o.field, i, r, t) : S}
+          ${o?.extra && i ? this.fieldInput(o, o.extra, i, r, t) : S}
         </div>
-        ${o ? C : x`<ul class="raw small muted">${n.actions.map((e) => x`<li>${e.entity_id ? J(this.hass, e.entity_id) : ""} · ${e.service} ${e.service_data ? JSON.stringify(e.service_data) : ""}</li>`)}</ul>`}
+        ${o ? S : b`<ul class="raw small muted">${n.actions.map((e) => b`<li>${e.entity_id ? q(this.hass, e.entity_id) : ""} · ${e.service} ${e.service_data ? JSON.stringify(e.service_data) : ""}</li>`)}</ul>`}
       </div>
       <div class="row end">
-        ${n.stop ? x`<button class="btn" @click=${() => this.setSlots(Mt(this.draft.slots, e, this.selected))}>${t("split")}</button>` : C}
+        ${n.stop ? b`<button class="btn" @click=${() => this.setSlots(Nt(this.draft.slots, e, this.selected))}>${t("split")}</button>` : S}
         <button class="btn danger" @click=${() => {
 			this.pendingTargets = this.chosen, this.setSlots(this.draft.slots.filter((e, t) => t !== this.selected));
-		}}>${K(d)} ${t("delete")}</button>
+		}}>${G(d)} ${t("delete")}</button>
       </div>
     </section>`;
 	}
@@ -2474,8 +2519,8 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 			"daily",
 			"workday",
 			"weekend"
-		].find((e) => t.includes(e)) ?? "chosen", r = wt(t), i = D(this.hass);
-		return x`<section>
+		].find((e) => t.includes(e)) ?? "chosen", r = Et(t), i = E(this.hass);
+		return b`<section>
       <h3>${e("days")}</h3>
       <div class="row">
         ${[
@@ -2483,20 +2528,20 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 			"workday",
 			"weekend",
 			"chosen"
-		].map((t) => x`<button class="pill ${n === t ? "on" : ""}" aria-pressed=${n === t}
+		].map((t) => b`<button class="pill ${n === t ? "on" : ""}" aria-pressed=${n === t}
           @click=${() => this.patchDraft({ weekdays: t === "chosen" ? [...r] : [t] })}>${e(t)}</button>`)}
       </div>
       <div class="week">
-        ${V.map((e, t) => x`<button class="pill ${r.includes(e) ? "on" : ""}" aria-pressed=${r.includes(e)}
-          @click=${() => this.patchDraft({ weekdays: r.includes(e) ? r.filter((t) => t !== e) : V.filter((t) => t === e || r.includes(t)) })}>${new Date(2024, 0, 1 + t).toLocaleDateString(i, { weekday: "short" })}</button>`)}
+        ${z.map((e, t) => b`<button class="pill ${r.includes(e) ? "on" : ""}" aria-pressed=${r.includes(e)}
+          @click=${() => this.patchDraft({ weekdays: r.includes(e) ? r.filter((t) => t !== e) : z.filter((t) => t === e || r.includes(t)) })}>${new Date(2024, 0, 1 + t).toLocaleDateString(i, { weekday: "short" })}</button>`)}
       </div>
       <p class="muted small">${e("daysHelp")}</p>
     </section>`;
 	}
 	conditions(e) {
-		if (!this.draft.slots.length) return C;
-		let t = Pt(this.draft.slots);
-		if (!t) return x`<p class="muted small">${e("mixedConditions")}</p>`;
+		if (!this.draft.slots.length) return S;
+		let t = Ft(this.draft.slots);
+		if (!t) return b`<p class="muted small">${e("mixedConditions")}</p>`;
 		let n = (e) => {
 			let n = {
 				...t,
@@ -2504,7 +2549,7 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 			};
 			this.patchDraft({ slots: this.draft.slots.map((e) => ({
 				...e,
-				conditions: U(n.conditions),
+				conditions: V(n.conditions),
 				condition_type: n.conditions.length ? n.condition_type : null,
 				track_conditions: n.conditions.length ? n.track_conditions : !1
 			})) });
@@ -2512,10 +2557,10 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 			...t,
 			...r
 		} : t) });
-		return x`<div class="field">
+		return b`<div class="field">
       <span>${e("conditions")}</span>
-      <datalist id="entities">${Object.keys(this.hass.states).sort().map((e) => x`<option value=${e}>${J(this.hass, e)}</option>`)}</datalist>
-      ${t.conditions.map((i, a) => x`<div class="row condition">
+      <datalist id="entities">${Object.keys(this.hass.states).sort().map((e) => b`<option value=${e}>${q(this.hass, e)}</option>`)}</datalist>
+      ${t.conditions.map((i, a) => b`<div class="row condition">
         <input class="grow" list="entities" placeholder=${e("condEntity")} aria-label=${e("condEntity")} .value=${i.entity_id}
           @change=${(e) => r(a, {
 			entity_id: $(e).trim(),
@@ -2527,7 +2572,7 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 			"not",
 			"below",
 			"above"
-		].map((t) => x`<option value=${t} ?selected=${t === i.match_type}>${e(t)}</option>`)}
+		].map((t) => b`<option value=${t} ?selected=${t === i.match_type}>${e(t)}</option>`)}
         </select>
         <input class="short" placeholder=${e("condValue")} aria-label=${e("condValue")} .value=${String(i.value)}
           @change=${(e) => {
@@ -2535,24 +2580,24 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 			r(a, { value: n ? Number(t) : t });
 		}} />
         <button class="btn danger" aria-label=${e("delete")}
-          @click=${() => n({ conditions: t.conditions.filter((e, t) => t !== a) })}>${K(d)}</button>
+          @click=${() => n({ conditions: t.conditions.filter((e, t) => t !== a) })}>${G(d)}</button>
       </div>`)}
       <div class="row">
         <button class="btn" @click=${() => n({ conditions: [...t.conditions, {
 			entity_id: "",
 			match_type: "is",
 			value: ""
-		}] })}>${K(l)} ${e("addCondition")}</button>
-        ${t.conditions.length > 1 ? x`<select @change=${(e) => n({ condition_type: $(e) })}>
-              ${["and", "or"].map((n) => x`<option value=${n} ?selected=${n === t.condition_type}>${e(n)}</option>`)}
-            </select>` : C}
+		}] })}>${G(l)} ${e("addCondition")}</button>
+        ${t.conditions.length > 1 ? b`<select @change=${(e) => n({ condition_type: $(e) })}>
+              ${["and", "or"].map((n) => b`<option value=${n} ?selected=${n === t.condition_type}>${e(n)}</option>`)}
+            </select>` : S}
       </div>
-      ${t.conditions.length ? x`<label class="check"><input type="checkbox" .checked=${t.track_conditions}
-            @change=${(e) => n({ track_conditions: e.target.checked })} /> ${e("track")}</label>` : C}
+      ${t.conditions.length ? b`<label class="check"><input type="checkbox" .checked=${t.track_conditions}
+            @change=${(e) => n({ track_conditions: e.target.checked })} /> ${e("track")}</label>` : S}
     </div>`;
 	}
-	options(e) {
-		return x`<details>
+	options(e, t = !1) {
+		return b`<details ?open=${t}>
       <summary>${e("options")}</summary>
       <label class="field"><span>${e("tags")}</span>
         <input .value=${this.tagText} @input=${(e) => {
@@ -2560,7 +2605,7 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 		}} />
       </label>
       <div class="row">
-        ${["start_date", "end_date"].map((t) => x`<label class="field grow"><span>${e(t === "start_date" ? "from" : "to")}</span>
+        ${["start_date", "end_date"].map((t) => b`<label class="field grow"><span>${e(t === "start_date" ? "from" : "to")}</span>
           <input type="date" .value=${this.draft[t] ?? ""} @change=${(e) => this.patchDraft({ [t]: $(e) || null })} /></label>`)}
       </div>
       <label class="field"><span>${e("repeat")}</span>
@@ -2569,26 +2614,82 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
 			"repeat",
 			"pause",
 			"single"
-		].map((t) => x`<option value=${t} ?selected=${t === this.draft.repeat_type}>${e(`repeat_${t}`)}</option>`)}
+		].map((t) => b`<option value=${t} ?selected=${t === this.draft.repeat_type}>${e(`repeat_${t}`)}</option>`)}
         </select>
       </label>
       ${this.conditions(e)}
     </details>`;
 	}
+	slotList(e, t) {
+		let n = this.draft.slots;
+		return n.length ? b`<ol class="slots">
+      ${H(n, e).map((e) => {
+			let r = n[e.index];
+			return b`<li><button class=${e.index === this.selected ? "sel" : ""} aria-pressed=${e.index === this.selected}
+            style=${J(r)} @click=${() => this.selected = e.index}>
+          <i></i><time>${R(e.start)}${e.stop === null ? "" : ` – ${R(e.stop)}`}</time><span>${Y(r.actions[0], t)}</span>
+        </button></li>`;
+		})}
+    </ol>` : S;
+	}
+	actions(e) {
+		return this.schedule ? b`<button class="btn danger ${this.armed === "delete" ? "armed" : ""}" ?disabled=${this.busy} @click=${() => this.deleteSchedule()}
+        title=${e("delete")} aria-label=${this.armed === "delete" ? e("confirmDelete") : e("delete")}>${G(d)}${this.armed === "delete" ? e("confirmDelete") : S}</button>
+      <button class="btn" ?disabled=${this.busy || this.dirty} title=${e("duplicate")} aria-label=${e("duplicate")} @click=${() => this.duplicate(e)}>${G("M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z")}</button>
+      <button class="btn" ?disabled=${this.busy || this.dirty} title=${e("run")} aria-label=${e("run")}
+        @click=${() => this.call(() => un(this.hass, this.schedule.entity_id))}>${G(c)}</button>` : S;
+	}
+	messages(e, t) {
+		return b`${t ? b`<p class="problem" role="alert">${e(`err_${t}`)}</p>` : S}
+      ${this.error ? b`<p class="problem" role="alert">${this.error}</p>` : S}
+      ${this.armed === "discard" ? b`<button class="btn danger armed full discard" @click=${() => this.close(!0)}>${e("discard")}</button>` : S}`;
+	}
+	nameField(e) {
+		let t = this.draft.name.trim(), n = !!this.schedule && t !== "" && t !== (this.schedule.name ?? "");
+		return b`<label class="field"><span>${e("name")}</span>
+        <input .value=${this.draft.name} placeholder=${e("namePlaceholder")} @input=${(e) => this.patchDraft({ name: $(e) })} />
+      </label>
+      ${n ? b`<p class="warn small">${e("renameWarning")}</p>` : S}`;
+	}
+	renderPage(e, t, n) {
+		return b`<div class="page">
+      <div class="page-head">
+        <button class="btn" @click=${() => this.close()}>${G("M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z")} ${e("back")}</button>
+        <h2>${this.schedule ? qt(this.hass, this.schedule) : e("new")}</h2>
+        ${this.actions(e)}
+        <button class="btn" @click=${() => this.close()}>${e("cancel")}</button>
+        <button class="btn primary" ?disabled=${this.busy} @click=${() => this.save()}>${e("save")}</button>
+      </div>
+      ${this.messages(e, n)}
+      <div class="box">${this.timeline(t, e)}</div>
+      <div class="cols">
+        <div class="box">
+          <h3>${e("selectedSlot")}</h3>
+          ${this.draft.slots.length ? this.slotForm(t, e) : b`<p class="muted small">${e("noSlotYet")}</p>`}
+          ${this.slotList(t, e)}
+        </div>
+        <div class="box">
+          ${this.nameField(e)}
+          ${this.devices(e)}
+        </div>
+        <div class="box">
+          ${this.days(e)}
+          ${this.options(e, !0)}
+        </div>
+      </div>
+    </div>`;
+	}
 	render() {
-		let e = O(D(this.hass)), t = X(this.hass), n = this.attempted ? It(this.draft, t) : null, i = this.draft.name.trim(), a = !!this.schedule && i !== "" && i !== (this.schedule.name ?? "");
-		return x`<dialog @cancel=${(e) => {
+		let e = D(E(this.hass)), t = X(this.hass), n = this.attempted ? Lt(this.draft, t) : null;
+		return this.page ? this.renderPage(e, t, n) : b`<dialog @cancel=${(e) => {
 			e.preventDefault(), this.close();
 		}}>
       <header>
-        <h2>${this.schedule ? Kt(this.hass, this.schedule) : e("new")}</h2>
-        <button class="btn" aria-label=${e("close")} @click=${() => this.close()}>${K(r)}</button>
+        <h2>${this.schedule ? qt(this.hass, this.schedule) : e("new")}</h2>
+        <button class="btn" aria-label=${e("close")} @click=${() => this.close()}>${G(r)}</button>
       </header>
       <div class="body">
-        <label class="field"><span>${e("name")}</span>
-          <input .value=${this.draft.name} placeholder=${e("namePlaceholder")} @input=${(e) => this.patchDraft({ name: $(e) })} />
-        </label>
-        ${a ? x`<p class="warn small">${e("renameWarning")}</p>` : C}
+        ${this.nameField(e)}
         ${this.devices(e)}
         ${this.timeline(t, e)}
         ${this.slotForm(t, e)}
@@ -2596,15 +2697,9 @@ var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.sub
         ${this.options(e)}
       </div>
       <footer>
-        ${n ? x`<p class="problem" role="alert">${e(`err_${n}`)}</p>` : C}
-        ${this.error ? x`<p class="problem" role="alert">${this.error}</p>` : C}
-        ${this.armed === "discard" ? x`<button class="btn danger armed full discard" @click=${() => this.close(!0)}>${e("discard")}</button>` : C}
+        ${this.messages(e, n)}
         <div class="row">
-          ${this.schedule ? x`<button class="btn danger ${this.armed === "delete" ? "armed" : ""}" ?disabled=${this.busy} @click=${() => this.deleteSchedule()}
-                  aria-label=${this.armed === "delete" ? e("confirmDelete") : e("delete")}>${K(d)}${this.armed === "delete" ? e("confirmDelete") : C}</button>
-                <button class="btn" ?disabled=${this.busy || this.dirty} title=${e("duplicate")} aria-label=${e("duplicate")} @click=${() => this.duplicate(e)}>${K("M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z")}</button>
-                <button class="btn" ?disabled=${this.busy || this.dirty} title=${e("run")} aria-label=${e("run")}
-                  @click=${() => this.call(() => dn(this.hass, this.schedule.entity_id))}>${K(c)}</button>` : C}
+          ${this.actions(e)}
           <span class="spacer"></span>
           <button class="btn" @click=${() => this.close()}>${e("cancel")}</button>
           <button class="btn primary" ?disabled=${this.busy} @click=${() => this.save()}>${e("save")}</button>
@@ -2617,11 +2712,11 @@ customElements.get("scheduler-planner-editor") || customElements.define("schedul
 // src/components/items.ts
 function gn(e, t) {
 	return t.map((t) => {
-		let n = e.states[t.entity_id], r = n?.attributes.next_trigger ? new Date(n.attributes.next_trigger) : null, i = n ? n.state !== "off" : t.enabled, a = [...new Set(N(t.timeslots).map((t) => qt(e, t)).filter((e) => !!e))];
+		let n = e.states[t.entity_id], r = n?.attributes.next_trigger ? new Date(n.attributes.next_trigger) : null, i = n ? n.state !== "off" : t.enabled, a = [...new Set(mt(t.timeslots).map((t) => Jt(e, t)).filter((e) => !!e))];
 		return {
 			schedule: t,
-			name: Kt(e, t),
-			domain: Gt(t),
+			name: qt(e, t),
+			domain: Kt(t),
 			areas: a,
 			rooms: a.map((t) => e.areas?.[t]?.name).filter((e) => !!e),
 			enabled: i,
@@ -2632,21 +2727,38 @@ function gn(e, t) {
 	});
 }
 function _n(e, t, n) {
-	let r = B(nn(e, t));
+	let r = R(nn(e, t));
 	return Z(e, t).toDateString() === Z(e).toDateString() ? r : `${t.toLocaleDateString(n, {
 		weekday: "short",
 		timeZone: e.config?.time_zone
 	})} ${r}`;
 }
 function vn(e, t, n) {
-	let r = Z(e);
-	return t.enabled && Dt(t.schedule, r) ? Et(t.schedule.timeslots, n, r.getHours() * 60 + r.getMinutes()) : null;
+	for (let n of [
+		"daily",
+		"workday",
+		"weekend"
+	]) if (e.includes(n)) return t(n);
+	let r = [
+		"mon",
+		"tue",
+		"wed",
+		"thu",
+		"fri",
+		"sat",
+		"sun"
+	];
+	return r.filter((t) => e.includes(t)).map((e) => new Date(2024, 0, 1 + r.indexOf(e)).toLocaleDateString(n, { weekday: "short" })).join(" ");
 }
-function yn(e, t, n, r, i) {
+function yn(e, t, n) {
+	let r = Z(e);
+	return t.enabled && W(t.schedule, r) ? Ot(t.schedule.timeslots, n, r.getHours() * 60 + r.getMinutes()) : null;
+}
+function bn(e, t, n, r, i) {
 	if (!t.enabled) return r("disabled");
 	if (t.state === "unavailable") return r("unavailable");
 	if (t.state === "completed") return r("completed");
-	let a = [], o = vn(e, t, n);
+	let a = [], o = yn(e, t, n);
 	o && a.push(`${Y(o.actions[0], r)} (${r("now").toLowerCase()})`);
 	let s = t.nextSlot === null ? void 0 : t.schedule.timeslots[t.nextSlot];
 	if (t.next && s) {
@@ -2655,15 +2767,114 @@ function yn(e, t, n, r, i) {
 	}
 	return a.join(" · ") || r("nothing");
 }
-async function bn(e, t, n) {
+async function xn(e, t, n) {
 	let r = n.target;
 	try {
-		return await fn(e, t.schedule.entity_id, r.checked), "";
+		return await dn(e, t.schedule.entity_id, r.checked), "";
 	} catch (e) {
 		return r.checked = t.enabled, e?.message ?? String(e);
 	}
 }
-var xn = (e, t) => (!t.area || e.areas.includes(t.area)) && (!t.tag || e.schedule.tags.includes(t.tag)) && (!t.domain || e.domain === t.domain) && (!t.hide_disabled || e.enabled), Sn = (e, t) => Number(t.enabled) - Number(e.enabled) || (e.next?.getTime() ?? 1e400) - (t.next?.getTime() ?? 1e400) || e.name.localeCompare(t.name), Cn = class extends E {
+var Sn = (e, t) => (!t.area || e.areas.includes(t.area)) && (!t.tag || e.schedule.tags.includes(t.tag)) && (!t.domain || e.domain === t.domain) && (!t.hide_disabled || e.enabled), Cn = (e, t) => Number(t.enabled) - Number(e.enabled) || (e.next?.getTime() ?? 1e400) - (t.next?.getTime() ?? 1e400) || e.name.localeCompare(t.name);
+// src/components/table.ts
+function wn(e, t) {
+	let n = /* @__PURE__ */ new Map();
+	for (let t of e) {
+		let e = t.rooms[0] ?? "";
+		n.set(e, [...n.get(e) ?? [], t]);
+	}
+	return [...n.entries()].sort(([e], [t]) => e === "" ? 1 : t === "" ? -1 : e.localeCompare(t)).map(([e, n]) => [e, n.sort(t)]);
+}
+function Tn(e, t) {
+	let { path: n, color: r } = K(e.domain), i = Z(t.hass), a = yn(t.hass, e, t.sun), o = e.enabled ? r : "#8a94a3", s = e.enabled ? Qt(a ?? void 0) ?? r : o, c = W(e.schedule, i) ? i.getHours() * 60 + i.getMinutes() : null;
+	return b`<div class="trow ${e.enabled ? "" : "off"}" style="--c:${o};--b:${s}">
+    <button class="open" aria-label="${t.t("edit")} ${e.name}" @click=${() => t.onOpen(e.schedule)}></button>
+    <div class="tname">
+      <span class="tbadge">${G(n)}</span>
+      <span class="ttext">
+        <strong>${e.name}</strong>
+        ${e.schedule.tags.length || e.schedule.timeslots.some((e) => e.conditions?.length) ? b`<small class="muted">
+              ${e.schedule.timeslots.some((e) => e.conditions?.length) ? b`<span>${t.t("conditions")}</span>` : S}
+              ${e.schedule.tags.map((e) => b`<span>#${e}</span>`)}
+            </small>` : S}
+      </span>
+    </div>
+    <span class="tdays">${vn(e.schedule.weekdays, t.t, t.language)}</span>
+    <span class="tstatus">${bn(t.hass, e, t.sun, t.t, t.language)}</span>
+    <div class="tbar">${fn(e.schedule.timeslots, t.sun, c, o, t.t, e.enabled)}</div>
+    <label class="switch">
+      <input type="checkbox" role="switch" .checked=${e.enabled} aria-label=${e.name} @change=${(n) => t.onToggle(e, n)} />
+      <span></span>
+    </label>
+  </div>`;
+}
+function En(e) {
+	return b`<div class="table">
+    <div class="thead" aria-hidden="true">
+      <span>${e.t("name")}</span><span>${e.t("days")}</span><span>${e.t("state")}</span>
+      <div class="tscale">${[
+		0,
+		3,
+		6,
+		9,
+		12,
+		15,
+		18,
+		21,
+		24
+	].map((e) => b`<span class=${e % 6 ? "minor" : ""} style="left:${e / 24 * 100}%">${e}h</span>`)}</div>
+      <span></span>
+    </div>
+    ${wn(e.items, e.compare).map(([t, n]) => b`<section class="tgroup">
+      <h3>${t || e.t("noRoom")} <span class="muted">${n.length}</span></h3>
+      ${n.map((t) => Tn(t, e))}
+    </section>`)}
+  </div>`;
+}
+var Dn = f`
+  .table {
+    --cols: minmax(220px, 1.4fr) 120px minmax(170px, 1fr) minmax(260px, 2.2fr) 48px;
+    background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 18px; padding: 4px 0 8px;
+  }
+  .thead, .trow { display: grid; grid-template-columns: var(--cols); gap: 16px; align-items: center; padding: 0 16px; }
+  .thead { position: sticky; top: 0; z-index: 2; height: 36px; font-size: 0.78rem; color: var(--sp-muted); background: var(--sp-card); border-bottom: 1px solid var(--sp-line); border-radius: 18px 18px 0 0; }
+  .tscale { position: relative; height: 100%; }
+  .tscale span { position: absolute; top: 50%; translate: -50% -50%; }
+  .tscale span:first-child { translate: 0 -50%; }
+  .tscale span:last-child { translate: -100% -50%; }
+  .tgroup h3 { margin: 0; padding: 14px 16px 6px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sp-muted); }
+  .tgroup h3 .muted { font-weight: 400; margin-left: 4px; }
+  .trow { position: relative; min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
+  .trow:hover { background: var(--sp-soft); }
+  .trow + .trow::before { content: ''; position: absolute; top: 0; left: 16px; right: 16px; border-top: 1px solid var(--sp-line); }
+  .trow:hover::before, .trow:hover + .trow::before { display: none; }
+  .trow .open { position: absolute; inset: 0; width: 100%; border-radius: 0; }
+  .trow .switch { justify-self: end; }
+  .tname { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .tbadge { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; color: var(--b); background: color-mix(in srgb, var(--b) 18%, transparent); }
+  .ttext { display: flex; flex-direction: column; min-width: 0; }
+  .ttext strong { font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+  .ttext small { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.75rem; }
+  .tdays, .tstatus { font-size: 0.85rem; }
+  .tdays { color: var(--sp-muted); }
+  .tbar .bar { height: 16px; margin: 0; border-radius: 6px; }
+  .tbar .bar .seg { border-radius: 4px; }
+  .tbar .bar .dot { width: 12px; height: 12px; top: 2px; }
+  .trow.off .tname, .trow.off .tstatus { opacity: 0.6; }
+  @container (max-width: 1100px) {
+    .table { --cols: minmax(200px, 1.3fr) minmax(160px, 1fr) minmax(220px, 1.8fr) 48px; }
+    .tdays, .thead > span:nth-child(2) { display: none; }
+  }
+  @container (max-width: 760px) {
+    .thead { display: none; }
+    .trow { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding-top: 10px; padding-bottom: 10px; }
+    .tname { grid-column: 1; grid-row: 1; }
+    .trow .switch { grid-column: 2; grid-row: 1; }
+    .tstatus, .tbar { grid-column: 1 / -1; }
+    .tstatus { padding-left: 44px; color: var(--sp-muted); }
+    .tbar .bar { height: 10px; }
+  }
+`, On = class extends T {
 	static properties = {
 		hass: { attribute: !1 },
 		schedules: { state: !0 },
@@ -2685,72 +2896,72 @@ var xn = (e, t) => (!t.area || e.areas.includes(t.area)) && (!t.tag || e.schedul
 		this.hass && !this.unsubscribe && this.isConnected && this.connect();
 	}
 	connect() {
-		!this.unsubscribe && this.hass && (this.unsubscribe = on(this.hass, () => this.load()), this.unsubscribe.catch(() => this.failed = !0), this.load());
+		!this.unsubscribe && this.hass && (this.unsubscribe = an(this.hass, () => this.load()), this.unsubscribe.catch(() => this.failed = !0), this.load());
 	}
 	async load() {
 		let e = ++this.request;
 		try {
-			let t = await an(this.hass);
+			let t = await rn(this.hass);
 			if (e !== this.request) return;
 			this.schedules = t, this.failed = !1;
 		} catch {
 			e === this.request && (this.failed = !0);
 		}
 	}
-}, wn = (e) => typeof e == "string" && e !== "" && e !== "0.5.0";
+}, kn = (e) => typeof e == "string" && e !== "" && e !== "0.6.0";
 // src/model/week.ts
-function Tn(e, t = 0) {
+function An(e, t = 0) {
 	let n = new Date(e.getFullYear(), e.getMonth(), e.getDate(), 12);
 	return n.setDate(n.getDate() - (n.getDay() + 6) % 7 + t * 7), Array.from({ length: 7 }, (e, t) => {
 		let r = new Date(n);
 		return r.setDate(n.getDate() + t), r;
 	});
 }
-function En(e, t) {
+function jn(e, t) {
 	return t.map((t) => ({
 		date: t,
-		items: e.filter((e) => Dt(e.schedule, t))
+		items: e.filter((e) => W(e.schedule, t))
 	}));
 }
 // src/components/week-view.ts
-var Dn = (e) => [e.start, e.stop].some((e) => !!e && I(e).type === "sun");
-function On(e, t) {
-	let { path: n, color: r } = q(e.domain), i = e.schedule.timeslots;
-	return x`<div class="lane ${e.enabled ? "" : "off"}" style="--c:${e.enabled ? r : "#8a94a3"}">
+var Mn = (e) => [e.start, e.stop].some((e) => !!e && P(e).type === "sun");
+function Nn(e, t) {
+	let { path: n, color: r } = K(e.domain), i = e.schedule.timeslots;
+	return b`<div class="lane ${e.enabled ? "" : "off"}" style="--c:${e.enabled ? r : "#8a94a3"}">
     <button class="lane-name" title=${e.enabled ? e.name : `${e.name} (${t.t("disabled")})`} @click=${() => t.onOpen(e.schedule)}>
-      ${K(n)}<span>${e.name}</span>
+      ${G(n)}<span>${e.name}</span>
     </button>
     <div class="lane-track">
-      ${W(i, t.sun).map((n) => {
-		let r = i[n.index], a = Y(r.actions[0], t.t), o = Dn(r) ? "≈ " : "", s = `${e.name} · ${o}${B(n.start)}${n.stop === null ? "" : ` – ${B(n.stop)}`} · ${a}`, c = tn(r, i) ? "passive" : "", l = () => t.onOpen(e.schedule, n.index), u = e.enabled ? Qt(r) : "";
-		return n.stop === null ? x`<button class="mark ${c} ${n.start > 1200 ? "flip" : ""}" style="left:${Q(n.start)};${u}" title=${s} aria-label=${s} @click=${l}>
-            <span>${B(n.start)} ${a}</span>
-          </button>` : x`<button class="block ${c}" style="left:${Q(n.start)};width:${Q(Math.max(0, n.stop - n.start))};${u}"
+      ${H(i, t.sun).map((n) => {
+		let r = i[n.index], a = Y(r.actions[0], t.t), o = Mn(r) ? "≈ " : "", s = `${e.name} · ${o}${R(n.start)}${n.stop === null ? "" : ` – ${R(n.stop)}`} · ${a}`, c = tn(r, i) ? "passive" : "", l = () => t.onOpen(e.schedule, n.index), u = e.enabled ? J(r) : "";
+		return n.stop === null ? b`<button class="mark ${c} ${n.start > 1200 ? "flip" : ""}" style="left:${Q(n.start)};${u}" title=${s} aria-label=${s} @click=${l}>
+            <span>${R(n.start)} ${a}</span>
+          </button>` : b`<button class="block ${c}" style="left:${Q(n.start)};width:${Q(Math.max(0, n.stop - n.start))};${u}"
           title=${s} aria-label=${s} @click=${l}><span>${a}</span></button>`;
 	})}
     </div>
   </div>`;
 }
-function kn(e) {
-	let t = Tn(e.now, e.offset), n = H(e.now), r = e.now.getHours() * 60 + e.now.getMinutes(), i = En(e.items.filter((t) => e.showDisabled || t.enabled).sort((e, t) => e.domain.localeCompare(t.domain) || e.name.localeCompare(t.name)), t), a = (t) => t.toLocaleDateString(e.language, {
+function Pn(e) {
+	let t = An(e.now, e.offset), n = B(e.now), r = e.now.getHours() * 60 + e.now.getMinutes(), i = jn(e.items.filter((t) => e.showDisabled || t.enabled).sort((e, t) => e.domain.localeCompare(t.domain) || e.name.localeCompare(t.name)), t), a = (t) => t.toLocaleDateString(e.language, {
 		day: "numeric",
 		month: "short"
 	}), o = i.map((e, t) => ({
 		...e,
 		index: t
 	})).filter((t) => e.day === null || t.index === e.day);
-	return x`
+	return b`
     <div class="week-bar">
-      <button class="btn" aria-label=${e.t("previousWeek")} title=${e.t("previousWeek")} @click=${() => e.onOffset(e.offset - 1)}>${K("M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z")}</button>
+      <button class="btn" aria-label=${e.t("previousWeek")} title=${e.t("previousWeek")} @click=${() => e.onOffset(e.offset - 1)}>${G("M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z")}</button>
       <strong>${a(t[0])} – ${a(t[6])} ${t[6].getFullYear()}</strong>
-      <button class="btn" aria-label=${e.t("nextWeek")} title=${e.t("nextWeek")} @click=${() => e.onOffset(e.offset + 1)}>${K("M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z")}</button>
-      ${e.offset ? x`<button class="btn" @click=${() => e.onOffset(0)}>${e.t("thisWeek")}</button>` : C}
+      <button class="btn" aria-label=${e.t("nextWeek")} title=${e.t("nextWeek")} @click=${() => e.onOffset(e.offset + 1)}>${G("M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z")}</button>
+      ${e.offset ? b`<button class="btn" @click=${() => e.onOffset(0)}>${e.t("thisWeek")}</button>` : S}
       <label class="week-check"><input type="checkbox" .checked=${e.showDisabled}
         @change=${(t) => e.onShowDisabled(t.target.checked)} /> ${e.t("showDisabled")}</label>
     </div>
     <div class="day-picker">
       <button class=${e.day === null ? "on" : ""} aria-pressed=${e.day === null} @click=${() => e.onDay(null)}>${e.t("wholeWeek")}</button>
-      ${i.map((t, r) => x`<button class="${e.day === r ? "on" : ""} ${H(t.date) === n ? "is-today" : ""}" aria-pressed=${e.day === r}
+      ${i.map((t, r) => b`<button class="${e.day === r ? "on" : ""} ${B(t.date) === n ? "is-today" : ""}" aria-pressed=${e.day === r}
         @click=${() => e.onDay(r)}>
         <span>${t.date.toLocaleDateString(e.language, { weekday: "short" })}</span><b>${t.date.getDate()}</b>
       </button>`)}
@@ -2766,27 +2977,27 @@ function kn(e) {
 		18,
 		21,
 		24
-	].map((e) => x`<span class=${e % 6 ? "minor" : ""} style="left:${e / 24 * 100}%">${e}h</span>`)}</div></div>
+	].map((e) => b`<span class=${e % 6 ? "minor" : ""} style="left:${e / 24 * 100}%">${e}h</span>`)}</div></div>
       ${o.map((t) => {
-		let i = H(t.date) === n;
-		return x`<section class="week-day ${i ? "is-today" : ""}" data-date=${H(t.date)}>
+		let i = B(t.date) === n;
+		return b`<section class="week-day ${i ? "is-today" : ""}" data-date=${B(t.date)}>
           <h2>${t.date.toLocaleDateString(e.language, {
 			weekday: "long",
 			day: "numeric",
 			month: "long"
 		})}
-            ${i ? x`<span class="chip">${e.t("today")}</span>` : C}</h2>
+            ${i ? b`<span class="chip">${e.t("today")}</span>` : S}</h2>
           <div class="lanes">
-            ${t.items.length ? t.items.map((t) => On(t, e)) : x`<p class="muted small">${e.t("emptyDay")}</p>`}
-            ${i && t.items.length ? x`<div class="now-layer" aria-hidden="true"><i style="left:${Q(r)}"></i></div>` : C}
+            ${t.items.length ? t.items.map((t) => Nn(t, e)) : b`<p class="muted small">${e.t("emptyDay")}</p>`}
+            ${i && t.items.length ? b`<div class="now-layer" aria-hidden="true"><i style="left:${Q(r)}"></i></div>` : S}
           </div>
         </section>`;
 	})}
     </div>
-    ${o.some((e) => e.items.some((e) => e.schedule.timeslots.some(Dn))) ? x`<p class="muted small">${e.t("sunApprox")}</p>` : C}
+    ${o.some((e) => e.items.some((e) => e.schedule.timeslots.some(Mn))) ? b`<p class="muted small">${e.t("sunApprox")}</p>` : S}
   `;
 }
-var An = p`
+var Fn = f`
   .week-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
   .week-bar strong { min-width: 190px; text-align: center; }
   .week-check { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.85rem; }
@@ -2842,11 +3053,10 @@ var An = p`
     /* Le trait « maintenant » traverse aussi les noms : il est atténué. */
     .now-layer { left: 8px; opacity: 0.55; }
   }
-`, jn = class extends Cn {
+`, In = class extends On {
 	static properties = {
 		narrow: { type: Boolean },
 		panel: { attribute: !1 },
-		fullscreen: { state: !0 },
 		view: { state: !0 },
 		search: { state: !0 },
 		room: { state: !0 },
@@ -2861,7 +3071,7 @@ var An = p`
 	};
 	editingSlot = 0;
 	constructor() {
-		super(), this.narrow = !1, this.fullscreen = !1, this.view = "today", this.search = this.room = this.type = this.tag = this.error = "", this.sort = "next", this.weekOffset = 0, this.showDisabled = !1;
+		super(), this.narrow = !1, this.view = "today", this.search = this.room = this.type = this.tag = this.error = "", this.sort = "next", this.weekOffset = 0, this.showDisabled = !1;
 	}
 	open(e, t = 0) {
 		this.editingSlot = t, this.editing = e;
@@ -2881,73 +3091,30 @@ var An = p`
 	static getStubConfig() {
 		return { view: "today" };
 	}
-	onFullscreen = () => this.fullscreen = document.fullscreenElement === this;
-	connectedCallback() {
-		super.connectedCallback(), document.addEventListener("fullscreenchange", this.onFullscreen);
-	}
-	disconnectedCallback() {
-		super.disconnectedCallback(), document.removeEventListener("fullscreenchange", this.onFullscreen);
-	}
-	toggleFullscreen() {
-		document.fullscreenElement ? document.exitFullscreen().catch(() => {}) : this.requestFullscreen().catch(() => {});
-	}
 	items() {
 		return gn(this.hass, this.schedules ?? []);
 	}
 	when(e, t) {
 		return _n(this.hass, e, t);
 	}
-	status(e, t, n, r) {
-		return yn(this.hass, e, t, n, r);
-	}
 	async toggle(e, t) {
-		this.error = await bn(this.hass, e, t);
+		this.error = await xn(this.hass, e, t);
 	}
-	tile(e, t, n, r) {
-		let { schedule: i } = e, { path: a, color: o } = q(e.domain), s = Z(this.hass), c = N(i.timeslots).map((e) => J(this.hass, e)).join(", ");
-		return x`<article class="tile ${e.enabled ? "" : "off"}" style="--c:${o}">
-      <button class="open" @click=${() => this.open(i)} aria-label="${n("edit")} ${e.name}"></button>
-      <span class="badge">${K(a)}</span>
-      <div class="info">
-        <h3>${e.name}</h3>
-        <p class="muted small">${this.status(e, t, n, r)}</p>
-      </div>
-      <label class="switch">
-        <input type="checkbox" role="switch" .checked=${e.enabled} @change=${(t) => this.toggle(e, t)} aria-label=${e.name} />
-        <span></span>
-      </label>
-      <div class="wide" title=${c}>
-        ${rn(i.timeslots, t, Dt(i, s) ? s.getHours() * 60 + s.getMinutes() : null, o, n, e.enabled)}
-        <div class="chips">
-          <span class="chip">${this.dayLabel(i.weekdays, n, r)}</span>
-          ${e.rooms.map((e) => x`<span class="chip">${e}</span>`)}
-          ${i.timeslots.some((e) => e.conditions?.length) ? x`<span class="chip">${n("conditions")}</span>` : C}
-          ${i.end_date ? x`<span class="chip">→ ${i.end_date}</span>` : C}
-          ${i.tags.map((e) => x`<span class="chip">#${e}</span>`)}
-        </div>
-      </div>
-    </article>`;
-	}
-	dayLabel(e, t, n) {
-		for (let n of [
-			"daily",
-			"workday",
-			"weekend"
-		]) if (e.includes(n)) return t(n);
-		let r = [
-			"mon",
-			"tue",
-			"wed",
-			"thu",
-			"fri",
-			"sat",
-			"sun"
-		];
-		return r.filter((t) => e.includes(t)).map((e) => new Date(2024, 0, 1 + r.indexOf(e)).toLocaleDateString(n, { weekday: "short" })).join(" ");
+	table(e, t, n, r, i) {
+		return En({
+			hass: this.hass,
+			items: e,
+			sun: t,
+			t: n,
+			language: r,
+			compare: i,
+			onOpen: (e) => this.open(e),
+			onToggle: (e, t) => this.toggle(e, t)
+		});
 	}
 	todayView(e, t, n, r) {
-		let i = Z(this.hass), a = i.getHours() * 60 + i.getMinutes(), o = e.filter((e) => e.enabled && Dt(e.schedule, i)), s = o.filter((e) => Et(e.schedule.timeslots, t, a)), c = e.filter((e) => e.next).sort((e, t) => e.next.getTime() - t.next.getTime()), l = (e) => W(e.schedule.timeslots, t)[0]?.start ?? 0;
-		return x`
+		let i = Z(this.hass), a = i.getHours() * 60 + i.getMinutes(), o = e.filter((e) => e.enabled && W(e.schedule, i)), s = o.filter((e) => Ot(e.schedule.timeslots, t, a)), c = e.filter((e) => e.next).sort((e, t) => e.next.getTime() - t.next.getTime()), l = (e) => H(e.schedule.timeslots, t)[0]?.start ?? 0;
+		return b`
       <div class="stats">
         <div><strong>${e.filter((e) => e.enabled).length}</strong><span>${n("statEnabled")}</span></div>
         <div><strong>${s.length}</strong><span>${n("statRunning")}</span></div>
@@ -2956,14 +3123,14 @@ var An = p`
       <div class="today">
         <section>
           <h2>${n("runningToday")}</h2>
-          ${o.length ? x`<div class="grid">${[...o].sort((e, t) => l(e) - l(t)).map((e) => this.tile(e, t, n, r))}</div>` : x`<p class="empty">${n("emptyToday")}</p>`}
+          ${o.length ? this.table(o, t, n, r, (e, t) => l(e) - l(t) || e.name.localeCompare(t.name)) : b`<p class="empty">${n("emptyToday")}</p>`}
         </section>
-        ${c.length ? x`<aside>
+        ${c.length ? b`<aside>
               <h2>${n("upcoming")}</h2>
               <ol>
                 ${c.slice(0, 8).map((e) => {
-			let t = e.nextSlot === null ? void 0 : e.schedule.timeslots[e.nextSlot], { color: i } = q(e.domain);
-			return x`<li style="--c:${Zt(t) ?? i}">
+			let t = e.nextSlot === null ? void 0 : e.schedule.timeslots[e.nextSlot], { color: i } = K(e.domain);
+			return b`<li style="--c:${Qt(t) ?? i}">
                     <button @click=${() => this.open(e.schedule)}>
                       <time>${this.when(e.next, r)}</time>
                       <span>${e.name}<small class="muted">${Y(t?.actions[0], n)}</small></span>
@@ -2971,46 +3138,46 @@ var An = p`
                   </li>`;
 		})}
               </ol>
-            </aside>` : C}
+            </aside>` : S}
       </div>
     `;
 	}
 	filterSelect(e, t, n, r, i) {
-		return r.length ? x`<select aria-label=${e} @change=${(e) => i(e.target.value)}>
+		return r.length ? b`<select aria-label=${e} @change=${(e) => i(e.target.value)}>
       <option value="" ?selected=${!n}>${t}</option>
-      ${r.map(([e, t]) => x`<option value=${e} ?selected=${e === n}>${t}</option>`)}
-    </select>` : C;
+      ${r.map(([e, t]) => b`<option value=${e} ?selected=${e === n}>${t}</option>`)}
+    </select>` : S;
 	}
 	filtered(e) {
 		let t = this.search.trim().toLowerCase();
-		return e.filter((e) => !this.room || e.rooms.includes(this.room)).filter((e) => !this.type || e.domain === this.type).filter((e) => !this.tag || e.schedule.tags.includes(this.tag)).filter((e) => !t || [e.name, ...N(e.schedule.timeslots).map((e) => J(this.hass, e))].join(" ").toLowerCase().includes(t));
+		return e.filter((e) => !this.room || e.rooms.includes(this.room)).filter((e) => !this.type || e.domain === this.type).filter((e) => !this.tag || e.schedule.tags.includes(this.tag)).filter((e) => !t || [e.name, ...mt(e.schedule.timeslots).map((e) => q(this.hass, e))].join(" ").toLowerCase().includes(t));
 	}
-	filterBar(e, t, n = C) {
+	filterBar(e, t, n = S) {
 		let r = (e) => [...new Set(e)].sort((e, t) => e.localeCompare(t)), i = (e) => r(e).map((e) => [e, e]);
-		return x`<div class="filters">
-        <label class="search">${K("M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z")}
+		return b`<div class="filters">
+        <label class="search">${G("M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z")}
           <input type="search" placeholder=${t("search")} .value=${this.search} @input=${(e) => this.search = e.target.value} />
         </label>
         ${this.filterSelect(t("room"), t("anyRoom"), this.room, i(e.flatMap((e) => e.rooms)), (e) => this.room = e)}
-        ${this.filterSelect(t("type"), t("anyType"), this.type, r(e.map((e) => e.domain)).map((e) => [e, Wt(e, t)]), (e) => this.type = e)}
+        ${this.filterSelect(t("type"), t("anyType"), this.type, r(e.map((e) => e.domain)).map((e) => [e, Gt(e, t)]), (e) => this.type = e)}
         ${this.filterSelect(t("tag"), t("anyTag"), this.tag, i(e.flatMap((e) => e.schedule.tags)), (e) => this.tag = e)}
         ${n}
       </div>`;
 	}
 	allView(e, t, n, r) {
-		let i = this.filtered(e).sort((e, t) => this.sort === "next" && (e.next?.getTime() ?? 1e400) - (t.next?.getTime() ?? 1e400) || e.name.localeCompare(t.name)), a = x`<select aria-label=${n("sort")} @change=${(e) => this.sort = e.target.value}>
-      ${["next", "name"].map((e) => x`<option value=${e} ?selected=${e === this.sort}>${n(e === "next" ? "sortNext" : "sortName")}</option>`)}
+		let i = this.filtered(e), a = (e, t) => this.sort === "next" && (e.next?.getTime() ?? 1e400) - (t.next?.getTime() ?? 1e400) || e.name.localeCompare(t.name), o = b`<select aria-label=${n("sort")} @change=${(e) => this.sort = e.target.value}>
+      ${["next", "name"].map((e) => b`<option value=${e} ?selected=${e === this.sort}>${n(e === "next" ? "sortNext" : "sortName")}</option>`)}
     </select>`;
-		return x`
-      ${this.filterBar(e, n, a)}
-      ${i.length ? x`<div class="grid">${i.map((e) => this.tile(e, t, n, r))}</div>` : x`<p class="empty">${e.length ? n("emptyFiltered") : n("empty")}</p>`}
+		return b`
+      ${this.filterBar(e, n, o)}
+      ${i.length ? this.table(i, t, n, r, a) : b`<p class="empty">${e.length ? n("emptyFiltered") : n("empty")}</p>`}
     `;
 	}
 	weekPage(e, t, n, r) {
 		let i = Z(this.hass), a = this.weekDay === void 0 ? this.offsetWidth <= 640 ? (i.getDay() + 6) % 7 : null : this.weekDay;
-		return x`
+		return b`
       ${this.filterBar(e, n)}
-      ${kn({
+      ${Pn({
 			items: this.filtered(e),
 			sun: t,
 			now: i,
@@ -3027,46 +3194,45 @@ var An = p`
     `;
 	}
 	render() {
-		if (!this.hass) return C;
-		let e = D(this.hass), t = O(e), r = X(this.hass), i = this.schedules ? this.items() : [], a = (e, t, n) => x`<button class=${this.view === e ? "active" : ""} aria-current=${this.view === e ? "page" : "false"} @click=${() => this.view = e}>
-        ${K(t)}<span>${n}</span>
+		if (!this.hass) return S;
+		let e = E(this.hass), t = D(e), r = X(this.hass), i = this.schedules ? this.items() : [], a = (e, t, n) => b`<button class=${this.view === e ? "active" : ""} aria-current=${this.view === e ? "page" : "false"} @click=${() => this.view = e}>
+        ${G(t)}<span>${n}</span>
       </button>`;
-		return x`<div class="shell">
+		return this.editing === void 0 ? b`<div class="shell">
       <header>
-        ${this.hasAttribute("data-panel") && (this.narrow || this.hass.dockedSidebar === "always_hidden") ? x`<button class="btn menu" aria-label=${t("menu")}
+        ${this.hasAttribute("data-panel") && (this.narrow || this.hass.dockedSidebar === "always_hidden") ? b`<button class="btn menu" aria-label=${t("menu")}
               @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", {
 			bubbles: !0,
 			composed: !0
-		}))}>${K("M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z")}</button>` : C}
+		}))}>${G("M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z")}</button>` : S}
         <h1>${t("title")}</h1>
         <nav>${a("today", "M15,13H16.5V15.82L18.94,17.23L18.19,18.53L15,16.69V13M19,8H5V19H9.67C9.24,18.09 9,17.07 9,16A7,7 0 0,1 16,9C17.07,9 18.09,9.24 19,9.67V8M5,21C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V11.1C22.24,12.36 23,14.09 23,16A7,7 0 0,1 16,23C14.09,23 12.36,22.24 11.1,21H5M16,11.15A4.85,4.85 0 0,0 11.15,16C11.15,18.68 13.32,20.85 16,20.85A4.85,4.85 0 0,0 20.85,16C20.85,13.32 18.68,11.15 16,11.15Z", t("today"))}${a("week", "M6 1H8V3H16V1H18V3H19C20.11 3 21 3.9 21 5V19C21 20.11 20.11 21 19 21H5C3.89 21 3 20.1 3 19V5C3 3.89 3.89 3 5 3H6V1M5 8V19H19V8H5M7 10H17V12H7V10Z", t("week"))}${a("all", "M7,5H21V7H7V5M7,13V11H21V13H7M4,4.5A1.5,1.5 0 0,1 5.5,6A1.5,1.5 0 0,1 4,7.5A1.5,1.5 0 0,1 2.5,6A1.5,1.5 0 0,1 4,4.5M4,10.5A1.5,1.5 0 0,1 5.5,12A1.5,1.5 0 0,1 4,13.5A1.5,1.5 0 0,1 2.5,12A1.5,1.5 0 0,1 4,10.5M7,19V17H21V19H7M4,16.5A1.5,1.5 0 0,1 5.5,18A1.5,1.5 0 0,1 4,19.5A1.5,1.5 0 0,1 2.5,18A1.5,1.5 0 0,1 4,16.5Z", t("all"))}</nav>
-        ${document.fullscreenEnabled ? x`<button class="btn" title=${t(this.fullscreen ? "exitFullscreen" : "fullscreen")} aria-label=${t(this.fullscreen ? "exitFullscreen" : "fullscreen")}
-              @click=${() => this.toggleFullscreen()}>${K(this.fullscreen ? "M14,14H19V16H16V19H14V14M5,14H10V19H8V16H5V14M8,5H10V10H5V8H8V5M19,8V10H14V5H16V8H19Z" : "M5,5H10V7H7V10H5V5M14,5H19V10H17V7H14V5M17,14H19V19H14V17H17V14M10,17V19H5V14H7V17H10Z")}</button>` : C}
-        <button class="btn primary new" aria-label=${t("new")} ?disabled=${!this.schedules} @click=${() => this.open(null)}>${K(l)}<span>${t("new")}</span></button>
+        <button class="btn primary new" aria-label=${t("new")} ?disabled=${!this.schedules} @click=${() => this.open(null)}>${G(l)}<span>${t("new")}</span></button>
       </header>
       <main>
-        ${wn(this.panel?.config?.version) ? x`<p class="update" role="alert">${t("outdated")}
-              <button class="btn primary" @click=${() => location.reload()}>${K("M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z")} ${t("reload")}</button></p>` : C}
-        ${this.error ? x`<p class="alert" role="alert">${K(n)} ${this.error}</p>` : C}
-        ${this.failed ? x`<p class="alert" role="alert">${K(n)} ${t("loadError")}</p>
-              <button class="btn" @click=${() => this.load()}>${t("retry")}</button>` : this.schedules ? this.view === "today" ? this.todayView(i, r, t, e) : this.view === "week" ? this.weekPage(i, r, t, e) : this.allView(i, r, t, e) : x`<p class="empty">${t("loading")}</p>`}
+        ${kn(this.panel?.config?.version) ? b`<p class="update" role="alert">${t("outdated")}
+              <button class="btn primary" @click=${() => location.reload()}>${G("M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z")} ${t("reload")}</button></p>` : S}
+        ${this.error ? b`<p class="alert" role="alert">${G(n)} ${this.error}</p>` : S}
+        ${this.failed ? b`<p class="alert" role="alert">${G(n)} ${t("loadError")}</p>
+              <button class="btn" @click=${() => this.load()}>${t("retry")}</button>` : this.schedules ? this.view === "today" ? this.todayView(i, r, t, e) : this.view === "week" ? this.weekPage(i, r, t, e) : this.allView(i, r, t, e) : b`<p class="empty">${t("loading")}</p>`}
       </main>
-      ${this.editing === void 0 ? C : x`<scheduler-planner-editor .hass=${this.hass} .schedule=${this.editing} .initialSlot=${this.editingSlot} @editor-close=${() => this.editing = void 0}></scheduler-planner-editor>`}
-    </div>`;
+    </div>` : b`<div class="shell">
+        <scheduler-planner-editor page .hass=${this.hass} .schedule=${this.editing} .initialSlot=${this.editingSlot}
+          @editor-close=${() => this.editing = void 0}></scheduler-planner-editor>
+      </div>`;
 	}
 	static styles = [
-		Vt,
 		Ht,
-		An,
-		p`
+		Ut,
+		Fn,
+		Dn,
+		f`
       :host { display: block; background: var(--sp-bg); min-height: 100%; container-type: inline-size; }
-      /* En panneau latéral, l'élément gère lui-même le défilement et les marges de sécurité du téléphone. */
-      /* Plein écran : l'élément défile lui-même. */
-      :host(:fullscreen) { overflow-y: auto; }
       .update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sp-accent) 14%, var(--sp-card)); }
       .update .btn { margin-left: auto; }
+      /* En panneau latéral, l'élément gère lui-même le défilement et les marges de sécurité du téléphone. */
       :host([data-panel]) { height: 100vh; height: 100dvh; overflow-y: auto; padding-top: var(--safe-area-inset-top, 0px); padding-bottom: var(--safe-area-inset-bottom, 0px); }
-      .shell { max-width: 1500px; margin: 0 auto; padding: 16px; }
+      .shell { max-width: 1900px; margin: 0 auto; padding: 16px; }
       .menu { padding: 8px 10px; }
       header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
       h1 { margin: 0; font-size: 1.6rem; font-weight: 600; margin-right: auto; }
@@ -3106,8 +3272,8 @@ var An = p`
       .search input { width: 100%; padding-left: 38px; }
       .empty { text-align: center; color: var(--sp-muted); padding: 32px 12px; }
       .alert { display: flex; gap: 8px; align-items: center; color: var(--sp-danger); }
-      @container (min-width: 1000px) {
-        .today { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+      @container (min-width: 1200px) {
+        .today { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
       }
       @container (max-width: 640px) {
         .shell { padding: 12px; }
@@ -3122,15 +3288,15 @@ var An = p`
     `
 	];
 };
-customElements.get("scheduler-planner") || customElements.define("scheduler-planner", jn);
-var Mn = class extends jn {
+customElements.get("scheduler-planner") || customElements.define("scheduler-planner", In);
+var Ln = class extends In {
 	connectedCallback() {
 		this.setAttribute("data-panel", ""), super.connectedCallback();
 	}
 };
-customElements.get("scheduler-planner-panel") || customElements.define("scheduler-planner-panel", Mn);
+customElements.get("scheduler-planner-panel") || customElements.define("scheduler-planner-panel", Ln);
 // src/components/card.ts
-var Nn = "/scheduler-dashboard", Pn = class extends Cn {
+var Rn = "/scheduler-dashboard", zn = class extends On {
 	static properties = {
 		config: { state: !0 },
 		editing: { state: !0 },
@@ -3159,51 +3325,51 @@ var Nn = "/scheduler-dashboard", Pn = class extends Cn {
 		};
 	}
 	shown() {
-		return !this.hass || !this.schedules ? [] : gn(this.hass, this.schedules).filter((e) => xn(e, this.config)).sort(Sn);
+		return !this.hass || !this.schedules ? [] : gn(this.hass, this.schedules).filter((e) => Sn(e, this.config)).sort(Cn);
 	}
 	heading(e) {
 		let { title: t, area: n } = this.config;
 		return t === void 0 ? n && this.hass?.areas?.[n]?.name || e("title") : t;
 	}
 	openPanel() {
-		history.pushState(null, "", Nn), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !1 } }));
+		history.pushState(null, "", Rn), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !1 } }));
 	}
 	row(e, t, n, r) {
-		let i = this.hass, { path: a, color: o } = q(e.domain), s = Z(i), c = vn(i, e, t), l = e.enabled ? Zt(c ?? void 0) ?? o : "#8a94a3", u = Dt(e.schedule, s) ? s.getHours() * 60 + s.getMinutes() : null;
-		return x`<li class="item ${e.enabled ? "" : "off"}" style="--c:${e.enabled ? o : "#8a94a3"};--b:${l}">
+		let i = this.hass, { path: a, color: o } = K(e.domain), s = Z(i), c = yn(i, e, t), l = e.enabled ? Qt(c ?? void 0) ?? o : "#8a94a3", u = W(e.schedule, s) ? s.getHours() * 60 + s.getMinutes() : null;
+		return b`<li class="item ${e.enabled ? "" : "off"}" style="--c:${e.enabled ? o : "#8a94a3"};--b:${l}">
       <button class="open" aria-label="${n("edit")} ${e.name}" @click=${() => this.editing = e.schedule}></button>
-      <span class="badge">${K(a)}</span>
+      <span class="badge">${G(a)}</span>
       <div class="info">
         <span class="name">${e.name}</span>
-        <span class="muted small">${yn(i, e, t, n, r)}</span>
+        <span class="muted small">${bn(i, e, t, n, r)}</span>
       </div>
       <label class="switch">
         <input type="checkbox" role="switch" .checked=${e.enabled} aria-label=${e.name}
-          @change=${async (t) => this.error = await bn(i, e, t)} />
+          @change=${async (t) => this.error = await xn(i, e, t)} />
         <span></span>
       </label>
-      <div class="wide">${rn(e.schedule.timeslots, t, u, e.enabled ? o : "#8a94a3", n, e.enabled)}</div>
+      <div class="wide">${fn(e.schedule.timeslots, t, u, e.enabled ? o : "#8a94a3", n, e.enabled)}</div>
     </li>`;
 	}
 	render() {
-		if (!this.hass) return C;
-		let e = D(this.hass), t = O(e), r = X(this.hass), i = this.shown(), a = this.heading(t);
-		return x`<ha-card>
+		if (!this.hass) return S;
+		let e = E(this.hass), t = D(e), r = X(this.hass), i = this.shown(), a = this.heading(t);
+		return b`<ha-card>
       <div class="head">
-        ${a ? x`<h2>${a}</h2>` : C}
+        ${a ? b`<h2>${a}</h2>` : S}
         <span class="spacer"></span>
-        <button class="icon" title=${t("new")} aria-label=${t("new")} ?disabled=${!this.schedules} @click=${() => this.editing = null}>${K(l)}</button>
-        <button class="icon" title=${t("openPanel")} aria-label=${t("openPanel")} @click=${() => this.openPanel()}>${K("M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z")}</button>
+        <button class="icon" title=${t("new")} aria-label=${t("new")} ?disabled=${!this.schedules} @click=${() => this.editing = null}>${G(l)}</button>
+        <button class="icon" title=${t("openPanel")} aria-label=${t("openPanel")} @click=${() => this.openPanel()}>${G("M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z")}</button>
       </div>
-      ${this.error ? x`<p class="alert" role="alert">${K(n)} ${this.error}</p>` : C}
-      ${this.failed ? x`<p class="alert" role="alert">${K(n)} ${t("loadError")}</p>` : this.schedules ? i.length ? x`<ul>${i.map((n) => this.row(n, r, t, e))}</ul>` : x`<p class="empty">${this.schedules.length ? t("emptyFiltered") : t("empty")}</p>` : x`<p class="empty">${t("loading")}</p>`}
-      ${this.editing === void 0 ? C : x`<scheduler-planner-editor .hass=${this.hass} .schedule=${this.editing} @editor-close=${() => this.editing = void 0}></scheduler-planner-editor>`}
+      ${this.error ? b`<p class="alert" role="alert">${G(n)} ${this.error}</p>` : S}
+      ${this.failed ? b`<p class="alert" role="alert">${G(n)} ${t("loadError")}</p>` : this.schedules ? i.length ? b`<ul>${i.map((n) => this.row(n, r, t, e))}</ul>` : b`<p class="empty">${this.schedules.length ? t("emptyFiltered") : t("empty")}</p>` : b`<p class="empty">${t("loading")}</p>`}
+      ${this.editing === void 0 ? S : b`<scheduler-planner-editor .hass=${this.hass} .schedule=${this.editing} @editor-close=${() => this.editing = void 0}></scheduler-planner-editor>`}
     </ha-card>`;
 	}
 	static styles = [
-		Vt,
 		Ht,
-		p`
+		Ut,
+		f`
       :host { display: block; }
       /* Hors de Home Assistant (démo), ha-card n'existe pas : on imite son apparence. */
       ha-card:not(:defined) {
@@ -3238,9 +3404,9 @@ var Nn = "/scheduler-dashboard", Pn = class extends Cn {
     `
 	];
 };
-customElements.get("scheduler-planner-card") || customElements.define("scheduler-planner-card", Pn);
+customElements.get("scheduler-planner-card") || customElements.define("scheduler-planner-card", zn);
 // src/components/card-editor.ts
-var Fn = class extends E {
+var Bn = class extends T {
 	static properties = {
 		hass: { attribute: !1 },
 		config: { state: !0 },
@@ -3254,7 +3420,7 @@ var Fn = class extends E {
 		this.config = { ...e };
 	}
 	updated() {
-		this.hass && !this.fetching && (this.fetching = !0, an(this.hass).then((e) => this.schedules = e).catch(() => {}));
+		this.hass && !this.fetching && (this.fetching = !0, rn(this.hass).then((e) => this.schedules = e).catch(() => {}));
 	}
 	set(e, t) {
 		let n = { ...this.config };
@@ -3266,17 +3432,17 @@ var Fn = class extends E {
 	}
 	select(e, t, n, r) {
 		let i = this.config[e] ?? "";
-		return i && !r.some(([e]) => e === i) && r.push([i, i]), x`<label><span>${t}</span>
+		return i && !r.some(([e]) => e === i) && r.push([i, i]), b`<label><span>${t}</span>
       <select @change=${(t) => this.set(e, t.target.value)}>
         <option value="" ?selected=${!i}>${n}</option>
-        ${r.map(([e, t]) => x`<option value=${e} ?selected=${e === i}>${t}</option>`)}
+        ${r.map(([e, t]) => b`<option value=${e} ?selected=${e === i}>${t}</option>`)}
       </select>
     </label>`;
 	}
 	render() {
-		if (!this.hass) return x``;
-		let e = O(D(this.hass)), t = this.schedules ? gn(this.hass, this.schedules) : [], n = (e) => [...new Map(e).entries()].sort((e, t) => e[1].localeCompare(t[1])), r = n(t.flatMap((e) => e.areas.map((e) => [e, this.hass.areas?.[e]?.name ?? e]))), i = n(t.flatMap((e) => e.schedule.tags.map((e) => [e, e]))), a = n(t.map((t) => [t.domain, Wt(t.domain, e)]));
-		return x`<div class="form">
+		if (!this.hass) return b``;
+		let e = D(E(this.hass)), t = this.schedules ? gn(this.hass, this.schedules) : [], n = (e) => [...new Map(e).entries()].sort((e, t) => e[1].localeCompare(t[1])), r = n(t.flatMap((e) => e.areas.map((e) => [e, this.hass.areas?.[e]?.name ?? e]))), i = n(t.flatMap((e) => e.schedule.tags.map((e) => [e, e]))), a = n(t.map((t) => [t.domain, Gt(t.domain, e)]));
+		return b`<div class="form">
       <label><span>${e("cardTitle")}</span>
         <input .value=${this.config.title ?? ""} placeholder=${e("cardTitleHelp")}
           @change=${(e) => this.set("title", e.target.value)} />
@@ -3291,16 +3457,16 @@ var Fn = class extends E {
       </label>
     </div>`;
 	}
-	static styles = [Vt, p`
+	static styles = [Ht, f`
       .form { display: grid; gap: 12px; }
       label { display: grid; gap: 4px; }
       label > span { font-size: 0.85rem; color: var(--sp-muted); }
       .check { display: flex; align-items: center; gap: 8px; }
     `];
 };
-customElements.get("scheduler-planner-card-editor") || customElements.define("scheduler-planner-card-editor", Fn);
+customElements.get("scheduler-planner-card-editor") || customElements.define("scheduler-planner-card-editor", Bn);
 // src/components/full-editor.ts
-var In = class extends E {
+var Vn = class extends T {
 	static properties = {
 		hass: { attribute: !1 },
 		config: { state: !0 }
@@ -3322,32 +3488,32 @@ var In = class extends E {
 		}));
 	}
 	render() {
-		let e = O(D(this.hass)), t = {
+		let e = D(E(this.hass)), t = {
 			today: e("today"),
 			week: e("week"),
 			all: e("all")
 		};
-		return x`<label><span>${e("defaultView")}</span>
+		return b`<label><span>${e("defaultView")}</span>
         <select @change=${(e) => this.change(e.target.value)}>
           ${[
 			"today",
 			"week",
 			"all"
-		].map((e) => x`<option value=${e} ?selected=${(this.config.view ?? "today") === e}>${t[e]}</option>`)}
+		].map((e) => b`<option value=${e} ?selected=${(this.config.view ?? "today") === e}>${t[e]}</option>`)}
         </select>
       </label>
       <p class="muted small">${e("fullHelp")}</p>`;
 	}
-	static styles = [Vt, p`
+	static styles = [Ht, f`
       label { display: grid; gap: 4px; }
       label > span { font-size: 0.85rem; color: var(--sp-muted); }
     `];
 };
-customElements.get("scheduler-planner-full-editor") || customElements.define("scheduler-planner-full-editor", In);
+customElements.get("scheduler-planner-full-editor") || customElements.define("scheduler-planner-full-editor", Vn);
 // src/strategy.ts
-var Ln = class extends HTMLElement {
+var Hn = class extends HTMLElement {
 	static async generate(e, t) {
-		let n = e.title ?? O(t?.language ?? "en")("title");
+		let n = e.title ?? D(t?.language ?? "en")("title");
 		return {
 			title: n,
 			views: [{
@@ -3360,20 +3526,20 @@ var Ln = class extends HTMLElement {
 		};
 	}
 };
-customElements.get("ll-strategy-dashboard-scheduler-planner") || customElements.define("ll-strategy-dashboard-scheduler-planner", Ln);
+customElements.get("ll-strategy-dashboard-scheduler-planner") || customElements.define("ll-strategy-dashboard-scheduler-planner", Hn);
 // src/index.ts
-var Rn = "https://github.com/aubierr/ha-scheduler-dashboard#usage", zn = [{
+var Un = "https://github.com/aubierr/ha-scheduler-dashboard#usage", Wn = [{
 	type: "scheduler-planner-card",
 	name: "Scheduler Dashboard – compact",
 	description: "Schedules of a room, tag or device type, with their current mode and switches.",
 	preview: !0,
-	documentationURL: Rn
+	documentationURL: Un
 }, {
 	type: "scheduler-planner",
 	name: "Scheduler Dashboard – full",
-	description: "The whole dashboard (Today, Week, All), full width, with a full-screen button.",
-	documentationURL: Rn
+	description: "The whole dashboard (Today, Week, All), full width, made for a computer screen.",
+	documentationURL: Un
 }];
 window.customCards = window.customCards || [];
-for (let e of zn) window.customCards.some((t) => t.type === e.type) || window.customCards.push(e);
-export { jn as SchedulerPlanner, Pn as SchedulerPlannerCard };
+for (let e of Wn) window.customCards.some((t) => t.type === e.type) || window.customCards.push(e);
+export { In as SchedulerPlanner, zn as SchedulerPlannerCard };

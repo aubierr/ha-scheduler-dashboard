@@ -22,7 +22,7 @@ const cards = [
   {
     type: 'scheduler-planner',
     name: 'Scheduler Dashboard – full',
-    description: 'The whole dashboard (Today, Week, All), full width, with a full-screen button.',
+    description: 'The whole dashboard (Today, Week, All), full width, made for a computer screen.',
     documentationURL,
   },
 ];

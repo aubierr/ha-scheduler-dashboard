@@ -33,5 +33,6 @@ export const es: Record<Key, string> = {
   unsupported: 'Las acciones de este dispositivo aún no son compatibles: las franjas existentes se conservan.',
   m_off: 'Apagado', m_heat: 'Calor', m_cool: 'Frío', m_heat_cool: 'Calor / frío', m_auto: 'Auto', m_dry: 'Deshumidificar', m_fan_only: 'Solo ventilador', m_comfort: 'Confort', m_comfort_1: 'Confort −1', m_comfort_2: 'Confort −2', m_eco: 'Eco', m_frost: 'Antihielo', m_away: 'Ausente',
   openPanel: 'Abrir programaciones', cardTitle: 'Título', cardTitleHelp: 'Por defecto: nombre de la habitación, si no «Programaciones»', hideDisabled: 'Ocultar programaciones desactivadas',
-  fullscreen: 'Pantalla completa', exitFullscreen: 'Salir de pantalla completa', outdated: 'Hay una nueva versión instalada: recarga la página para usarla.', reload: 'Recargar', defaultView: 'Vista al abrir', fullHelp: 'La tarjeta ocupa todo el ancho. Para llenar la página, usa una vista de tipo Panel; el botón de pantalla completa también oculta la barra de Home Assistant.',
+  outdated: 'Hay una nueva versión instalada: recarga la página para usarla.', reload: 'Recargar', defaultView: 'Vista al abrir', fullHelp: 'La tarjeta ocupa todo el ancho. Para llenar la página, usa una vista de tipo Panel.',
+  back: 'Volver', selectedSlot: 'Franja seleccionada', noSlotYet: 'Añade una franja en la línea de tiempo.', state: 'Estado', noRoom: 'Sin habitación',
 };

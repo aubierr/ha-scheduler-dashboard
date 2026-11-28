@@ -33,5 +33,6 @@ export const nl: Record<Key, string> = {
   unsupported: 'Acties voor dit apparaat worden nog niet ondersteund: bestaande tijdvakken blijven behouden.',
   m_off: 'Uit', m_heat: 'Verwarmen', m_cool: 'Koelen', m_heat_cool: 'Verwarmen / koelen', m_auto: 'Auto', m_dry: 'Ontvochtigen', m_fan_only: 'Alleen ventilator', m_comfort: 'Comfort', m_comfort_1: 'Comfort −1', m_comfort_2: 'Comfort −2', m_eco: 'Eco', m_frost: 'Vorstbescherming', m_away: 'Afwezig',
   openPanel: 'Schema’s openen', cardTitle: 'Titel', cardTitleHelp: 'Standaard: naam van de ruimte, anders „Schema’s”', hideDisabled: 'Uitgeschakelde schema’s verbergen',
-  fullscreen: 'Volledig scherm', exitFullscreen: 'Volledig scherm sluiten', outdated: 'Er is een nieuwe versie geïnstalleerd: herlaad de pagina om die te gebruiken.', reload: 'Herladen', defaultView: 'Weergave bij openen', fullHelp: 'De kaart gebruikt de volle breedte. Kies een weergave van het type Paneel om de pagina te vullen; de knop volledig scherm verbergt ook de Home Assistant-balk.',
+  outdated: 'Er is een nieuwe versie geïnstalleerd: herlaad de pagina om die te gebruiken.', reload: 'Herladen', defaultView: 'Weergave bij openen', fullHelp: 'De kaart gebruikt de volle breedte. Kies een weergave van het type Paneel om de pagina te vullen.',
+  back: 'Terug', selectedSlot: 'Geselecteerd tijdvak', noSlotYet: 'Voeg een tijdvak toe op de tijdlijn.', state: 'Status', noRoom: 'Zonder ruimte',
 };

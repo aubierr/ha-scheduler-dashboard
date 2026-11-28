@@ -49,6 +49,17 @@ export function when(hass: Hass, date: Date, language: string): string {
   return `${day} ${time}`;
 }
 
+/** « Tous les jours », « Week-end » ou « lun. mer. ». */
+export function daysLabel(weekdays: string[], t: Translate, language: string) {
+  for (const key of ['daily', 'workday', 'weekend'] as const) if (weekdays.includes(key)) return t(key);
+  const order = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  // Le 1er janvier 2024 était un lundi.
+  return order
+    .filter((d) => weekdays.includes(d))
+    .map((d) => new Date(2024, 0, 1 + order.indexOf(d)).toLocaleDateString(language, { weekday: 'short' }))
+    .join(' ');
+}
+
 /** Plage en cours maintenant, s'il y en a une. */
 export function runningSlot(hass: Hass, item: Item, sun: SunTimes): Slot | null {
   const now = zonedNow(hass);

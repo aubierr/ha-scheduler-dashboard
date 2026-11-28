@@ -32,7 +32,8 @@ export const fr = {
   unsupported: 'Les actions de cet appareil ne sont pas encore prises en charge : les plages existantes sont conservées.',
   m_off: 'Arrêt', m_heat: 'Chauffage', m_cool: 'Froid', m_heat_cool: 'Chaud / froid', m_auto: 'Auto', m_dry: 'Déshumidification', m_fan_only: 'Ventilation', m_comfort: 'Confort', m_comfort_1: 'Confort −1', m_comfort_2: 'Confort −2', m_eco: 'Éco', m_frost: 'Hors gel', m_away: 'Absent',
   openPanel: 'Ouvrir les plannings', cardTitle: 'Titre', cardTitleHelp: 'Par défaut : nom de la pièce, sinon « Plannings »', hideDisabled: 'Masquer les plannings désactivés',
-  fullscreen: 'Plein écran', exitFullscreen: 'Quitter le plein écran', outdated: 'Une nouvelle version est installée : recharge la page pour l’utiliser.', reload: 'Recharger', defaultView: 'Vue à l’ouverture', fullHelp: 'La carte occupe toute la largeur. Pour qu’elle remplisse la page, choisis une vue de type Panneau ; le bouton plein écran masque aussi la barre de Home Assistant.',
+  outdated: 'Une nouvelle version est installée : recharge la page pour l’utiliser.', reload: 'Recharger', defaultView: 'Vue à l’ouverture', fullHelp: 'La carte occupe toute la largeur. Pour qu’elle remplisse la page, choisis une vue de type Panneau.',
+  back: 'Retour', selectedSlot: 'Plage sélectionnée', noSlotYet: 'Ajoute une plage dans la frise.', state: 'État', noRoom: 'Sans pièce',
 };
 
 export type Key = keyof typeof fr;

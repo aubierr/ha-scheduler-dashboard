@@ -64,4 +64,27 @@ export const editorStyles = css`
   .warn { color: var(--warning-color, #b26a00); margin: -10px 0 0; }
   .problem { color: var(--sp-danger); margin: 0 0 8px; }
   .discard { margin-bottom: 8px; }
+  /* ---- Page entière ---- */
+  :host([page]) { display: block; container-type: inline-size; }
+  .page { display: flex; flex-direction: column; gap: 16px; }
+  .page-head { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; background: var(--sp-bg); border-bottom: 1px solid var(--sp-line); }
+  .page-head h2 { margin: 0 auto 0 8px; font-size: 1.4rem; font-weight: 600; white-space: normal; }
+  .box { background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 18px; padding: 18px; min-width: 0; }
+  .box > section + *, .box > * + section { margin-top: 18px; }
+  .box .panel { border: 0; padding: 0; }
+  .page .hours { font-size: 0.8rem; height: 20px; }
+  .page .track { height: 96px; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), var(--sp-line) calc(12.5% - 1px) 12.5%), var(--sp-soft); }
+  .page .slot > button { font-size: 0.9rem; }
+  .page .slot > button span { white-space: normal; line-height: 1.2; }
+  .page .results { max-height: 320px; }
+  .page .problem { margin: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .slots { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; border-top: 1px solid var(--sp-line); padding-top: 12px; }
+  .slots button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 10px; text-align: left; }
+  .slots button:hover { background: var(--sp-soft); }
+  .slots button.sel { background: color-mix(in srgb, var(--c, var(--sp-accent)) 16%, var(--sp-card)); font-weight: 500; }
+  .slots i { width: 12px; height: 12px; border-radius: 4px; background: var(--c, var(--sp-muted)); flex: none; }
+  .slots time { min-width: 110px; font-variant-numeric: tabular-nums; }
+  @container (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cols > :first-child { grid-column: 1 / -1; } }
+  @container (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); } .page .track { height: 64px; } }
 `;

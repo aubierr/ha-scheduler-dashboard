@@ -33,5 +33,6 @@ export const en: Record<Key, string> = {
   unsupported: 'Actions for this device are not supported yet: existing slots are kept.',
   m_off: 'Off', m_heat: 'Heat', m_cool: 'Cool', m_heat_cool: 'Heat / cool', m_auto: 'Auto', m_dry: 'Dry', m_fan_only: 'Fan only', m_comfort: 'Comfort', m_comfort_1: 'Comfort −1', m_comfort_2: 'Comfort −2', m_eco: 'Eco', m_frost: 'Frost protection', m_away: 'Away',
   openPanel: 'Open schedules', cardTitle: 'Title', cardTitleHelp: 'Default: room name, otherwise “Schedules”', hideDisabled: 'Hide disabled schedules',
-  fullscreen: 'Full screen', exitFullscreen: 'Exit full screen', outdated: 'A new version is installed: reload the page to use it.', reload: 'Reload', defaultView: 'View when opened', fullHelp: 'The card takes the full width. To fill the page, use a view of type Panel; the full-screen button also hides the Home Assistant bar.',
+  outdated: 'A new version is installed: reload the page to use it.', reload: 'Reload', defaultView: 'View when opened', fullHelp: 'The card takes the full width. To fill the page, use a view of type Panel.',
+  back: 'Back', selectedSlot: 'Selected slot', noSlotYet: 'Add a slot on the timeline.', state: 'State', noRoom: 'No room',
 };
