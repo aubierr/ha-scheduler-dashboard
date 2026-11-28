@@ -93,7 +93,7 @@ const at = (hours: number, minutes: number) => {
 const devices: HassEntity[] = [
   entity('sun.sun', 'Soleil', { next_rising: at(7, 52), next_setting: at(17, 8) }),
   entity('climate.living_room', 'Thermostat salon', { min_temp: 7, max_temp: 30, target_temp_step: 0.5, preset_modes: ['comfort', 'eco', 'away'], hvac_modes: ['off', 'heat'] }),
-  entity('select.bathroom_radiator', 'Fil pilote salle de bain', { options: ['off', 'frost_protection', 'eco', 'comfort_-2', 'comfort_-1', 'comfort'] }, 'eco'),
+  entity('select.bathroom_radiator', 'Fil pilote salle de bain', { options: ['off', 'frost_protection', 'eco', 'comfort_-2', 'comfort_-1', 'comfort'] }, 'frost_protection'),
   entity('climate.upstairs', 'PAC étage', { min_temp: 16, max_temp: 30, target_temp_step: 0.5, hvac_modes: ['off', 'heat', 'cool', 'fan_only'] }),
   entity('input_select.vmc', 'VMC', { options: ['Arret', 'Ventilation LV2', 'Ventilation LV3'] }, 'Arret'),
   entity('sensor.salon_temperature', 'Température salon', { unit_of_measurement: '°C' }, '21.5'),

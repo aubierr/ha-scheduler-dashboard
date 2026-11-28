@@ -35,6 +35,7 @@ export class SchedulerPlanner extends ScheduleSource {
     weekOffset: { state: true },
     weekDay: { state: true },
     showDisabled: { state: true },
+    spotlight: { state: true },
     error: { state: true },
   };
 
@@ -54,6 +55,8 @@ export class SchedulerPlanner extends ScheduleSource {
   /** undefined : choix automatique selon la largeur ; null : toute la semaine */
   declare weekDay: number | null | undefined;
   declare showDisabled: boolean;
+  /** filtre de la vue Aujourd'hui choisi depuis les compteurs */
+  declare spotlight: '' | 'running' | 'attention';
   private editingSlot = 0;
   declare error: string;
   /** analyse recalculée à chaque rendu, sur tous les plannings */
@@ -67,6 +70,7 @@ export class SchedulerPlanner extends ScheduleSource {
     this.sort = 'next';
     this.weekOffset = 0;
     this.showDisabled = false;
+    this.spotlight = '';
   }
 
   private open(schedule: Schedule | null, slot = 0) {
@@ -119,20 +123,34 @@ export class SchedulerPlanner extends ScheduleSource {
   private todayView(items: Item[], sun: SunTimes, t: Translate, language: string) {
     const now = zonedNow(this.hass!);
     const todays = items.filter((i) => i.enabled && runsOn(i.schedule, now));
-    const running = todays.filter((i) => this.found.get(i.schedule.schedule_id)?.live === 'running');
+    const found = (i: Item) => this.found.get(i.schedule.schedule_id);
+    const running = todays.filter((i) => found(i)?.live === 'running');
+    // À vérifier : bloqués par leurs conditions, en écart avec l'appareil ou en conflit.
+    const marks = todays.map((i) => markOf(found(i)));
+    const count = (m: string) => marks.filter((x) => x === m).length;
+    const attention = todays.filter((_, n) => marks[n] === 'blocked' || marks[n] === 'drift' || marks[n] === 'conflict');
+    const detail = ([['blocked', 'statBlocked'], ['drift', 'statDrift'], ['conflict', 'statConflict']] as const)
+      .filter(([m]) => count(m)).map(([m, key]) => `${t(key)} ${count(m)}`).join(' · ');
+    const shown = this.spotlight === 'running' ? running : this.spotlight === 'attention' ? attention : todays;
     const upcoming = items.filter((i) => i.next).sort((a, b) => a.next!.getTime() - b.next!.getTime());
     const first = (i: Item) => ranges(i.schedule.timeslots, sun)[0]?.start ?? 0;
+    const stat = (key: 'running' | 'attention', value: number, label: string, extra = '') =>
+      html`<button class="stat ${this.spotlight === key ? 'on' : ''} ${key === 'attention' && value ? 'warn' : ''}"
+        aria-pressed=${this.spotlight === key} title=${t('statFilter')} @click=${() => (this.spotlight = this.spotlight === key ? '' : key)}>
+        <strong>${value}</strong><span>${label}</span>${extra ? html`<small>${extra}</small>` : nothing}
+      </button>`;
     return html`
       <div class="stats">
         <div><strong>${items.filter((i) => i.enabled).length}</strong><span>${t('statEnabled')}</span></div>
-        <div><strong>${running.length}</strong><span>${t('statRunning')}</span></div>
+        ${stat('running', running.length, t('statRunning'))}
+        ${stat('attention', attention.length, t('statAttention'), detail)}
         <div><strong>${upcoming[0] ? this.when(upcoming[0].next!, language) : '—'}</strong><span>${t('statNext')}</span></div>
       </div>
       <div class="today">
         <section>
-          <h2>${t('runningToday')}</h2>
-          ${todays.length
-            ? this.table(todays, sun, t, language, (a, b) => first(a) - first(b) || a.name.localeCompare(b.name))
+          <h2>${t('runningToday')}${this.spotlight ? html` <button class="chip" @click=${() => (this.spotlight = '')}>${this.spotlight === 'running' ? t('statRunning') : t('statAttention')} ✕</button>` : nothing}</h2>
+          ${shown.length
+            ? this.table(shown, sun, t, language, (a, b) => first(a) - first(b) || a.name.localeCompare(b.name))
             : html`<p class="empty">${t('emptyToday')}</p>`}
         </section>
         ${upcoming.length
@@ -295,8 +313,14 @@ export class SchedulerPlanner extends ScheduleSource {
       nav { display: flex; gap: 4px; padding: 4px; background: var(--sp-soft); border-radius: 14px; }
       nav button { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; color: var(--sp-muted); }
       nav button.active { background: var(--sp-card); color: var(--sp-text); box-shadow: 0 1px 4px #0002; font-weight: 500; }
-      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
-      .stats div { background: var(--sp-card); border-radius: 16px; padding: 14px 16px; border: 1px solid var(--sp-line); }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+      .stats .stat { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+      .stats .stat:hover { border-color: var(--sp-muted); }
+      .stats .stat.on { border-color: var(--primary-color, #2d9cf0); box-shadow: inset 0 0 0 1px var(--primary-color, #2d9cf0); }
+      .stats .stat.warn strong { color: color-mix(in srgb, #a86400 75%, var(--sp-text)); }
+      .stats small { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--sp-muted); }
+      h2 .chip { margin-left: 8px; padding: 2px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 500; background: var(--sp-soft); color: var(--sp-text); }
+      .stats div, .stats .stat { background: var(--sp-card); border-radius: 16px; padding: 14px 16px; border: 1px solid var(--sp-line); }
       .stats strong { display: block; font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
       .stats span { color: var(--sp-text); opacity: 0.72; font-size: 0.9rem; }
       .today { display: grid; gap: 20px; }
@@ -336,8 +360,9 @@ export class SchedulerPlanner extends ScheduleSource {
         nav button { flex: 1; justify-content: center; gap: 4px; padding: 8px 4px; font-size: 0.85rem; }
         nav button svg { display: none; }
         .new span { display: none; }
+        .stats { grid-template-columns: repeat(2, 1fr); }
         .stats strong { font-size: 1.2rem; }
-        .stats div { padding: 10px; }
+        .stats div, .stats .stat { padding: 10px; }
         .filters select { flex: 1 1 140px; }
       }
     `,

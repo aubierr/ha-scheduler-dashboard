@@ -37,4 +37,7 @@ export const de: Record<Key, string> = {
   back: 'Zurück', selectedSlot: 'Ausgewähltes Zeitfenster', noSlotYet: 'Füge auf der Zeitleiste ein Zeitfenster hinzu.', state: 'Status', noRoom: 'Ohne Raum',
   liveRunning: "Aktiv", liveBlocked: 'Bedingungen nicht erfüllt', runningHelp: 'Ein Zeitfenster läuft und seine Bedingungen sind erfüllt.', blockedHelp: 'Ein Zeitfenster läuft, aber seine Bedingungen sind nicht erfüllt: die Aktion wird nicht ausgeführt.', currently: 'aktuell', condMet: 'erfüllt', condUnmet: 'nicht erfüllt', dayFull: 'Der Tag ist voll: teile oder verkürze ein Zeitfenster, um ein weiteres hinzuzufügen.',
   expected: "erwartet:", until: "bis", conflict: "Konflikt", conflictWith: "Auch gesteuert von", conflictHelp: "Ein anderer aktiver Zeitplan verlangt etwas anderes vom selben Gerät: der zuletzt ausgelöste gewinnt.", drift: "Abweichung", deviceIs: "Aktuell:", driftHelp: "Das Gerät ist nicht im vom laufenden Zeitfenster verlangten Zustand (manuelle Änderung, nicht erreichbar oder andere Automatisierung).",
+  clashWith: "Gleiche Tage und Zeiten ohne Bedingung wie", clashHelp: "Diese Zeitpläne steuern das Gerät zur selben Zeit ohne Bedingung: der zuletzt ausgelöste gewinnt.",
+  notApplied: "nicht angewendet",
+  statBlocked: "blockiert", statDrift: "mit Abweichung", statConflict: "im Konflikt", statAttention: "zu prüfen", statFilter: "Klicken, um nur diese Zeitpläne anzuzeigen",
 };

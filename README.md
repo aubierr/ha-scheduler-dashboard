@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-**English** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md)
+**English** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
@@ -125,7 +125,7 @@ strategy:
 
 ## Roadmap
 
-- Detection of conflicting schedules
+Ideas and requests are welcome in the [issues](https://github.com/aubierr/ha-scheduler-dashboard/issues).
 
 ## Development
 

@@ -36,6 +36,9 @@ export const fr = {
   back: 'Retour', selectedSlot: 'Plage sélectionnée', noSlotYet: 'Ajoute une plage dans la frise.', state: 'État', noRoom: 'Sans pièce',
   liveRunning: "Actif", liveBlocked: 'Conditions non remplies', runningHelp: 'Une plage est en cours et ses conditions sont remplies.', blockedHelp: 'Une plage est en cours, mais ses conditions ne sont pas remplies : son action n’est pas appliquée.', currently: 'actuellement', condMet: 'remplie', condUnmet: 'non remplie', dayFull: 'La journée est pleine : divise une plage ou raccourcis-en une pour en ajouter.',
   expected: "attendu :", until: "jusqu'à", conflict: "Conflit", conflictWith: "Aussi piloté par", conflictHelp: "Un autre planning actif demande autre chose au même appareil : le dernier déclenché l’emporte.", drift: "Écart", deviceIs: "Actuellement :", driftHelp: "L’appareil n’est pas dans l’état demandé par la plage en cours (changement manuel, appareil injoignable ou autre automatisation).",
+  clashWith: "Mêmes jours et heures, sans condition, que", clashHelp: "Ces plannings commandent cet appareil aux mêmes moments sans condition : le dernier déclenché l’emporte.",
+  notApplied: "non appliqué",
+  statBlocked: "bloqués", statDrift: "en écart", statConflict: "en conflit", statAttention: "à vérifier", statFilter: "Cliquer pour n’afficher que ces plannings",
 };
 
 export type Key = keyof typeof fr;

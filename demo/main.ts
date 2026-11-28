@@ -36,6 +36,30 @@ show(createMockHass(
   },
 ));
 
+// Pied de page dans la langue de la démo, avec des liens qui la conservent.
+const lang = params.get('lang') ?? 'fr';
+const FOOTER: Record<string, [string, string, string, string]> = {
+  fr: ['Clair / sombre', 'Tableau de bord', 'Cartes', 'Démo avec fausses données : les modifications sont perdues au rechargement.'],
+  en: ['Light / dark', 'Dashboard', 'Cards', 'Demo with fake data: changes are lost when you reload.'],
+  de: ['Hell / dunkel', 'Dashboard', 'Karten', 'Demo mit Testdaten: Änderungen gehen beim Neuladen verloren.'],
+  es: ['Claro / oscuro', 'Panel', 'Tarjetas', 'Demo con datos ficticios: los cambios se pierden al recargar.'],
+  it: ['Chiaro / scuro', 'Dashboard', 'Schede', 'Demo con dati fittizi: le modifiche si perdono ricaricando.'],
+  nl: ['Licht / donker', 'Dashboard', 'Kaarten', 'Demo met nepgegevens: wijzigingen gaan verloren bij herladen.'],
+};
+const [themeText, dashboardText, cardsText, noteText] = FOOTER[lang] ?? FOOTER.en;
+const withLang = (extra: string) => `?${[extra, lang === 'fr' ? '' : `lang=${lang}`].filter(Boolean).join('&')}`;
+const footerLink = (id: string, text: string, href: string) => Object.assign(document.querySelector<HTMLAnchorElement>(id)!, { textContent: text, href });
+document.querySelector('#theme')!.textContent = themeText;
+document.querySelector('#note')!.textContent = noteText;
+footerLink('#nav-dashboard', dashboardText, withLang('') === '?' ? './' : withLang(''));
+footerLink('#nav-cards', cardsText, withLang('card'));
+document.documentElement.lang = lang;
+document.querySelector('#nav-langs')!.append(...['fr', 'en', 'de', 'es', 'it', 'nl'].flatMap((code, n) => {
+  const link = Object.assign(document.createElement('a'), { textContent: code.toUpperCase(), href: `?${params.has('card') ? 'card&' : ''}lang=${code}` });
+  if (code === lang) link.style.fontWeight = '700';
+  return n ? [' ', link] : [link];
+}));
+
 document.querySelector('#theme')!.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
 if (params.has('dark')) document.documentElement.classList.add('dark');
 

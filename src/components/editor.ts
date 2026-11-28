@@ -1,13 +1,14 @@
-import { mdiArrowLeft, mdiCallSplit, mdiClose, mdiContentCopy, mdiPlay, mdiPlus, mdiTrashCanOutline } from '@mdi/js';
+import { mdiAlertOutline, mdiArrowLeft, mdiCallSplit, mdiClose, mdiContentCopy, mdiPlay, mdiPlus, mdiTrashCanOutline } from '@mdi/js';
 import { LitElement, PropertyValues, html, nothing } from 'lit';
+import { guard } from 'lit/directives/guard.js';
 import { copySchedule, createSchedule, removeSchedule, runSchedule, saveSchedule } from '../api';
 import { Key, Translate, languageOf, translator } from '../i18n';
 import {
   ActionDef, CATALOG, Field, buildActions, defaultData, displayValue, domainOf, findDef, resolveField, restAction, storedValue, targetsOf, uniformAction,
 } from '../model/actions';
-import { conditionMet, conditionValue, usesAttribute } from '../model/conditions';
+import { conditionMet, conditionValue, usesAttribute, valueSuggestions } from '../model/conditions';
 import {
-  addRange, clone, fillGaps, gaps, moveEdge, ranges, sharedConditions, sortSlots, splitSlot, toDraft, validate,
+  clashes, addRange, clone, fillGaps, gaps, moveEdge, ranges, sharedConditions, sortSlots, splitSlot, toDraft, validate,
 } from '../model/schedule';
 import { DAY, SunTimes, WEEK, clock, expandDays, formatFixed, formatSun, parseTime, resolveStop, resolveTime } from '../model/time';
 import { base } from '../styles';
@@ -211,6 +212,11 @@ export class SchedulerPlannerEditor extends LitElement {
     const shared = chosen
       .map((id) => [id, this.sharedWith(id)] as const)
       .filter(([, list]) => list.length);
+    // Partager un appareil est normal (semaine / week-end, dérogation à conditions) :
+    // seuls les plannings actifs aux mêmes jours et heures, sans condition, méritent une alerte.
+    const sun = sunTimes(this.hass);
+    const timing = { weekdays: this.draft.weekdays, start_date: this.draft.start_date, end_date: this.draft.end_date, timeslots: this.draft.slots };
+    const prefix = (id: string) => (chosen.length > 1 ? `${friendly(this.hass, id)} · ` : '');
     return html`<section>
       <h3>${t('devices')}</h3>
       <div class="row">
@@ -220,8 +226,14 @@ export class SchedulerPlannerEditor extends LitElement {
             @click=${() => this.setTargets(chosen.filter((c) => c !== id))}>${icon(mdiClose)}</button>`}
         </span>`)}
       </div>
-      ${shared.map(([id, list]) => html`<p class="shared small">${icon(mdiCallSplit)}
-        <span>${chosen.length > 1 ? `${friendly(this.hass, id)} · ` : ''}${t('conflictWith')} ${list.map((s) => scheduleName(this.hass, s)).join(', ')}</span></p>`)}
+      ${shared.map(([id, list]) => {
+        const clash = list.filter((s) => s.enabled && clashes(timing, s, id, sun));
+        const names = (l: Schedule[]) => l.map((s) => scheduleName(this.hass, s)).join(', ');
+        return html`<p class="shared small">${icon(mdiCallSplit)}<span>${prefix(id)}${t('conflictWith')} ${names(list)}</span></p>
+          ${clash.length
+            ? html`<p class="shared clash small" title=${t('clashHelp')}>${icon(mdiAlertOutline)}<span>${prefix(id)}${t('clashWith')} ${names(clash)}</span></p>`
+            : nothing}`;
+      })}
       ${locked
         ? html`<p class="muted small">${t('lockedDevices')}</p>`
         : html`<input type="search" class="full" placeholder=${t('searchDevice')} .value=${this.query} @input=${(e: Event) => (this.query = value(e))} />
@@ -236,6 +248,35 @@ export class SchedulerPlannerEditor extends LitElement {
               : nothing}
             ${domain ? html`<p class="muted small">${t('sameType')}</p>` : nothing}`}
     </section>`;
+  }
+
+  /**
+   * Liste des entités pour les conditions. Elle compte souvent des milliers d'entrées : on la garde
+   * tant que le nombre d'entités ne change pas (une minute au plus, pour suivre les renommages).
+   */
+  private entityCache?: { count: number; at: number; labels: Map<string, string>; sorted: Array<[string, string]> };
+
+  private entityList() {
+    const count = Object.keys(this.hass.states).length;
+    const cache = this.entityCache;
+    if (cache && cache.count === count && Date.now() - cache.at < 60_000) return cache;
+    const labels = entityLabels(this.hass);
+    const sorted = [...labels].sort((a, b) => a[1].localeCompare(b[1]));
+    return (this.entityCache = { count, at: Date.now(), labels, sorted });
+  }
+
+  /** Valeur traduite par Home Assistant (« Activé », « Chauffage »), ou rien si elle est identique. */
+  private stateText(condition: Condition, value: string): string {
+    const state = this.hass.states[condition.entity_id];
+    if (!state) return '';
+    try {
+      const text = usesAttribute(condition)
+        ? this.hass.formatEntityAttributeValue?.(state, condition.attribute!, value)
+        : this.hass.formatEntityState?.(state, value);
+      return text && text !== value ? text : '';
+    } catch {
+      return '';
+    }
   }
 
   /** Les autres plannings qui pilotent cet appareil. */
@@ -482,10 +523,10 @@ export class SchedulerPlannerEditor extends LitElement {
     const patch = (index: number, change: Partial<Condition>) =>
       apply({ conditions: shared.conditions.map((c, i) => (i === index ? { ...c, ...change } : c)) });
     // Le champ et la liste montrent le nom de l'entité (en gras dans la liste) ; l'identifiant est affiché dessous.
-    const labels = entityLabels(this.hass);
+    const { labels, sorted } = this.entityList();
     return html`<div class="field">
       <span>${t('conditions')}</span>
-      <datalist id="entities">${[...labels].sort((a, b) => a[1].localeCompare(b[1])).map(([id, label]) => html`<option value=${label}>${id}</option>`)}</datalist>
+      ${guard([sorted], () => html`<datalist id="entities">${sorted.map(([id, label]) => html`<option value=${label}>${id}</option>`)}</datalist>`)}
       ${shared.conditions.map((c, i) => {
         const known = !!this.hass.states[c.entity_id];
         const met = known && conditionMet(this.hass, c);
@@ -501,7 +542,8 @@ export class SchedulerPlannerEditor extends LitElement {
             <select @change=${(e: Event) => patch(i, { match_type: value(e) as MatchType })}>
               ${(['is', 'not', 'below', 'above'] as const).map((m) => html`<option value=${m} ?selected=${m === c.match_type}>${t(m)}</option>`)}
             </select>
-            <input class="grow" placeholder=${t('condValue')} aria-label=${t('condValue')} .value=${String(c.value)}
+            <datalist id="values-${i}">${valueSuggestions(this.hass, c).map((v) => html`<option value=${v}>${this.stateText(c, v)}</option>`)}</datalist>
+            <input class="grow" list="values-${i}" placeholder=${t('condValue')} aria-label=${t('condValue')} .value=${String(c.value)}
               @change=${(e: Event) => {
                 const text = value(e).trim();
                 const numeric = (c.match_type === 'below' || c.match_type === 'above') && text !== '' && !Number.isNaN(Number(text));

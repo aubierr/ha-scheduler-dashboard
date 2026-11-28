@@ -37,4 +37,7 @@ export const it: Record<Key, string> = {
   back: 'Indietro', selectedSlot: 'Fascia selezionata', noSlotYet: 'Aggiungi una fascia sulla linea del tempo.', state: 'Stato', noRoom: 'Senza stanza',
   liveRunning: "Attivo", liveBlocked: 'Condizioni non soddisfatte', runningHelp: 'Una fascia è in corso e le sue condizioni sono soddisfatte.', blockedHelp: 'Una fascia è in corso ma le sue condizioni non sono soddisfatte: l’azione non viene applicata.', currently: 'ora', condMet: 'soddisfatta', condUnmet: 'non soddisfatta', dayFull: 'La giornata è piena: dividi o accorcia una fascia per aggiungerne un’altra.',
   expected: "atteso:", until: "fino a", conflict: "Conflitto", conflictWith: "Controllato anche da", conflictHelp: "Un’altra programmazione attiva chiede altro allo stesso dispositivo: vince l’ultima attivata.", drift: "Scostamento", deviceIs: "Ora:", driftHelp: "Il dispositivo non è nello stato richiesto dalla fascia in corso (modifica manuale, dispositivo irraggiungibile o altra automazione).",
+  clashWith: "Stessi giorni e orari, senza condizioni, di", clashHelp: "Queste programmazioni controllano il dispositivo negli stessi momenti senza condizioni: vince l’ultima attivata.",
+  notApplied: "non applicato",
+  statBlocked: "bloccate", statDrift: "con scostamento", statConflict: "in conflitto", statAttention: "da verificare", statFilter: "Clicca per mostrare solo queste programmazioni",
 };

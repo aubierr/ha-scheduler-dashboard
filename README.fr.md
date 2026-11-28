@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-[English](README.md) · **Français** · [Deutsch](README.de.md) · [Español](README.es.md)
+[English](README.md) · **Français** · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
 Un tableau de bord Home Assistant complet pour gérer les plannings du
 [composant Scheduler](https://github.com/nielsfaber/scheduler-component).

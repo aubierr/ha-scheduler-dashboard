@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Español**
+[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Español** · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
 Un panel completo de Home Assistant para gestionar las programaciones del
 [componente Scheduler](https://github.com/nielsfaber/scheduler-component).

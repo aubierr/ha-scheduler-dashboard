@@ -28,6 +28,42 @@ export function conditionMet(hass: Hass, condition: Condition): boolean {
   }
 }
 
+const STATES_BY_DOMAIN: Record<string, string[]> = {
+  binary_sensor: ['on', 'off'], input_boolean: ['on', 'off'], switch: ['on', 'off'], light: ['on', 'off'],
+  fan: ['on', 'off'], automation: ['on', 'off'], schedule: ['on', 'off'], humidifier: ['on', 'off'],
+  cover: ['open', 'closed', 'opening', 'closing'], valve: ['open', 'closed', 'opening', 'closing'],
+  lock: ['locked', 'unlocked'], person: ['home', 'not_home'], device_tracker: ['home', 'not_home'],
+  sun: ['above_horizon', 'below_horizon'],
+  alarm_control_panel: ['disarmed', 'armed_home', 'armed_away', 'armed_night', 'armed_vacation', 'triggered'],
+};
+
+/** Attributs dont la liste des valeurs possibles est donnée par un autre attribut. */
+const OPTIONS_OF_ATTRIBUTE: Record<string, string> = {
+  preset_mode: 'preset_modes', hvac_mode: 'hvac_modes', fan_mode: 'fan_modes', swing_mode: 'swing_modes',
+  effect: 'effect_list', source: 'source_list',
+};
+
+/**
+ * Valeurs à proposer pour une condition : les états possibles de l'entité (on / off, options d'une liste,
+ * modes d'un thermostat…), sinon sa valeur actuelle. La saisie libre reste possible.
+ */
+export function valueSuggestions(hass: Hass, condition: Condition): string[] {
+  const state = hass.states[condition.entity_id];
+  if (!state) return [];
+  const current = conditionValue(hass, condition);
+  const list = (v: unknown) => (Array.isArray(v) ? v.map(String) : []);
+  let values: string[] = [];
+  if (usesAttribute(condition)) values = list(state.attributes[OPTIONS_OF_ATTRIBUTE[condition.attribute!] ?? '']);
+  else {
+    const domain = condition.entity_id.split('.')[0];
+    values = STATES_BY_DOMAIN[domain] ?? list(state.attributes.options);
+    if (domain === 'climate') values = list(state.attributes.hvac_modes);
+    if (domain === 'input_select' || domain === 'select') values = list(state.attributes.options);
+  }
+  const extra = current === undefined || current === null || typeof current === 'object' ? [] : [String(current)];
+  return [...new Set([...values, ...extra])];
+}
+
 /** Les conditions qui empêchent la plage de s'appliquer (aucune si elle s'applique). */
 export function blockingConditions(hass: Hass, slot: Slot): Condition[] {
   if (slotConditionsMet(hass, slot) !== false) return [];

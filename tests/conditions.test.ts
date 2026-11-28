@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { conditionMet, slotConditionsMet } from '../src/model/conditions';
+import { conditionMet, slotConditionsMet, valueSuggestions } from '../src/model/conditions';
 import type { Condition, Hass, Slot } from '../src/types';
 
 const hass = {
@@ -8,6 +8,8 @@ const hass = {
     'binary_sensor.b': { state: 'on', attributes: {} },
     'climate.c': { state: 'heat', attributes: { current_temperature: 19 } },
     'sensor.down': { state: 'unavailable', attributes: {} },
+    'input_select.pac': { state: 'Arret', attributes: { options: ['Arret', 'Chauffe 16 AUTO'] } },
+    'climate.salon': { state: 'heat', attributes: { hvac_modes: ['off', 'heat'], preset_modes: ['eco', 'comfort'], preset_mode: 'eco' } },
   },
 } as unknown as Hass;
 const c = (entity_id: string, match_type: Condition['match_type'], value: string | number, attribute?: string): Condition =>
@@ -36,5 +38,13 @@ describe('conditions', () => {
     expect(slotConditionsMet(hass, slot('and'))).toBe(false);
     expect(slotConditionsMet(hass, slot('or'))).toBe(true);
     expect(slotConditionsMet(hass, { start: '08:00:00', actions: [] })).toBeNull();
+  });
+  it('propose les valeurs possibles de l’entité', () => {
+    expect(valueSuggestions(hass, c('binary_sensor.b', 'is', ''))).toEqual(['on', 'off']);
+    expect(valueSuggestions(hass, c('input_select.pac', 'is', '', 'state'))).toEqual(['Arret', 'Chauffe 16 AUTO']);
+    expect(valueSuggestions(hass, c('climate.salon', 'is', ''))).toEqual(['off', 'heat']);
+    expect(valueSuggestions(hass, c('climate.salon', 'is', '', 'preset_mode'))).toEqual(['eco', 'comfort']);
+    expect(valueSuggestions(hass, c('sensor.t', 'above', 0))).toEqual(['21.5']);
+    expect(valueSuggestions(hass, c('sensor.nope', 'is', ''))).toEqual([]);
   });
 });

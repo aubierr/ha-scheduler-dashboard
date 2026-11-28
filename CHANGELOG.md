@@ -2,6 +2,27 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.8.2] - 2026-11-28
+
+### Changed
+
+- Editor: "Also driven by" is now a discreet grey note, since sharing a device is normal (weekday and weekend
+  schedules, override with conditions). An orange warning is added only for schedules that drive the device on the
+  same days and at the same times with no condition, where the last one triggered wins.
+- A slot blocked by its conditions reads "Off (not applied)" instead of looking like it is applied.
+- Counters at the top: **to check** (blocked, mismatched, in conflict) next to **active**; click one to show only
+  those schedules in the Today view.
+- Editor: condition values offer the possible states of the entity (on / off, list options, thermostat modes,
+  preset modes…); free typing still works.
+- Editor: the list of entities is kept between updates instead of being rebuilt several times per second, which
+  makes the editor lighter on installations with thousands of entities.
+
+### Repository
+
+- README in Italian and Dutch.
+- Demo footer in the chosen language, with links to switch languages.
+- GitHub Actions: `actions/checkout` and `actions/setup-node` 7.
+
 ## [0.8.1] - 2026-11-28
 
 ### Changed

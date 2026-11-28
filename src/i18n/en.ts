@@ -37,4 +37,7 @@ export const en: Record<Key, string> = {
   back: 'Back', selectedSlot: 'Selected slot', noSlotYet: 'Add a slot on the timeline.', state: 'State', noRoom: 'No room',
   liveRunning: "Active", liveBlocked: 'Conditions not met', runningHelp: 'A slot is in progress and its conditions are met.', blockedHelp: 'A slot is in progress but its conditions are not met: its action is not applied.', currently: 'currently', condMet: 'met', condUnmet: 'not met', dayFull: 'The day is full: split or shorten a slot to add another one.',
   expected: "expected:", until: "until", conflict: "Conflict", conflictWith: "Also driven by", conflictHelp: "Another active schedule asks something else of the same device: the last one triggered wins.", drift: "Mismatch", deviceIs: "Currently:", driftHelp: "The device is not in the state requested by the current slot (manual change, unreachable device or another automation).",
+  clashWith: "Same days and times, with no condition, as", clashHelp: "These schedules drive this device at the same times with no condition: the last one triggered wins.",
+  notApplied: "not applied",
+  statBlocked: "blocked", statDrift: "mismatched", statConflict: "in conflict", statAttention: "to check", statFilter: "Click to show only these schedules",
 };

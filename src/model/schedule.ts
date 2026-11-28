@@ -237,3 +237,26 @@ export function toDraft(s: Schedule): Draft {
     tags: s.tags ?? [],
   });
 }
+
+/** Les jours, la période et les plages d'un planning (enregistré ou en cours d'édition). */
+export type Timing = Pick<Schedule, 'weekdays' | 'start_date' | 'end_date' | 'timeslots'>;
+
+/**
+ * Deux plannings commandent-ils le même appareil au même moment, sans condition pour les départager ?
+ * Des jours différents (semaine / week-end) ou une plage à conditions (une dérogation voulue) ne comptent pas.
+ */
+export function clashes(a: Timing, b: Timing, entityId: string, sun: SunTimes): boolean {
+  const days = expandDays(b.weekdays);
+  if (!expandDays(a.weekdays).some((d) => days.includes(d))) return false;
+  if ((a.end_date && b.start_date && a.end_date < b.start_date) || (b.end_date && a.start_date && b.end_date < a.start_date)) return false;
+  const spans = (s: Timing) =>
+    ranges(s.timeslots, sun)
+      .filter((r) => {
+        const slot = s.timeslots[r.index];
+        return !slot.conditions?.length && slot.actions.some((x) => x.entity_id === entityId);
+      })
+      // Un déclenchement ponctuel occupe sa minute.
+      .map((r) => [r.start, r.stop ?? r.start + 1] as const);
+  const other = spans(b);
+  return spans(a).some(([s1, e1]) => other.some(([s2, e2]) => s1 < e2 && s2 < e1));
+}

@@ -80,4 +80,9 @@ describe('état réel des appareils', () => {
     const [item] = buildItems(h, [schedule('a', select('eco'))]);
     expect(statusText(h, item, sunTimes(h), t, 'fr')).toBe('Éco jusqu\'à 23:59');
   });
+  it('signale qu’une plage bloquée n’est pas appliquée', () => {
+    const h = hass('Chauffe', { 'switch.schedule_c': { state: 'on', attributes: { next_trigger: new Date(2026, 10, 28, 23, 59).toISOString(), next_slot: 0 } } });
+    const [item] = buildItems(h, [schedule('c', select('Arret'), [{ entity_id: 'binary_sensor.vent', attribute: 'state', match_type: 'is', value: 'off' }])]);
+    expect(statusText(h, item, sunTimes(h), t, 'fr')).toBe('Arret (non appliqué) jusqu\x27à 23:59');
+  });
 });

@@ -37,4 +37,7 @@ export const es: Record<Key, string> = {
   back: 'Volver', selectedSlot: 'Franja seleccionada', noSlotYet: 'Añade una franja en la línea de tiempo.', state: 'Estado', noRoom: 'Sin habitación',
   liveRunning: "Activo", liveBlocked: 'Condiciones no cumplidas', runningHelp: 'Hay una franja en curso y sus condiciones se cumplen.', blockedHelp: 'Hay una franja en curso pero sus condiciones no se cumplen: su acción no se aplica.', currently: 'ahora', condMet: 'cumplida', condUnmet: 'no cumplida', dayFull: 'El día está completo: divide o acorta una franja para añadir otra.',
   expected: "esperado:", until: "hasta", conflict: "Conflicto", conflictWith: "También controlado por", conflictHelp: "Otra programación activa pide otra cosa al mismo dispositivo: gana la última que se activó.", drift: "Desajuste", deviceIs: "Ahora:", driftHelp: "El dispositivo no está en el estado pedido por la franja en curso (cambio manual, dispositivo inaccesible u otra automatización).",
+  clashWith: "Mismos días y horas, sin condición, que", clashHelp: "Estas programaciones controlan el dispositivo a la vez y sin condición: gana la última que se activó.",
+  notApplied: "no aplicado",
+  statBlocked: "bloqueadas", statDrift: "con desajuste", statConflict: "en conflicto", statAttention: "por revisar", statFilter: "Haz clic para mostrar solo estas programaciones",
 };

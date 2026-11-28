@@ -193,13 +193,16 @@ export function statusText(hass: Hass, item: Item, sun: SunTimes, t: Translate, 
   if (item.state === 'completed') return t('completed');
   const parts: string[] = [];
   const current = runningSlot(hass, item, sun);
-  if (current) parts.push(`${actionLabel(current.actions[0], t)} (${t('now').toLowerCase()})`);
+  // Plage bloquée par ses conditions : son action n'est pas appliquée, il ne faut pas laisser croire le contraire.
+  const blocked = !!current && slotConditionsMet(hass, current) === false;
+  const label = current ? actionLabel(current.actions[0], t) : '';
+  if (current) parts.push(`${label} (${(blocked ? t('notApplied') : t('now')).toLowerCase()})`);
   const upcoming = item.nextSlot === null ? undefined : item.schedule.timeslots[item.nextSlot];
   if (item.next && upcoming) {
     const verb = actionLabel(upcoming.actions[0], t);
     const at = when(hass, item.next, language);
     // Même action ensuite : « Éco jusqu'à dim. 00:00 » plutôt que « Éco (en cours) · puis Éco ».
-    if (current && verb === actionLabel(current.actions[0], t)) return `${verb} ${t('until')} ${at}`;
+    if (current && verb === label) return blocked ? `${parts[0]} ${t('until')} ${at}` : `${verb} ${t('until')} ${at}`;
     parts.push(`${current ? `${t('then')} ` : ''}${verb} · ${at}`);
   }
   return parts.join(' · ') || t('nothing');

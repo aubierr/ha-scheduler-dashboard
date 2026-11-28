@@ -37,4 +37,7 @@ export const nl: Record<Key, string> = {
   back: 'Terug', selectedSlot: 'Geselecteerd tijdvak', noSlotYet: 'Voeg een tijdvak toe op de tijdlijn.', state: 'Status', noRoom: 'Zonder ruimte',
   liveRunning: "Actief", liveBlocked: 'Voorwaarden niet vervuld', runningHelp: 'Er loopt een tijdvak en de voorwaarden zijn vervuld.', blockedHelp: 'Er loopt een tijdvak maar de voorwaarden zijn niet vervuld: de actie wordt niet uitgevoerd.', currently: 'nu', condMet: 'vervuld', condUnmet: 'niet vervuld', dayFull: 'De dag is vol: splits of verkort een tijdvak om er een toe te voegen.',
   expected: "verwacht:", until: "tot", conflict: "Conflict", conflictWith: "Ook aangestuurd door", conflictHelp: "Een ander actief schema vraagt iets anders van hetzelfde apparaat: het laatst gestarte wint.", drift: "Afwijking", deviceIs: "Nu:", driftHelp: "Het apparaat staat niet in de toestand die het lopende tijdvak vraagt (handmatige wijziging, onbereikbaar apparaat of andere automatisering).",
+  clashWith: "Zelfde dagen en tijden, zonder voorwaarde, als", clashHelp: "Deze schema’s sturen het apparaat op dezelfde momenten zonder voorwaarde aan: het laatst gestarte wint.",
+  notApplied: "niet toegepast",
+  statBlocked: "geblokkeerd", statDrift: "met afwijking", statConflict: "in conflict", statAttention: "te controleren", statFilter: "Klik om alleen deze schema’s te tonen",
 };

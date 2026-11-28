@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-[English](README.md) · [Français](README.fr.md) · **Deutsch** · [Español](README.es.md)
+[English](README.md) · [Français](README.fr.md) · **Deutsch** · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
 Ein vollständiges Home-Assistant-Dashboard zur Verwaltung der Zeitpläne der
 [Scheduler-Komponente](https://github.com/nielsfaber/scheduler-component).
