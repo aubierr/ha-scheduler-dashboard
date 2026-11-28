@@ -3,7 +3,7 @@ import { LitElement, PropertyValues, html, nothing } from 'lit';
 import { copySchedule, createSchedule, removeSchedule, runSchedule, saveSchedule } from '../api';
 import { Key, Translate, languageOf, translator } from '../i18n';
 import {
-  ActionDef, CATALOG, Field, buildActions, defaultData, displayValue, domainOf, findDef, resolveField, storedValue, targetsOf, uniformAction,
+  ActionDef, CATALOG, Field, buildActions, defaultData, displayValue, domainOf, findDef, resolveField, restAction, storedValue, targetsOf, uniformAction,
 } from '../model/actions';
 import {
   addRange, clone, fillGaps, gaps, moveEdge, ranges, sharedConditions, sortSlots, splitSlot, toDraft, validate,
@@ -11,7 +11,7 @@ import {
 import { DAY, SunTimes, WEEK, clock, expandDays, formatFixed, formatSun, parseTime, resolveStop, resolveTime } from '../model/time';
 import { base } from '../styles';
 import type { Action, Condition, Draft, Hass, MatchType, RepeatType, Schedule, Slot } from '../types';
-import { actionLabel, domainStyle, friendly, icon, isPassive, scheduleName, sunTimes } from '../view';
+import { actionLabel, domainStyle, friendly, icon, isPassive, scheduleName, sunTimes, toneStyle, valueLabel } from '../view';
 import { percent } from './day-bar';
 import { editorStyles } from './editor-styles';
 
@@ -164,10 +164,8 @@ export class SchedulerPlannerEditor extends LitElement {
     return this.draft.slots.some((s) => s.actions.length && !uniformAction(s, targets));
   }
 
-  private defaultActions(targets: string[], which = 0): Action[] {
-    if (!targets.length) return [];
-    const defs = CATALOG[domainOf(targets[0])] ?? [];
-    const def = defs[which] ?? defs[0];
+  private defaultActions(targets: string[]): Action[] {
+    const def = targets.length ? CATALOG[domainOf(targets[0])]?.[0] : undefined;
     return def ? buildActions(targets, def.service, defaultData(def, this.hass, targets[0])) : [];
   }
 
@@ -277,8 +275,7 @@ export class SchedulerPlannerEditor extends LitElement {
     const hasRanges = slots.some((s) => s.stop);
     const hasPoints = slots.some((s) => !s.stop);
     const ready = this.defaultActions(chosen).length > 0;
-    // La seconde action du catalogue est en général l'action « de repos » (éteindre, fermer).
-    const filler = this.defaultActions(chosen, 1);
+    const filler = restAction(chosen, this.hass);
     return html`<section>
       <h3>${t('timeline')}</h3>
       <div class="hours" aria-hidden="true">${[0, 6, 12, 18, 24].map((h) => html`<span style="left:${(h / 24) * 100}%">${h}h</span>`)}</div>
@@ -291,7 +288,7 @@ export class SchedulerPlannerEditor extends LitElement {
           const title = `${clock(r.start)}${r.stop === null ? '' : ` – ${clock(r.stop)}`} · ${label}`;
           const classes = `${r.index === this.selected ? 'sel' : ''} ${isPassive(slot, slots) ? 'passive' : ''}`;
           if (r.stop === null)
-            return html`<button class="point ${classes}" style="left:${percent(r.start)}" title=${title} aria-label=${title}
+            return html`<button class="point ${classes}" style="left:${percent(r.start)};${toneStyle(slot)}" title=${title} aria-label=${title}
               @click=${() => (this.selected = r.index)}></button>`;
           const handle = (edge: 'start' | 'stop') =>
             parseTime(slot[edge]!).type === 'sun'
@@ -302,17 +299,17 @@ export class SchedulerPlannerEditor extends LitElement {
                   @pointerup=${() => (this.drag = undefined)}
                   @pointercancel=${() => (this.drag = undefined)}
                   @click=${(e: Event) => e.stopPropagation()}></i>`;
-          return html`<div class="slot ${classes}" style="left:${percent(r.start)};width:${percent(Math.max(0, r.stop - r.start))}">
+          return html`<div class="slot ${classes}" style="left:${percent(r.start)};width:${percent(Math.max(0, r.stop - r.start))};${toneStyle(slot)}">
             <button title=${title} aria-label=${title} @click=${() => (this.selected = r.index)}><span>${label}</span></button>
             ${r.index === this.selected ? [handle('start'), handle('stop')] : nothing}
           </div>`;
         })}
       </div>
-      <p class="muted small">${ready ? t('timelineHelp') : t('pickDevice')}</p>
+      <p class="muted small">${t(ready ? 'timelineHelp' : chosen.length ? 'unsupported' : 'pickDevice')}</p>
       <div class="row">
         ${hasPoints ? nothing : html`<button class="btn" ?disabled=${!ready || !gaps(slots, sun).length} @click=${() => this.add('range', sun)}>${icon(mdiPlus)} ${t('addSlot')}</button>`}
         ${hasRanges ? nothing : html`<button class="btn" ?disabled=${!ready} @click=${() => this.add('point', sun)}>${icon(mdiPlus)} ${t('addPoint')}</button>`}
-        ${hasRanges && ready && gaps(slots, sun).length
+        ${hasRanges && filler.length && gaps(slots, sun).length
           ? html`<button class="btn" @click=${() => this.setSlots(fillGaps(slots, sun, filler), slots[this.selected])}>${t('fillGaps')} (${actionLabel(filler[0], t)})</button>`
           : nothing}
       </div>
@@ -350,13 +347,20 @@ export class SchedulerPlannerEditor extends LitElement {
   private fieldInput(def: ActionDef, field: Field, action: Action, targets: string[], t: Translate) {
     const info = resolveField(field, this.hass, targets[0]);
     const raw = action.service_data?.[field.key];
-    const label = t(`a_${def.label}` as Key);
-    const apply = (v: unknown) =>
-      this.patchSlot({ actions: buildActions(targets, def.service, v === undefined ? {} : { [field.key]: v }) });
+    const label = t((field === def.extra ? 'a_set_hvac_mode' : `a_${def.label}`) as Key);
+    const apply = (v: unknown) => {
+      // L'autre réglage de la même action est conservé.
+      const data = { ...action.service_data };
+      if (v === undefined) delete data[field.key];
+      else data[field.key] = v;
+      this.patchSlot({ actions: buildActions(targets, def.service, data) });
+    };
     if (field.type === 'select') {
       const options = [...new Set([...info.options, ...(raw === undefined ? [] : [String(raw)])])];
-      return html`<select aria-label=${label} @change=${(e: Event) => apply(value(e))}>
-        ${options.map((o) => html`<option value=${o} ?selected=${o === raw}>${o}</option>`)}
+      if (field.optional && !options.length) return nothing;
+      return html`<select aria-label=${label} @change=${(e: Event) => apply(value(e) || undefined)}>
+        ${field.optional ? html`<option value="" ?selected=${raw === undefined}>${label} : ${t('keep')}</option>` : nothing}
+        ${options.map((o) => html`<option value=${o} ?selected=${o === raw}>${valueLabel(o, t)}</option>`)}
       </select>`;
     }
     return html`<input type="number" class="num" aria-label=${label}
@@ -402,6 +406,7 @@ export class SchedulerPlannerEditor extends LitElement {
             ${defs.map((d) => html`<option value=${d.service} ?selected=${d.service === current?.service}>${t(`a_${d.label}` as Key)}</option>`)}
           </select>
           ${current?.field && common ? this.fieldInput(current, current.field, common, targets, t) : nothing}
+          ${current?.extra && common ? this.fieldInput(current, current.extra, common, targets, t) : nothing}
         </div>
         ${current ? nothing : html`<ul class="raw small muted">${slot.actions.map((a) =>
           html`<li>${a.entity_id ? friendly(this.hass, a.entity_id) : ''} · ${a.service} ${a.service_data ? JSON.stringify(a.service_data) : ''}</li>`)}</ul>`}

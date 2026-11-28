@@ -1,11 +1,12 @@
 import {
   mdiAirHumidifier, mdiAirFilter, mdiCalendarClock, mdiFan, mdiFlash, mdiLightbulb, mdiPalette, mdiPlay,
-  mdiPowerPlug, mdiRobotVacuum, mdiSpeaker, mdiThermostat, mdiToggleSwitch, mdiValve, mdiWaterBoiler, mdiWindowShutter,
+  mdiPowerPlug, mdiRobotVacuum, mdiSpeaker, mdiThermostat, mdiToggleSwitch, mdiTune, mdiValve, mdiWaterBoiler, mdiWindowShutter,
 } from '@mdi/js';
 import { svg } from 'lit';
 import type { Action, Hass, Schedule, Slot } from './types';
 import type { Key, Translate } from './i18n';
 import { displayValue, domainOf, findDef, targetsOf } from './model/actions';
+import { KNOWN_VALUES, Tone, toneOf } from './model/modes';
 import type { SunTimes } from './model/time';
 
 export const icon = (path: string) => svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${path} fill="currentColor"/></svg>`;
@@ -26,6 +27,7 @@ const DOMAINS: Record<string, [path: string, color: string]> = {
   humidifier: [mdiAirHumidifier, '#17a2a8'],
   input_number: [mdiAirFilter, '#6b7c93'],
   input_select: [mdiFlash, '#6b7c93'],
+  select: [mdiTune, '#6b7c93'],
 };
 
 export function domainStyle(domain: string) {
@@ -52,6 +54,33 @@ export function roomOf(hass: Hass, entityId: string): string | null {
   return areaId ? (hass.areas?.[areaId]?.name ?? null) : null;
 }
 
+/** Nom traduit d'un mode standard ; les autres valeurs sont affichées telles quelles. */
+export function valueLabel(raw: unknown, t: Translate): string {
+  const text = String(raw);
+  return Object.hasOwn(KNOWN_VALUES, text) ? t(KNOWN_VALUES[text as keyof typeof KNOWN_VALUES]) : text;
+}
+
+const TONE_COLORS: Record<Tone, string> = {
+  off: '#8a94a3', eco: '#5cb878', comfort: '#ee7b2d', comfort_low: '#efb02e',
+  heat: '#ee7b2d', cool: '#4f9ee8', frost: '#4f9ee8', air: '#2fb5ba',
+};
+
+const toneOfAction = (action: Action | undefined) => {
+  const data = action?.service_data;
+  return toneOf(data?.hvac_mode ?? data?.preset_mode ?? data?.option);
+};
+
+/** Couleur propre au mode réglé par la plage, sinon null (couleur du type d'appareil). */
+export function toneColor(slot: Slot | undefined): string | null {
+  const tone = toneOfAction(slot?.actions[0]);
+  return tone && TONE_COLORS[tone];
+}
+
+export const toneStyle = (slot: Slot) => {
+  const color = toneColor(slot);
+  return color ? `--c:${color}` : '';
+};
+
 /** Texte court : "20°", "Allumer", "50 %"… */
 export function actionLabel(action: Action | undefined, t: Translate): string {
   if (!action) return '';
@@ -59,11 +88,16 @@ export function actionLabel(action: Action | undefined, t: Translate): string {
   if (!def) return action.service.split('.')[1]?.replace(/_/g, ' ') ?? action.service;
   const raw = def.field ? action.service_data?.[def.field.key] : undefined;
   if (def.field && raw !== undefined) {
-    if (def.field.type === 'select') return String(raw);
+    if (def.field.type === 'select') return valueLabel(raw, t);
     const unit = def.field.unit ?? '';
-    return `${displayValue(def.field, raw)}${unit === '%' ? ' %' : unit}`;
+    const text = `${displayValue(def.field, raw)}${unit === '%' ? ' %' : unit}`;
+    const mode = def.extra && action.service_data?.[def.extra.key];
+    if (mode === undefined) return text;
+    // À l'arrêt, la température envoyée n'a pas d'intérêt à l'écran.
+    return toneOf(mode) === 'off' ? valueLabel(mode, t) : `${text} · ${valueLabel(mode, t)}`;
   }
-  return t(`a_${def.label}` as Key);
+  const extra = def.extra && action.service_data?.[def.extra.key];
+  return extra === undefined ? t(`a_${def.label}` as Key) : valueLabel(extra, t);
 }
 
 const PASSIVE = /\.(turn_off|close_cover|close_valve|return_to_base)$/;
@@ -76,11 +110,13 @@ const level = (slot: Slot): number | null => {
 
 /** Plage « au repos » (affichée atténuée) : arrêt, fermeture, ou plus petite valeur réglée du planning. */
 export function isPassive(slot: Slot, all: Slot[]): boolean {
-  if (PASSIVE.test(slot.actions[0]?.service ?? '')) return true;
+  if (PASSIVE.test(slot.actions[0]?.service ?? '') || toneOfAction(slot.actions[0]) === 'off') return true;
   const own = level(slot);
   if (own === null) return false;
+  // Les valeurs ne se comparent qu'à action et mode identiques (chauffer à 19° n'est pas « moins » que refroidir à 24°).
+  const mode = slot.actions[0].service_data?.hvac_mode;
   const levels = all
-    .filter((s) => s.actions[0]?.service === slot.actions[0].service)
+    .filter((s) => s.actions[0]?.service === slot.actions[0].service && s.actions[0].service_data?.hvac_mode === mode)
     .map(level)
     .filter((v): v is number => v !== null);
   return own === Math.min(...levels) && own < Math.max(...levels);

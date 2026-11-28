@@ -2,6 +2,19 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-11-28
+
+### Added
+
+- `select` entities (for example pilot-wire radiators) can be scheduled.
+- Temperature and HVAC mode can be set together on a thermostat or heat pump.
+- Slots are coloured by mode (off, eco, comfort, heating, cooling, fan), and standard modes are translated.
+
+### Fixed
+
+- "Fill gaps" now uses a real resting action: it could send an empty preset, or turn a water heater on.
+- An unsupported device no longer shows "Pick a device first".
+
 ## [0.2.0] - 2026-11-28
 
 ### Changed
@@ -15,6 +28,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - The card is added to the dashboard resources automatically.
 - Setup from *Devices & services*, integration icon, and tests against a real Home Assistant core.
 
+[0.3.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.3.0
 [0.2.0]: https://github.com/aubierr/ha-scheduler-dashboard/releases/tag/v0.2.0
 
 ## [0.1.0] - 2026-11-28

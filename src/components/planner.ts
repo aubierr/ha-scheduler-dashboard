@@ -8,7 +8,7 @@ import { SunTimes, clock } from '../model/time';
 import { base } from '../styles';
 import type { Hass, Schedule } from '../types';
 import {
-  actionLabel, domainLabel, domainStyle, friendly, icon, roomOf, scheduleDomain, scheduleName, sunTimes, zonedMinutes, zonedNow,
+  actionLabel, domainLabel, domainStyle, friendly, icon, roomOf, scheduleDomain, scheduleName, sunTimes, toneColor, zonedMinutes, zonedNow,
 } from '../view';
 import { dayBar } from './day-bar';
 import './editor';
@@ -205,7 +205,7 @@ export class SchedulerPlanner extends LitElement {
         <span></span>
       </label>
       <div class="wide" title=${devices}>
-        ${dayBar(schedule.timeslots, sun, runsOn(schedule, today) ? today.getHours() * 60 + today.getMinutes() : null, color, t)}
+        ${dayBar(schedule.timeslots, sun, runsOn(schedule, today) ? today.getHours() * 60 + today.getMinutes() : null, color, t, item.enabled)}
         <div class="chips">
           <span class="chip">${this.dayLabel(schedule.weekdays, t, language)}</span>
           ${item.rooms.map((r) => html`<span class="chip">${r}</span>`)}
@@ -254,7 +254,7 @@ export class SchedulerPlanner extends LitElement {
                 ${upcoming.slice(0, 8).map((i) => {
                   const slot = i.nextSlot === null ? undefined : i.schedule.timeslots[i.nextSlot];
                   const { color } = domainStyle(i.domain);
-                  return html`<li style="--c:${color}">
+                  return html`<li style="--c:${toneColor(slot) ?? color}">
                     <button @click=${() => this.open(i.schedule)}>
                       <time>${this.when(i.next!, language)}</time>
                       <span>${i.name}<small class="muted">${actionLabel(slot?.actions[0], t)}</small></span>

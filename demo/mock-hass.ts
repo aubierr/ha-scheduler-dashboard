@@ -35,6 +35,24 @@ const schedules: Schedule[] = [
   make('boiler', 'Chauffe-eau nuit', {
     timeslots: [slot('02:00:00', '05:30:00', 'switch.turn_on', 'switch.water_heater'), slot('05:30:00', '00:00:00', 'switch.turn_off', 'switch.water_heater')],
   }),
+  make('towel', 'Radiateur salle de bain', {
+    tags: ['chauffage'],
+    timeslots: [
+      slot('00:00:00', '06:00:00', 'select.select_option', 'select.bathroom_radiator', { option: 'eco' }),
+      slot('06:00:00', '08:00:00', 'select.select_option', 'select.bathroom_radiator', { option: 'comfort' }),
+      slot('08:00:00', '18:00:00', 'select.select_option', 'select.bathroom_radiator', { option: 'off' }),
+      slot('18:00:00', '22:00:00', 'select.select_option', 'select.bathroom_radiator', { option: 'comfort_-2' }),
+      slot('22:00:00', '00:00:00', 'select.select_option', 'select.bathroom_radiator', { option: 'eco' }),
+    ],
+  }),
+  make('heatpump', 'Pompe à chaleur étage', {
+    tags: ['chauffage'],
+    timeslots: [
+      slot('05:00:00', '09:00:00', 'climate.set_temperature', 'climate.upstairs', { hvac_mode: 'heat', temperature: 19 }),
+      slot('09:00:00', '16:00:00', 'climate.set_hvac_mode', 'climate.upstairs', { hvac_mode: 'off' }),
+      slot('16:00:00', '23:00:00', 'climate.set_temperature', 'climate.upstairs', { hvac_mode: 'heat', temperature: 20.5 }),
+    ],
+  }),
   make('holiday', 'Absence vacances', {
     enabled: false, weekdays: ['sat', 'sun'], tags: ['vacances'],
     timeslots: [slot('19:00:00', '23:00:00', 'light.turn_on', 'light.living_room', { brightness: 128 })],
@@ -54,6 +72,8 @@ const at = (hours: number, minutes: number) => {
 const devices: HassEntity[] = [
   entity('sun.sun', 'Soleil', { next_rising: at(7, 52), next_setting: at(17, 8) }),
   entity('climate.living_room', 'Thermostat salon', { min_temp: 7, max_temp: 30, target_temp_step: 0.5, preset_modes: ['comfort', 'eco', 'away'], hvac_modes: ['off', 'heat'] }),
+  entity('select.bathroom_radiator', 'Fil pilote salle de bain', { options: ['off', 'frost_protection', 'eco', 'comfort_-2', 'comfort_-1', 'comfort'] }, 'eco'),
+  entity('climate.upstairs', 'PAC étage', { min_temp: 16, max_temp: 30, target_temp_step: 0.5, hvac_modes: ['off', 'heat', 'cool', 'fan_only'] }),
   entity('light.garden', 'Éclairage jardin'),
   entity('light.living_room', 'Lampe salon'),
   entity('light.kitchen', 'Plafonnier cuisine'),

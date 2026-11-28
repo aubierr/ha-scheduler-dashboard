@@ -1,4 +1,5 @@
 import type { Action, Hass, Slot } from '../types';
+import { toneOf } from './modes';
 
 export interface Field {
   key: string;
@@ -22,6 +23,8 @@ export interface ActionDef {
   service: string;
   label: string;
   field?: Field;
+  /** second réglage facultatif envoyé avec la même action */
+  extra?: Field;
 }
 
 const onOff = (domain: string): ActionDef[] => [
@@ -50,7 +53,10 @@ export const CATALOG: Record<string, ActionDef[]> = {
   humidifier: onOff('humidifier'),
   media_player: onOff('media_player'),
   climate: [
-    { service: 'climate.set_temperature', label: 'set_temperature', field: temperature },
+    {
+      service: 'climate.set_temperature', label: 'set_temperature', field: temperature,
+      extra: { ...select('hvac_mode', 'hvac_modes'), optional: true },
+    },
     { service: 'climate.set_preset_mode', label: 'set_preset_mode', field: select('preset_mode', 'preset_modes') },
     { service: 'climate.set_hvac_mode', label: 'set_hvac_mode', field: select('hvac_mode', 'hvac_modes') },
     { service: 'climate.turn_off', label: 'turn_off' },
@@ -81,6 +87,7 @@ export const CATALOG: Record<string, ActionDef[]> = {
     { service: 'input_number.set_value', label: 'set_value', field: { key: 'value', type: 'number', minAttr: 'min', maxAttr: 'max', stepAttr: 'step', initial: 0 } },
   ],
   input_select: [{ service: 'input_select.select_option', label: 'select_option', field: select('option', 'options') }],
+  select: [{ service: 'select.select_option', label: 'select_option', field: select('option', 'options') }],
 };
 
 export const domainOf = (entityId: string) => entityId.split('.')[0];
@@ -89,7 +96,7 @@ export function findDef(action: Action): ActionDef | null {
   const def = CATALOG[domainOf(action.service)]?.find((d) => d.service === action.service);
   if (!def) return null;
   const keys = Object.keys(action.service_data ?? {});
-  return keys.every((k) => k === def.field?.key) ? def : null;
+  return keys.every((k) => k === def.field?.key || k === def.extra?.key) ? def : null;
 }
 
 export function targetsOf(slots: Slot[]): string[] {
@@ -137,6 +144,35 @@ export function defaultData(def: ActionDef, hass: Hass, entityId: string): Recor
   const info = resolveField(field, hass, entityId);
   if (field.type === 'select') return { [field.key]: info.options[0] ?? '' };
   return { [field.key]: Math.min(info.max ?? Infinity, Math.max(info.min ?? -Infinity, field.initial ?? 0)) };
+}
+
+const STOP = /\.(turn_off|close_cover|close_valve|return_to_base)$/;
+
+/**
+ * Action « au repos » pour remplir les vides : un mode ou une option d'arrêt, sinon une action d'arrêt,
+ * sinon éco. À défaut, la deuxième action du catalogue (ou la première) avec son réglage habituel.
+ */
+export function restAction(targets: string[], hass: Hass): Action[] {
+  const [first] = targets;
+  const defs = first ? (CATALOG[domainOf(first)] ?? []) : [];
+  if (!defs.length) return [];
+  const withOption = (tone: string) => {
+    // Le mode CVC avant le préréglage : lui seul coupe vraiment un thermostat.
+    for (const def of [...defs].reverse()) {
+      if (def.field?.type !== 'select') continue;
+      const option = resolveField(def.field, hass, first).options.find((o) => toneOf(o) === tone);
+      if (option !== undefined) return buildActions(targets, def.service, { [def.field.key]: option });
+    }
+    return null;
+  };
+  const off = withOption('off');
+  if (off) return off;
+  const stop = defs.find((d) => STOP.test(d.service));
+  if (stop) return buildActions(targets, stop.service);
+  const eco = withOption('eco');
+  if (eco) return eco;
+  const usable = [defs[1], defs[0]].find((d) => d && !Object.values(defaultData(d, hass, first)).includes(''))!;
+  return usable ? buildActions(targets, usable.service, defaultData(usable, hass, first)) : [];
 }
 
 export const displayValue = (field: Field, raw: unknown) =>

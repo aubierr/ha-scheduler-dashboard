@@ -28,7 +28,9 @@ export const fr = {
   err_noSlot: 'Ajoute au moins un horaire.', err_noDay: 'Choisis au moins un jour.', err_noAction: 'Chaque plage doit avoir une action.',
   err_badRange: 'Une plage se termine avant de commencer.', err_overlap: 'Deux plages se chevauchent.', err_badDates: 'La date de fin précède la date de début.', err_badCondition: 'Complète les conditions.',
   a_turn_on: 'Allumer', a_turn_off: 'Éteindre', a_set_temperature: 'Température', a_set_preset_mode: 'Préréglage', a_set_hvac_mode: 'Mode', a_open: 'Ouvrir', a_close: 'Fermer', a_set_position: 'Position', a_start: 'Démarrer', a_return_to_base: 'Retour à la base', a_run: 'Lancer', a_activate: 'Activer', a_set_value: 'Valeur', a_select_option: 'Choisir',
-  d_light: 'Lumières', d_climate: 'Chauffage / clim', d_cover: 'Volets', d_switch: 'Prises et interrupteurs', d_fan: 'Ventilateurs', d_water_heater: 'Chauffe-eau', d_script: 'Scripts', d_scene: 'Scènes', d_input_boolean: 'Interrupteurs virtuels', d_media_player: 'Multimédia', d_vacuum: 'Aspirateurs', d_valve: 'Vannes', d_humidifier: 'Humidificateurs', d_input_number: 'Nombres', d_input_select: 'Listes', d_other: 'Autres',
+  d_light: 'Lumières', d_climate: 'Chauffage / clim', d_cover: 'Volets', d_switch: 'Prises et interrupteurs', d_fan: 'Ventilateurs', d_water_heater: 'Chauffe-eau', d_script: 'Scripts', d_scene: 'Scènes', d_input_boolean: 'Interrupteurs virtuels', d_media_player: 'Multimédia', d_vacuum: 'Aspirateurs', d_valve: 'Vannes', d_humidifier: 'Humidificateurs', d_input_number: 'Nombres', d_input_select: 'Listes', d_select: 'Sélecteurs', d_other: 'Autres',
+  unsupported: 'Les actions de cet appareil ne sont pas encore prises en charge : les plages existantes sont conservées.',
+  m_off: 'Arrêt', m_heat: 'Chauffage', m_cool: 'Froid', m_heat_cool: 'Chaud / froid', m_auto: 'Auto', m_dry: 'Déshumidification', m_fan_only: 'Ventilation', m_comfort: 'Confort', m_comfort_1: 'Confort −1', m_comfort_2: 'Confort −2', m_eco: 'Éco', m_frost: 'Hors gel', m_away: 'Absent',
 };
 
 export type Key = keyof typeof fr;

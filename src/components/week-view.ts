@@ -5,7 +5,7 @@ import { ranges } from '../model/schedule';
 import { SunTimes, clock, isoDate, parseTime } from '../model/time';
 import { planWeek, weekDates } from '../model/week';
 import type { Schedule, Slot } from '../types';
-import { actionLabel, domainStyle, icon, isPassive } from '../view';
+import { actionLabel, domainStyle, icon, isPassive, toneStyle } from '../view';
 import { percent } from './day-bar';
 
 export interface WeekItem {
@@ -49,12 +49,13 @@ function lane(item: WeekItem, o: WeekOptions) {
         const title = `${item.name} · ${approx}${clock(r.start)}${r.stop === null ? '' : ` – ${clock(r.stop)}`} · ${label}`;
         const classes = isPassive(slot, slots) ? 'passive' : '';
         const open = () => o.onOpen(item.schedule, r.index);
+        const tone = item.enabled ? toneStyle(slot) : '';
         if (r.stop === null)
           // Le libellé d'un point tardif passe à gauche pour rester dans la frise.
-          return html`<button class="mark ${classes} ${r.start > 1200 ? 'flip' : ''}" style="left:${percent(r.start)}" title=${title} aria-label=${title} @click=${open}>
+          return html`<button class="mark ${classes} ${r.start > 1200 ? 'flip' : ''}" style="left:${percent(r.start)};${tone}" title=${title} aria-label=${title} @click=${open}>
             <span>${clock(r.start)} ${label}</span>
           </button>`;
-        return html`<button class="block ${classes}" style="left:${percent(r.start)};width:${percent(Math.max(0, r.stop - r.start))}"
+        return html`<button class="block ${classes}" style="left:${percent(r.start)};width:${percent(Math.max(0, r.stop - r.start))};${tone}"
           title=${title} aria-label=${title} @click=${open}><span>${label}</span></button>`;
       })}
     </div>

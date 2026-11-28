@@ -87,7 +87,7 @@ describe('enregistrement', () => {
 
 describe('actions', () => {
   it('conserve comme personnalisée une action que le menu ne sait pas représenter', () => {
-    expect(findDef({ service: 'climate.set_temperature', service_data: { temperature: 20, hvac_mode: 'heat' } })).toBeNull();
+    expect(findDef({ service: 'climate.set_temperature', service_data: { temperature: 20, fan_mode: 'high' } })).toBeNull();
     const mixed: Slot = { start: '08:00:00', actions: [...buildActions(['light.a'], 'light.turn_on'), ...buildActions(['light.b'], 'light.turn_off')] };
     expect(uniformAction(mixed, ['light.a', 'light.b'])).toBeNull();
   });
