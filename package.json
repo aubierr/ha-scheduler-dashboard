@@ -1,6 +1,6 @@
 {
   "name": "ha-scheduler-dashboard",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Home Assistant dashboard to manage the schedules of the Scheduler component",
   "license": "MIT",
   "author": "aubierr",
@@ -18,7 +18,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:demo": "vite build --config vite.demo.config.ts"
   },
   "dependencies": {
     "@mdi/js": "^7.4.47",

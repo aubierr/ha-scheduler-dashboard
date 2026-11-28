@@ -1,11 +1,12 @@
 import { setEnabled } from '../api';
 import type { Translate } from '../i18n';
 import { targetsOf } from '../model/actions';
-import { slotConditionsMet } from '../model/conditions';
-import { currentSlot, runsOn } from '../model/schedule';
+import { driftOf } from '../model/applied';
+import { blockingConditions, conditionValue, slotConditionsMet, usesAttribute } from '../model/conditions';
+import { currentSlot, ranges, runsOn } from '../model/schedule';
 import { SunTimes, clock } from '../model/time';
-import type { Hass, Schedule, Slot } from '../types';
-import { actionLabel, areaOf, scheduleDomain, scheduleName, zonedMinutes, zonedNow } from '../view';
+import type { Action, Condition, Hass, Schedule, Slot } from '../types';
+import { actionLabel, areaOf, friendly, scheduleDomain, scheduleName, valueLabel, zonedMinutes, zonedNow } from '../view';
 
 /** Un planning prêt à afficher. */
 export interface Item {
@@ -82,6 +83,106 @@ export function liveState(hass: Hass, item: Item, sun: SunTimes): Live {
   return slotConditionsMet(hass, slot) === false ? 'blocked' : 'running';
 }
 
+/** Ce qui mérite d'être signalé sur un planning en cours. */
+export interface Insight {
+  live: Live;
+  /** conditions qui bloquent la plage en cours */
+  blocking: Condition[];
+  /** appareil qui n'est pas dans l'état demandé par la plage en cours */
+  drift: { entity_id: string; actual: unknown } | null;
+  /** autres plannings en marche qui demandent autre chose aux mêmes appareils */
+  conflicts: Item[];
+}
+
+/** Laisse à l'appareil le temps de réagir après le début d'une plage. */
+const GRACE_MINUTES = 2;
+
+const actionKey = (action: Action) => `${action.service}|${JSON.stringify(action.service_data ?? {})}`;
+
+/**
+ * Analyse de tous les plannings ensemble : les conflits concernent des plannings
+ * qu'un filtre peut masquer.
+ */
+export function insights(hass: Hass, items: Item[], sun: SunTimes): Map<string, Insight> {
+  const now = zonedNow(hass);
+  const minute = now.getHours() * 60 + now.getMinutes();
+  const running = new Map<string, { item: Item; slot: Slot }>();
+  const out = new Map<string, Insight>();
+  for (const item of items) {
+    const live = liveState(hass, item, sun);
+    const slot = live ? runningSlot(hass, item, sun) : null;
+    if (live === 'running' && slot) running.set(item.schedule.schedule_id, { item, slot });
+    out.set(item.schedule.schedule_id, {
+      live,
+      blocking: live === 'blocked' && slot ? blockingConditions(hass, slot) : [],
+      drift: null,
+      conflicts: [],
+    });
+  }
+  const list = [...running.values()];
+  for (const { item, slot } of list) {
+    const insight = out.get(item.schedule.schedule_id)!;
+    insight.conflicts = list
+      .filter((other) => other.item !== item)
+      .filter((other) => slot.actions.some((a) => a.entity_id && other.slot.actions.some(
+        (b) => b.entity_id === a.entity_id && actionKey(a) !== actionKey(b))))
+      .map((other) => other.item);
+    // En cas de conflit, l'écart est attendu : le conflit suffit.
+    if (insight.conflicts.length) continue;
+    const start = ranges(item.schedule.timeslots, sun).find((r) => item.schedule.timeslots[r.index] === slot)?.start;
+    if (start !== undefined && minute - start < GRACE_MINUTES) continue;
+    insight.drift = slot.actions.map((a) => driftOf(hass, a)).find((d) => d) ?? null;
+  }
+  return out;
+}
+
+/** Marque à afficher : le conflit l'emporte sur l'écart, qui l'emporte sur l'état. */
+export type Mark = Live | 'drift' | 'conflict';
+
+export const markOf = (insight: Insight | undefined): Mark =>
+  insight?.conflicts.length ? 'conflict' : insight?.drift ? 'drift' : (insight?.live ?? null);
+
+/** Résumé en texte (info-bulle de la vue Semaine) : état, puis le détail. */
+export function insightNote(insight: Insight | undefined, item: Item, hass: Hass, t: Translate): string {
+  const mark = markOf(insight);
+  if (!insight || !mark) return '';
+  const head = { running: t('liveRunning'), blocked: t('liveBlocked'), drift: t('drift'), conflict: t('conflict') }[mark];
+  const detail = insight.conflicts.length
+    ? [`${t('conflictWith')} ${insight.conflicts.map((i) => i.name).join(', ')}`]
+    : insight.drift
+      ? [`${t('deviceIs')} ${driftText(hass, insight.drift, t, targetsOf(item.schedule.timeslots).length > 1)}`]
+      : insight.blocking.map((c) => conditionText(hass, c, t));
+  return [head, ...detail].join('\n');
+}
+
+/** Valeur telle que Home Assistant l'affiche (« Détecté », « 17,9 °C »), sinon brute. */
+function shownValue(hass: Hass, entityId: string, value: unknown, attribute?: string | null): string {
+  const state = hass.states[entityId];
+  try {
+    if (state && attribute && hass.formatEntityAttributeValue) return hass.formatEntityAttributeValue(state, attribute, value);
+    if (state && !attribute && hass.formatEntityState) return hass.formatEntityState(state, String(value));
+  } catch {
+    // formatage indisponible : valeur brute
+  }
+  return String(value);
+}
+
+/** « Activation ventilation : on (attendu : est off) » */
+export function conditionText(hass: Hass, condition: Condition, t: Translate): string {
+  const attribute = usesAttribute(condition) ? condition.attribute : null;
+  const name = friendly(hass, condition.entity_id) + (attribute ? ` (${attribute})` : '');
+  const actual = conditionValue(hass, condition);
+  const show = (v: unknown) => shownValue(hass, condition.entity_id, v, attribute);
+  return `${name} : ${actual === undefined ? '?' : show(actual)} (${t('expected')} ${t(condition.match_type)} ${show(condition.value)})`;
+}
+
+/** « Ventilation LV2 », ou « Mode PAC : Ventilation LV2 » si le planning pilote plusieurs appareils. */
+export function driftText(hass: Hass, drift: { entity_id: string; actual: unknown }, t: Translate, withName: boolean): string {
+  const raw = valueLabel(drift.actual, t);
+  const label = raw !== String(drift.actual) ? raw : shownValue(hass, drift.entity_id, drift.actual);
+  return withName ? `${friendly(hass, drift.entity_id)} : ${label}` : label;
+}
+
 /** Groupe d'affichage : la pièce des appareils, sinon le premier tag (souvent le nom de la pièce). */
 export const groupOf = (item: Item) => item.rooms[0] ?? item.schedule.tags[0] ?? '';
 
@@ -96,7 +197,10 @@ export function statusText(hass: Hass, item: Item, sun: SunTimes, t: Translate, 
   const upcoming = item.nextSlot === null ? undefined : item.schedule.timeslots[item.nextSlot];
   if (item.next && upcoming) {
     const verb = actionLabel(upcoming.actions[0], t);
-    parts.push(`${current ? `${t('then')} ` : ''}${verb} · ${when(hass, item.next, language)}`);
+    const at = when(hass, item.next, language);
+    // Même action ensuite : « Éco jusqu'à dim. 00:00 » plutôt que « Éco (en cours) · puis Éco ».
+    if (current && verb === actionLabel(current.actions[0], t)) return `${verb} ${t('until')} ${at}`;
+    parts.push(`${current ? `${t('then')} ` : ''}${verb} · ${at}`);
   }
   return parts.join(' · ') || t('nothing');
 }

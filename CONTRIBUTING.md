@@ -16,6 +16,7 @@ npm ci
 npm run dev    # demo with mock data
 npm test
 npm run build
+npm run build:demo   # static demo published on GitHub Pages
 ```
 
 | Folder | Content |
@@ -34,6 +35,17 @@ npm run build
   `custom_components/scheduler_dashboard/frontend/` with source changes.
 - When calling `scheduler.edit`, always send `start_date` and `end_date`: the component clears omitted dates.
   Never send a `null` name.
+
+## Releases
+
+1. Bump the version in `package.json`, `package-lock.json` and `custom_components/scheduler_dashboard/manifest.json`,
+   and add a section to `CHANGELOG.md`.
+2. Push to `main` and wait for **CI** and **Validate** (HACS and hassfest) to pass.
+3. Push a `vX.Y.Z` tag: the **Release** workflow checks the versions and publishes the release with
+   `scheduler_dashboard.zip`. A tag with a suffix (`v1.0.0-beta.1`) becomes a pre-release.
+
+The live demo is redeployed from `main` by the **Demo** workflow. Inclusion in the default Marketplace
+repositories is described in [docs/marketplace.md](docs/marketplace.md).
 
 ## Adding or fixing a language
 

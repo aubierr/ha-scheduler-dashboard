@@ -8,10 +8,12 @@ Ein vollständiges Home-Assistant-Dashboard zur Verwaltung der Zeitpläne der
 [![Im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
 [![Integration hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
-> [!WARNING]
-> **Frühe Version.** Sie wurde bisher nur mit Testdaten geprüft, noch nicht auf einer echten Home-Assistant-Instanz.
-> Sichere deine Konfiguration und probiere sie an einem entbehrlichen Zeitplan aus.
-> Rückmeldungen sind in den [Issues](https://github.com/aubierr/ha-scheduler-dashboard/issues) willkommen.
+> [!TIP]
+> **[Live-Demo ausprobieren](https://aubierr.github.io/ha-scheduler-dashboard/?lang=de)**: Dashboard und Karten mit Testdaten direkt im Browser
+> ([Karten](https://aubierr.github.io/ha-scheduler-dashboard/?card&lang=de)). Änderungen gehen beim Neuladen verloren.
+
+> [!NOTE]
+> **Junges Projekt.** Sichere vorher deine Konfiguration und melde Probleme in den [Issues](https://github.com/aubierr/ha-scheduler-dashboard/issues).
 
 ![Wochenansicht](docs/screenshots/week.png)
 
@@ -21,6 +23,7 @@ Ein vollständiges Home-Assistant-Dashboard zur Verwaltung der Zeitpläne der
 
 - **Heute:** heute geplante Zeitpläne und die nächsten Ausführungen.
 - **Woche:** alle Zeitpläne gemeinsam, Tag für Tag, mit Wochennavigation und Filtern. Ein Klick auf ein Zeitfenster öffnet den Editor.
+- **Live-Status:** jeder Zeitplan zeigt, ob er **Aktiv** ist, von seinen Bedingungen blockiert wird (und von welcher), eine **Abweichung** zum Gerät hat oder im **Konflikt** mit einem anderen Zeitplan für dasselbe Gerät steht.
 - **Alle Zeitpläne:** Suche, Filter nach Raum, Typ und Tag, Sortierung, Aktivieren und Deaktivieren.
 - **Editor:** ziehbare 24-Stunden-Leiste, feste oder sonnenabhängige Zeiten, Wochentage, Bedingungen,
   Zeitraum, Tags, Duplizieren, sofort ausführen und Löschen.

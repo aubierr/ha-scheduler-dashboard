@@ -8,10 +8,12 @@ Un panel completo de Home Assistant para gestionar las programaciones del
 [![Abrir en el Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
 [![Añadir la integración](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
-> [!WARNING]
-> **Versión inicial.** Solo se ha probado con datos ficticios, todavía no en una instalación real de Home Assistant.
-> Haz una copia de seguridad y pruébalo con una programación que puedas perder.
-> Los comentarios son bienvenidos en las [incidencias](https://github.com/aubierr/ha-scheduler-dashboard/issues).
+> [!TIP]
+> **[Probar la demo en línea](https://aubierr.github.io/ha-scheduler-dashboard/?lang=es)**: el panel y las tarjetas con datos ficticios, directamente en tu
+> navegador ([tarjetas](https://aubierr.github.io/ha-scheduler-dashboard/?card&lang=es)). Los cambios se pierden al recargar.
+
+> [!NOTE]
+> **Proyecto joven.** Haz una copia de seguridad antes de probarlo y comunica los problemas en las [incidencias](https://github.com/aubierr/ha-scheduler-dashboard/issues).
 
 ![Vista semanal](docs/screenshots/week.png)
 
@@ -21,6 +23,7 @@ Un panel completo de Home Assistant para gestionar las programaciones del
 
 - **Hoy:** programaciones previstas hoy y próximas ejecuciones.
 - **Semana:** todas las programaciones juntas, día a día, con navegación y filtros. Un clic en una franja abre el editor.
+- **Estado en directo:** cada programación indica si está **Activa**, bloqueada por sus condiciones (y cuál), en **Desajuste** con el dispositivo o en **Conflicto** con otra programación que controla el mismo dispositivo.
 - **Todas las programaciones:** búsqueda, filtros por estancia, tipo y etiqueta, orden, activación.
 - **Editor:** línea de 24 h arrastrable, horas fijas o según el sol, días, condiciones, periodo,
   etiquetas, duplicar, ejecutar ahora y eliminar.

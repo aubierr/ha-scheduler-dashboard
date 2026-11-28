@@ -64,6 +64,9 @@ export interface Hass {
   entities?: Record<string, { area_id?: string | null; device_id?: string | null }>;
   devices?: Record<string, { area_id?: string | null }>;
   areas?: Record<string, { name: string }>;
+  /** formatage traduit de Home Assistant (2023.9 et plus) */
+  formatEntityState?(state: HassEntity, value?: string): string;
+  formatEntityAttributeValue?(state: HassEntity, attribute: string, value?: unknown): string;
   callWS<T>(msg: Record<string, unknown>): Promise<T>;
   callService(domain: string, service: string, data?: Record<string, unknown>): Promise<unknown>;
   connection: {

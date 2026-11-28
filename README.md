@@ -3,6 +3,8 @@
 **English** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
+[![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
+[![Demo](https://img.shields.io/badge/demo-live-41BDF5.svg)](https://aubierr.github.io/ha-scheduler-dashboard/)
 [![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -12,10 +14,12 @@ A full Home Assistant dashboard to manage the schedules of the
 [![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
 [![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
-> [!WARNING]
-> **Early version.** It has only been tested with mock data, not yet on a real Home Assistant instance.
-> Back up your configuration and try it on a schedule you can afford to lose.
-> Feedback is welcome in the [issues](https://github.com/aubierr/ha-scheduler-dashboard/issues).
+> [!TIP]
+> **[Try the live demo](https://aubierr.github.io/ha-scheduler-dashboard/)**: the dashboard and the cards with fake data, right in your browser
+> ([cards](https://aubierr.github.io/ha-scheduler-dashboard/?card), [English](https://aubierr.github.io/ha-scheduler-dashboard/?lang=en)). Changes are lost when you reload.
+
+> [!NOTE]
+> **Young project.** Back up your configuration before trying it, and report problems in the [issues](https://github.com/aubierr/ha-scheduler-dashboard/issues).
 
 ![Week view](docs/screenshots/week.png)
 
@@ -25,6 +29,7 @@ A full Home Assistant dashboard to manage the schedules of the
 
 - **Today:** schedules planned today and upcoming triggers.
 - **Week:** every schedule together, day by day, with week navigation and filters. Click a slot to edit it.
+- **Live status:** each schedule shows whether it is **Active**, blocked by its conditions (and which one), in **Mismatch** with the device, or in **Conflict** with another schedule driving the same device.
 - **All schedules:** search, filter by room, type and tag, sort, enable or disable.
 - **Editor:** draggable 24-hour timeline, fixed or sun-relative times, weekdays, conditions, date range,
   tags, duplicate, run now and delete.

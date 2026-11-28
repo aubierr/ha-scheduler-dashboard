@@ -34,6 +34,8 @@ export const editorStyles = css`
   .target { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px 5px 10px; margin-bottom: 8px; border-radius: 99px; background: color-mix(in srgb, var(--c) 16%, transparent); }
   .target > svg { color: var(--c); }
   .target button { display: grid; place-items: center; padding: 2px; border-radius: 50%; }
+  .shared { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 8px; color: #c0392b; }
+  .shared svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
   .results { list-style: none; margin: 6px 0 0; padding: 4px; max-height: 190px; overflow-y: auto; border: 1px solid var(--sp-line); border-radius: 12px; }
   .results button { display: flex; gap: 10px; align-items: center; width: 100%; padding: 7px 8px; text-align: left; border-radius: 8px; }
   .results button:hover { background: var(--sp-soft); }

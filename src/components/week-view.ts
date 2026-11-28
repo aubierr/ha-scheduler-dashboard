@@ -6,7 +6,7 @@ import { SunTimes, clock, isoDate, parseTime } from '../model/time';
 import { planWeek, weekDates } from '../model/week';
 import type { Schedule, Slot } from '../types';
 import { actionLabel, domainStyle, icon, isPassive, toneStyle } from '../view';
-import type { Live } from './items';
+import type { Mark } from './items';
 import { percent } from './day-bar';
 
 export interface WeekItem {
@@ -16,7 +16,9 @@ export interface WeekItem {
   enabled: boolean;
   /** pièce ou tag, pour regrouper les lignes */
   group?: string;
-  live?: Live;
+  /** état du planning maintenant, et son explication au survol */
+  live?: Mark;
+  note?: string;
 }
 
 export interface WeekOptions {
@@ -42,8 +44,8 @@ function lane(item: WeekItem, o: WeekOptions, isToday = false) {
   const { path, color } = domainStyle(item.domain);
   const slots = item.schedule.timeslots;
   const live = isToday ? item.live : null;
-  return html`<div class="lane ${item.enabled ? '' : 'off'} ${live ?? ''}" title=${live === 'blocked' ? o.t('liveBlocked') : ''} style="--c:${item.enabled ? color : '#8a94a3'}">
-    <button class="lane-name" title=${item.enabled ? item.name : `${item.name} (${o.t('disabled')})`} @click=${() => o.onOpen(item.schedule)}>
+  return html`<div class="lane ${item.enabled ? '' : 'off'} ${live ?? ''}" title=${live && item.note ? item.note : ''} style="--c:${item.enabled ? color : '#8a94a3'}">
+    <button class="lane-name" title=${item.enabled ? [item.name, live ? item.note : ''].filter(Boolean).join('\n') : `${item.name} (${o.t('disabled')})`} @click=${() => o.onOpen(item.schedule)}>
       ${icon(path)}<span>${item.name}</span>
     </button>
     <div class="lane-track">
@@ -156,6 +158,8 @@ export const weekStyles = css`
   .lane-group:first-child { margin-top: 0; }
   .lane.running .lane-name { box-shadow: inset 3px 0 0 #3fb25a; }
   .lane.blocked .lane-name { box-shadow: inset 3px 0 0 #e0a100; }
+  .lane.drift .lane-name { box-shadow: inset 3px 0 0 #4f9ee8; }
+  .lane.conflict .lane-name { box-shadow: inset 3px 0 0 #e74c3c; }
   .lane-name:hover { background: var(--sp-soft); }
   .lane-name svg { width: 16px; height: 16px; color: var(--c); }
   .lane-name span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

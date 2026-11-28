@@ -5,7 +5,7 @@ export const nl: Record<Key, string> = {
   menu: 'Menu',
   search: 'Zoeken', room: 'Ruimte', type: 'Type', tag: 'Label', anyRoom: 'Alle ruimtes', anyType: 'Alle types', anyTag: 'Alle labels',
   sort: 'Sorteren', sortNext: 'Volgende uitvoering', sortName: 'Naam',
-  statEnabled: 'ingeschakeld', statRunning: 'nu actief', statNext: 'volgende uitvoering',
+  statEnabled: 'ingeschakeld', statRunning: "nu actief", statNext: 'volgende uitvoering',
   upcoming: 'Binnenkort', runningToday: 'Vandaag gepland',
   empty: 'Nog geen schema.', emptyFiltered: 'Geen passend schema.', emptyToday: 'Vandaag niets gepland.',
   loading: 'Laden…', loadError: 'Kan de schema’s niet lezen. Is de Scheduler-component geïnstalleerd?', retry: 'Opnieuw proberen',
@@ -35,5 +35,6 @@ export const nl: Record<Key, string> = {
   openPanel: 'Schema’s openen', cardTitle: 'Titel', cardTitleHelp: 'Standaard: naam van de ruimte, anders „Schema’s”', hideDisabled: 'Uitgeschakelde schema’s verbergen',
   outdated: 'Er is een nieuwe versie geïnstalleerd: herlaad de pagina om die te gebruiken.', reload: 'Herladen', defaultView: 'Weergave bij openen', fullHelp: 'De kaart gebruikt de volle breedte. Kies een weergave van het type Paneel om de pagina te vullen.',
   back: 'Terug', selectedSlot: 'Geselecteerd tijdvak', noSlotYet: 'Voeg een tijdvak toe op de tijdlijn.', state: 'Status', noRoom: 'Zonder ruimte',
-  liveRunning: 'Actief', liveBlocked: 'Voorwaarden niet vervuld', runningHelp: 'Er loopt een tijdvak en de voorwaarden zijn vervuld.', blockedHelp: 'Er loopt een tijdvak maar de voorwaarden zijn niet vervuld: de actie wordt niet uitgevoerd.', currently: 'nu', condMet: 'vervuld', condUnmet: 'niet vervuld', dayFull: 'De dag is vol: splits of verkort een tijdvak om er een toe te voegen.',
+  liveRunning: "Actief", liveBlocked: 'Voorwaarden niet vervuld', runningHelp: 'Er loopt een tijdvak en de voorwaarden zijn vervuld.', blockedHelp: 'Er loopt een tijdvak maar de voorwaarden zijn niet vervuld: de actie wordt niet uitgevoerd.', currently: 'nu', condMet: 'vervuld', condUnmet: 'niet vervuld', dayFull: 'De dag is vol: splits of verkort een tijdvak om er een toe te voegen.',
+  expected: "verwacht:", until: "tot", conflict: "Conflict", conflictWith: "Ook aangestuurd door", conflictHelp: "Een ander actief schema vraagt iets anders van hetzelfde apparaat: het laatst gestarte wint.", drift: "Afwijking", deviceIs: "Nu:", driftHelp: "Het apparaat staat niet in de toestand die het lopende tijdvak vraagt (handmatige wijziging, onbereikbaar apparaat of andere automatisering).",
 };

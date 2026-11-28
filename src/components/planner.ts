@@ -13,7 +13,7 @@ import {
 } from '../view';
 import './editor';
 import { scheduleTable, tableStyles } from './table';
-import { Item, buildItems, groupOf, liveState, toggleItem, when } from './items';
+import { Insight, Item, buildItems, groupOf, insightNote, insights, markOf, toggleItem, when } from './items';
 import { liveStyles } from './live';
 import { ScheduleSource } from './source';
 import { isOutdated } from '../version';
@@ -56,6 +56,8 @@ export class SchedulerPlanner extends ScheduleSource {
   declare showDisabled: boolean;
   private editingSlot = 0;
   declare error: string;
+  /** analyse recalculée à chaque rendu, sur tous les plannings */
+  private found = new Map<string, Insight>();
 
   constructor() {
     super();
@@ -108,7 +110,7 @@ export class SchedulerPlanner extends ScheduleSource {
 
   private table(items: Item[], sun: SunTimes, t: Translate, language: string, compare: (a: Item, b: Item) => number) {
     return scheduleTable({
-      hass: this.hass!, items, sun, t, language, compare,
+      hass: this.hass!, items, insights: this.found, sun, t, language, compare,
       onOpen: (schedule) => this.open(schedule),
       onToggle: (item, event) => this.toggle(item, event),
     });
@@ -117,7 +119,7 @@ export class SchedulerPlanner extends ScheduleSource {
   private todayView(items: Item[], sun: SunTimes, t: Translate, language: string) {
     const now = zonedNow(this.hass!);
     const todays = items.filter((i) => i.enabled && runsOn(i.schedule, now));
-    const running = todays.filter((i) => liveState(this.hass!, i, sun) === 'running');
+    const running = todays.filter((i) => this.found.get(i.schedule.schedule_id)?.live === 'running');
     const upcoming = items.filter((i) => i.next).sort((a, b) => a.next!.getTime() - b.next!.getTime());
     const first = (i: Item) => ranges(i.schedule.timeslots, sun)[0]?.start ?? 0;
     return html`
@@ -214,7 +216,10 @@ export class SchedulerPlanner extends ScheduleSource {
     return html`
       ${this.filterBar(items, t)}
       ${weekView({
-        items: this.filtered(items).map((i) => ({ ...i, group: groupOf(i), live: liveState(this.hass!, i, sun) })), sun, now, language, t, day,
+        items: this.filtered(items).map((i) => {
+          const found = this.found.get(i.schedule.schedule_id);
+          return { ...i, group: groupOf(i), live: markOf(found), note: insightNote(found, i, this.hass!, t) };
+        }), sun, now, language, t, day,
         offset: this.weekOffset, showDisabled: this.showDisabled,
         onOffset: (offset) => (this.weekOffset = offset),
         onDay: (next) => (this.weekDay = next),
@@ -230,13 +235,14 @@ export class SchedulerPlanner extends ScheduleSource {
     const t = translator(language);
     const sun = sunTimes(this.hass);
     const items = this.schedules ? this.items() : [];
+    this.found = insights(this.hass, items, sun);
     const tab = (view: View, path: string, label: string) =>
       html`<button class=${this.view === view ? 'active' : ''} aria-current=${this.view === view ? 'page' : 'false'} @click=${() => (this.view = view)}>
         ${icon(path)}<span>${label}</span>
       </button>`;
     if (this.editing !== undefined)
       return html`<div class="shell">
-        <scheduler-planner-editor page .hass=${this.hass} .schedule=${this.editing} .initialSlot=${this.editingSlot}
+        <scheduler-planner-editor page .hass=${this.hass} .schedule=${this.editing} .others=${this.schedules} .initialSlot=${this.editingSlot}
           @editor-close=${() => (this.editing = undefined)}></scheduler-planner-editor>
       </div>`;
     return html`<div class="shell">
@@ -292,7 +298,7 @@ export class SchedulerPlanner extends ScheduleSource {
       .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
       .stats div { background: var(--sp-card); border-radius: 16px; padding: 14px 16px; border: 1px solid var(--sp-line); }
       .stats strong { display: block; font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-      .stats span { color: var(--sp-muted); font-size: 0.82rem; }
+      .stats span { color: var(--sp-text); opacity: 0.72; font-size: 0.9rem; }
       .today { display: grid; gap: 20px; }
       .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); align-items: start; }
       .tile {

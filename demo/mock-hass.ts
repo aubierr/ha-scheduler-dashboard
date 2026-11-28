@@ -1,4 +1,6 @@
 /** Faux objet `hass` : imite les points du composant Scheduler utilisés par le tableau de bord. */
+import { expectedOf } from '../src/model/applied';
+import { slotConditionsMet } from '../src/model/conditions';
 import { currentSlot, ranges, runsOn } from '../src/model/schedule';
 import type { Hass, HassEntity, Schedule, Slot } from '../src/types';
 
@@ -49,8 +51,20 @@ const schedules: Schedule[] = [
     tags: ['Salon'],
     timeslots: [
       { ...slot('00:00:00', '00:00:00', 'input_select.select_option', 'input_select.vmc', { option: 'Ventilation LV2' }),
-        conditions: [{ entity_id: 'sensor.salon_temperature', attribute: 'state', match_type: 'above', value: 24 }], condition_type: 'and' },
+        conditions: [
+          { entity_id: 'sensor.salon_temperature', attribute: 'state', match_type: 'above', value: 24 },
+          { entity_id: 'light.living_room', attribute: 'state', match_type: 'is', value: 'on' },
+        ], condition_type: 'and' },
     ],
+  }),
+  // Deux plannings sans condition qui se disputent la VMC : conflit.
+  make('vmcboost', 'VMC boost', {
+    tags: ['Salon'],
+    timeslots: [slot('00:00:00', '00:00:00', 'input_select.select_option', 'input_select.vmc', { option: 'Ventilation LV3' })],
+  }),
+  make('vmcstop', 'VMC silence', {
+    tags: ['Salon'],
+    timeslots: [slot('00:00:00', '00:00:00', 'input_select.select_option', 'input_select.vmc', { option: 'Arret' })],
   }),
   make('heatpump', 'Pompe à chaleur étage', {
     tags: ['chauffage'],
@@ -125,8 +139,31 @@ function scheduleState(s: Schedule): HassEntity {
   };
 }
 
+/** Plannings dont l'appareil reste volontairement à l'écart, pour montrer la pastille « Écart ». */
+const LEFT_ALONE = new Set(['towel']);
+
+/** Les appareils suivent les plages en cours, comme si Scheduler les avait déclenchées. */
+function settle(list: Schedule[]) {
+  const byId = new Map(devices.map((d) => [d.entity_id, d]));
+  const states = { states: Object.fromEntries(byId) } as unknown as Hass;
+  const now = new Date();
+  for (const s of list) {
+    if (!s.enabled || LEFT_ALONE.has(s.schedule_id) || !runsOn(s, now)) continue;
+    const slot = currentSlot(s.timeslots, { sunrise: 472, sunset: 1028 }, now.getHours() * 60 + now.getMinutes());
+    if (!slot || slotConditionsMet(states, slot) === false) continue;
+    for (const action of slot.actions) {
+      const expected = expectedOf(action);
+      const device = expected && byId.get(expected.entity_id);
+      if (!device) continue;
+      if (expected.attribute) device.attributes = { ...device.attributes, [expected.attribute]: expected.values[0] };
+      else device.state = String(expected.values[0]);
+    }
+  }
+}
+
 export function createMockHass(language: string, onUpdate: (hass: Hass) => void, log: (line: string) => void): Hass {
   let data = structuredClone(schedules);
+  settle(data);
   const listeners = new Set<() => void>();
   let counter = 0;
 

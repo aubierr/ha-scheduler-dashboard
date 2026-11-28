@@ -1,4 +1,4 @@
-import { mdiArrowLeft, mdiClose, mdiContentCopy, mdiPlay, mdiPlus, mdiTrashCanOutline } from '@mdi/js';
+import { mdiArrowLeft, mdiCallSplit, mdiClose, mdiContentCopy, mdiPlay, mdiPlus, mdiTrashCanOutline } from '@mdi/js';
 import { LitElement, PropertyValues, html, nothing } from 'lit';
 import { copySchedule, createSchedule, removeSchedule, runSchedule, saveSchedule } from '../api';
 import { Key, Translate, languageOf, translator } from '../i18n';
@@ -28,6 +28,7 @@ export class SchedulerPlannerEditor extends LitElement {
   static properties = {
     hass: { attribute: false },
     schedule: { attribute: false },
+    others: { attribute: false },
     initialSlot: { attribute: false },
     page: { type: Boolean, reflect: true },
     draft: { state: true },
@@ -43,6 +44,8 @@ export class SchedulerPlannerEditor extends LitElement {
   declare hass: Hass;
   /** null : nouveau planning */
   declare schedule: Schedule | null;
+  /** tous les plannings, pour signaler ceux qui pilotent déjà les mêmes appareils */
+  declare others: Schedule[] | null;
   declare draft: Draft;
   /** Index, dans `schedule.timeslots`, de la plage à sélectionner à l'ouverture. */
   declare initialSlot: number;
@@ -205,6 +208,9 @@ export class SchedulerPlannerEditor extends LitElement {
           .filter((id) => !chosen.includes(id) && `${friendly(this.hass, id)} ${id}`.toLowerCase().includes(needle))
           .sort((a, b) => friendly(this.hass, a).localeCompare(friendly(this.hass, b)));
     const showList = needle !== '' || !chosen.length;
+    const shared = chosen
+      .map((id) => [id, this.sharedWith(id)] as const)
+      .filter(([, list]) => list.length);
     return html`<section>
       <h3>${t('devices')}</h3>
       <div class="row">
@@ -214,6 +220,8 @@ export class SchedulerPlannerEditor extends LitElement {
             @click=${() => this.setTargets(chosen.filter((c) => c !== id))}>${icon(mdiClose)}</button>`}
         </span>`)}
       </div>
+      ${shared.map(([id, list]) => html`<p class="shared small">${icon(mdiCallSplit)}
+        <span>${chosen.length > 1 ? `${friendly(this.hass, id)} · ` : ''}${t('conflictWith')} ${list.map((s) => scheduleName(this.hass, s)).join(', ')}</span></p>`)}
       ${locked
         ? html`<p class="muted small">${t('lockedDevices')}</p>`
         : html`<input type="search" class="full" placeholder=${t('searchDevice')} .value=${this.query} @input=${(e: Event) => (this.query = value(e))} />
@@ -221,13 +229,19 @@ export class SchedulerPlannerEditor extends LitElement {
               ? html`<ul class="results">
                   ${matches.slice(0, 40).map((id) => html`<li>
                     <button @click=${() => this.setTargets([...chosen, id])}>
-                      ${icon(domainStyle(domainOf(id)).path)}<span>${friendly(this.hass, id)}<small class="muted">${id}</small></span>
+                      ${icon(domainStyle(domainOf(id)).path)}<span>${friendly(this.hass, id)}<small class="muted">${id}${this.sharedWith(id).length ? ` · ${t('conflictWith')} ${this.sharedWith(id).length}` : ''}</small></span>
                     </button>
                   </li>`)}
                 </ul>`
               : nothing}
             ${domain ? html`<p class="muted small">${t('sameType')}</p>` : nothing}`}
     </section>`;
+  }
+
+  /** Les autres plannings qui pilotent cet appareil. */
+  private sharedWith(entityId: string): Schedule[] {
+    return (this.others ?? []).filter((s) =>
+      s.schedule_id !== this.schedule?.schedule_id && targetsOf(s.timeslots).includes(entityId));
   }
 
   // ---- Frise ----

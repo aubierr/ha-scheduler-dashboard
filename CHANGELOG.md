@@ -2,6 +2,33 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] - 2026-11-28
+
+### Added
+
+- Blocked schedules say which condition stops them, with its current and expected value
+  (e.g. "Ventilation: on (expected: is off)").
+- **Mismatch** badge (blue edge) when the device is not in the state the current slot asks for: manual change,
+  unreachable device or another automation. Checked two minutes after the start of the slot.
+- **Conflict** badge (red edge) when two active schedules ask different things of the same device, with the name of
+  the other schedule. Also in the compact card, even if the other schedule is filtered out.
+- The Week view marks today's schedules the same way, with the details in the tooltip.
+- The editor warns when a device is already driven by other schedules, and the device search shows how many.
+- When several conditions block a slot, "+N" opens the full list on click or with the keyboard.
+
+### Changed
+
+- "Running" becomes **Active**: an active schedule can be applying "Off".
+- "Eco (now) · then Eco · Sun 00:00" becomes "Eco until Sun 00:00".
+- Larger, more readable labels under the counters at the top of the dashboard; badges readable in the dark theme.
+- Demo: devices follow the running slots, and the screenshots show the new badges.
+
+### Repository
+
+- Live demo on GitHub Pages (dashboard and cards with fake data), linked from the README.
+- HACS and hassfest validation in a single **Validate** workflow, also run every night, with a badge.
+- Guide for the submission to the default Marketplace repositories (`docs/marketplace.md`).
+
 ## [0.7.1] - 2026-11-28
 
 ### Fixed

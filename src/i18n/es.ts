@@ -5,7 +5,7 @@ export const es: Record<Key, string> = {
   menu: 'Menú',
   search: 'Buscar', room: 'Estancia', type: 'Tipo', tag: 'Etiqueta', anyRoom: 'Todas las estancias', anyType: 'Todos los tipos', anyTag: 'Todas las etiquetas',
   sort: 'Ordenar', sortNext: 'Próxima ejecución', sortName: 'Nombre',
-  statEnabled: 'activadas', statRunning: 'en marcha ahora', statNext: 'próxima ejecución',
+  statEnabled: 'activadas', statRunning: "activos ahora", statNext: 'próxima ejecución',
   upcoming: 'Próximas ejecuciones', runningToday: 'Previstas hoy',
   empty: 'Todavía no hay programaciones.', emptyFiltered: 'Ninguna programación coincide.', emptyToday: 'Nada previsto para hoy.',
   loading: 'Cargando…', loadError: 'No se pueden leer las programaciones. ¿Está instalado el componente Scheduler?', retry: 'Reintentar',
@@ -35,5 +35,6 @@ export const es: Record<Key, string> = {
   openPanel: 'Abrir programaciones', cardTitle: 'Título', cardTitleHelp: 'Por defecto: nombre de la habitación, si no «Programaciones»', hideDisabled: 'Ocultar programaciones desactivadas',
   outdated: 'Hay una nueva versión instalada: recarga la página para usarla.', reload: 'Recargar', defaultView: 'Vista al abrir', fullHelp: 'La tarjeta ocupa todo el ancho. Para llenar la página, usa una vista de tipo Panel.',
   back: 'Volver', selectedSlot: 'Franja seleccionada', noSlotYet: 'Añade una franja en la línea de tiempo.', state: 'Estado', noRoom: 'Sin habitación',
-  liveRunning: 'En marcha', liveBlocked: 'Condiciones no cumplidas', runningHelp: 'Hay una franja en curso y sus condiciones se cumplen.', blockedHelp: 'Hay una franja en curso pero sus condiciones no se cumplen: su acción no se aplica.', currently: 'ahora', condMet: 'cumplida', condUnmet: 'no cumplida', dayFull: 'El día está completo: divide o acorta una franja para añadir otra.',
+  liveRunning: "Activo", liveBlocked: 'Condiciones no cumplidas', runningHelp: 'Hay una franja en curso y sus condiciones se cumplen.', blockedHelp: 'Hay una franja en curso pero sus condiciones no se cumplen: su acción no se aplica.', currently: 'ahora', condMet: 'cumplida', condUnmet: 'no cumplida', dayFull: 'El día está completo: divide o acorta una franja para añadir otra.',
+  expected: "esperado:", until: "hasta", conflict: "Conflicto", conflictWith: "También controlado por", conflictHelp: "Otra programación activa pide otra cosa al mismo dispositivo: gana la última que se activó.", drift: "Desajuste", deviceIs: "Ahora:", driftHelp: "El dispositivo no está en el estado pedido por la franja en curso (cambio manual, dispositivo inaccesible u otra automatización).",
 };

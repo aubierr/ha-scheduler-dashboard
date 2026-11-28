@@ -8,10 +8,12 @@ Un tableau de bord Home Assistant complet pour gérer les plannings du
 [![Ouvrir dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
 [![Ajouter l’intégration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
-> [!WARNING]
-> **Version précoce.** Elle n'a été testée qu'avec des données fictives, pas encore sur un vrai Home Assistant.
-> Sauvegarde ta configuration et fais tes essais sur un planning sans importance.
-> Les retours sont les bienvenus dans les [issues](https://github.com/aubierr/ha-scheduler-dashboard/issues).
+> [!TIP]
+> **[Essayer la démo en ligne](https://aubierr.github.io/ha-scheduler-dashboard/)** : le tableau de bord et les cartes avec de fausses données, directement
+> dans ton navigateur ([cartes](https://aubierr.github.io/ha-scheduler-dashboard/?card)). Les modifications sont perdues au rechargement.
+
+> [!NOTE]
+> **Projet jeune.** Sauvegarde ta configuration avant de l’essayer et signale les problèmes dans les [issues](https://github.com/aubierr/ha-scheduler-dashboard/issues).
 
 ![Vue Semaine](docs/screenshots/week.png)
 
@@ -19,6 +21,7 @@ Un tableau de bord Home Assistant complet pour gérer les plannings du
 
 - **Aujourd'hui :** les plannings du jour et les prochains déclenchements.
 - **Semaine :** tous les plannings réunis jour par jour, navigation et filtres. Un clic sur une plage l'ouvre dans l'éditeur.
+- **État en direct :** chaque planning indique s’il est **Actif**, bloqué par ses conditions (et laquelle), en **Écart** avec l’appareil ou en **Conflit** avec un autre planning qui pilote le même appareil.
 - **Tous les plannings :** recherche, filtres par pièce, type et tag, tri, activation.
 - **Éditeur :** frise de 24 h à glisser, heures fixes ou liées au soleil, jours, conditions, période,
   tags, duplication, exécution immédiate et suppression.

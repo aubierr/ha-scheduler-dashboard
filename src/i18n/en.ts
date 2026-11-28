@@ -5,7 +5,7 @@ export const en: Record<Key, string> = {
   menu: 'Menu',
   search: 'Search', room: 'Room', type: 'Type', tag: 'Tag', anyRoom: 'All rooms', anyType: 'All types', anyTag: 'All tags',
   sort: 'Sort', sortNext: 'Next trigger', sortName: 'Name',
-  statEnabled: 'enabled', statRunning: 'running now', statNext: 'next trigger',
+  statEnabled: 'enabled', statRunning: "active now", statNext: 'next trigger',
   upcoming: 'Coming up', runningToday: 'Planned today',
   empty: 'No schedule yet.', emptyFiltered: 'No matching schedule.', emptyToday: 'Nothing planned today.',
   loading: 'Loading…', loadError: 'Cannot read schedules. Is the Scheduler component installed?', retry: 'Retry',
@@ -35,5 +35,6 @@ export const en: Record<Key, string> = {
   openPanel: 'Open schedules', cardTitle: 'Title', cardTitleHelp: 'Default: room name, otherwise “Schedules”', hideDisabled: 'Hide disabled schedules',
   outdated: 'A new version is installed: reload the page to use it.', reload: 'Reload', defaultView: 'View when opened', fullHelp: 'The card takes the full width. To fill the page, use a view of type Panel.',
   back: 'Back', selectedSlot: 'Selected slot', noSlotYet: 'Add a slot on the timeline.', state: 'State', noRoom: 'No room',
-  liveRunning: 'Running', liveBlocked: 'Conditions not met', runningHelp: 'A slot is in progress and its conditions are met.', blockedHelp: 'A slot is in progress but its conditions are not met: its action is not applied.', currently: 'currently', condMet: 'met', condUnmet: 'not met', dayFull: 'The day is full: split or shorten a slot to add another one.',
+  liveRunning: "Active", liveBlocked: 'Conditions not met', runningHelp: 'A slot is in progress and its conditions are met.', blockedHelp: 'A slot is in progress but its conditions are not met: its action is not applied.', currently: 'currently', condMet: 'met', condUnmet: 'not met', dayFull: 'The day is full: split or shorten a slot to add another one.',
+  expected: "expected:", until: "until", conflict: "Conflict", conflictWith: "Also driven by", conflictHelp: "Another active schedule asks something else of the same device: the last one triggered wins.", drift: "Mismatch", deviceIs: "Currently:", driftHelp: "The device is not in the state requested by the current slot (manual change, unreachable device or another automation).",
 };

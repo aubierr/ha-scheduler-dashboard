@@ -28,6 +28,12 @@ export function conditionMet(hass: Hass, condition: Condition): boolean {
   }
 }
 
+/** Les conditions qui empêchent la plage de s'appliquer (aucune si elle s'applique). */
+export function blockingConditions(hass: Hass, slot: Slot): Condition[] {
+  if (slotConditionsMet(hass, slot) !== false) return [];
+  return (slot.conditions ?? []).filter((c) => !conditionMet(hass, c));
+}
+
 /** true / false selon les conditions de la plage, null si elle n'en a pas. */
 export function slotConditionsMet(hass: Hass, slot: Slot): boolean | null {
   const conditions = slot.conditions ?? [];

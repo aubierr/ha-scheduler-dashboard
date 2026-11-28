@@ -8,8 +8,8 @@ import type { Schedule } from '../types';
 import { domainStyle, icon, sunTimes, toneColor, zonedNow } from '../view';
 import { dayBar } from './day-bar';
 import './editor';
-import { CardConfig, Item, buildItems, byNext, liveState, matchesCard, runningSlot, statusText, toggleItem } from './items';
-import { livePill, liveStyles } from './live';
+import { CardConfig, Insight, Item, buildItems, byNext, insights, matchesCard, runningSlot, statusText, toggleItem } from './items';
+import { liveInfo, liveStyles } from './live';
 import { ScheduleSource } from './source';
 
 /** Adresse du panneau créé par l'intégration (voir const.py). */
@@ -65,6 +65,11 @@ export class SchedulerPlannerCard extends ScheduleSource {
     return buildItems(this.hass, this.schedules).filter((i) => matchesCard(i, this.config)).sort(byNext);
   }
 
+  /** Analyse sur tous les plannings : un conflit peut venir d'un planning hors du filtre. */
+  private analyse(sun: SunTimes): Map<string, Insight> {
+    return this.hass && this.schedules ? insights(this.hass, buildItems(this.hass, this.schedules), sun) : new Map();
+  }
+
   private heading(t: Translate) {
     const { title, area } = this.config;
     if (title !== undefined) return title;
@@ -76,7 +81,7 @@ export class SchedulerPlannerCard extends ScheduleSource {
     window.dispatchEvent(new CustomEvent('location-changed', { detail: { replace: false } }));
   }
 
-  private row(item: Item, sun: SunTimes, t: Translate, language: string) {
+  private row(item: Item, sun: SunTimes, t: Translate, language: string, found: Map<string, Insight>) {
     const hass = this.hass!;
     const { path, color } = domainStyle(item.domain);
     const now = zonedNow(hass);
@@ -89,7 +94,7 @@ export class SchedulerPlannerCard extends ScheduleSource {
       <span class="badge">${icon(path)}</span>
       <div class="info">
         <span class="name">${item.name}</span>
-        ${livePill(liveState(hass, item, sun), t)}
+        ${liveInfo(found.get(item.schedule.schedule_id), item, hass, t)}
         <span class="muted small">${statusText(hass, item, sun, t, language)}</span>
       </div>
       <label class="switch">
@@ -107,6 +112,7 @@ export class SchedulerPlannerCard extends ScheduleSource {
     const t = translator(language);
     const sun = sunTimes(this.hass);
     const items = this.shown();
+    const found = this.analyse(sun);
     const title = this.heading(t);
     return html`<ha-card>
       <div class="head">
@@ -121,11 +127,11 @@ export class SchedulerPlannerCard extends ScheduleSource {
         : !this.schedules
           ? html`<p class="empty">${t('loading')}</p>`
           : items.length
-            ? html`<ul>${items.map((i) => this.row(i, sun, t, language))}</ul>`
+            ? html`<ul>${items.map((i) => this.row(i, sun, t, language, found))}</ul>`
             : html`<p class="empty">${this.schedules.length ? t('emptyFiltered') : t('empty')}</p>`}
       ${this.editing === undefined
         ? nothing
-        : html`<scheduler-planner-editor .hass=${this.hass} .schedule=${this.editing} @editor-close=${() => (this.editing = undefined)}></scheduler-planner-editor>`}
+        : html`<scheduler-planner-editor .hass=${this.hass} .schedule=${this.editing} .others=${this.schedules} @editor-close=${() => (this.editing = undefined)}></scheduler-planner-editor>`}
     </ha-card>`;
   }
 

@@ -5,7 +5,7 @@ export const it: Record<Key, string> = {
   menu: 'Menu',
   search: 'Cerca', room: 'Stanza', type: 'Tipo', tag: 'Etichetta', anyRoom: 'Tutte le stanze', anyType: 'Tutti i tipi', anyTag: 'Tutte le etichette',
   sort: 'Ordina', sortNext: 'Prossima esecuzione', sortName: 'Nome',
-  statEnabled: 'attive', statRunning: 'attivi ora', statNext: 'prossima esecuzione',
+  statEnabled: 'attive', statRunning: "attivi ora", statNext: 'prossima esecuzione',
   upcoming: 'Prossime esecuzioni', runningToday: 'In programma oggi',
   empty: 'Ancora nessuna programmazione.', emptyFiltered: 'Nessuna programmazione corrisponde.', emptyToday: 'Niente in programma oggi.',
   loading: 'Caricamento…', loadError: 'Impossibile leggere le programmazioni. Il componente Scheduler è installato?', retry: 'Riprova',
@@ -35,5 +35,6 @@ export const it: Record<Key, string> = {
   openPanel: 'Apri programmazioni', cardTitle: 'Titolo', cardTitleHelp: 'Predefinito: nome della stanza, altrimenti «Programmazioni»', hideDisabled: 'Nascondi programmazioni disattivate',
   outdated: 'È installata una nuova versione: ricarica la pagina per usarla.', reload: 'Ricarica', defaultView: 'Vista all’apertura', fullHelp: 'La scheda occupa tutta la larghezza. Per riempire la pagina usa una vista di tipo Pannello.',
   back: 'Indietro', selectedSlot: 'Fascia selezionata', noSlotYet: 'Aggiungi una fascia sulla linea del tempo.', state: 'Stato', noRoom: 'Senza stanza',
-  liveRunning: 'In funzione', liveBlocked: 'Condizioni non soddisfatte', runningHelp: 'Una fascia è in corso e le sue condizioni sono soddisfatte.', blockedHelp: 'Una fascia è in corso ma le sue condizioni non sono soddisfatte: l’azione non viene applicata.', currently: 'ora', condMet: 'soddisfatta', condUnmet: 'non soddisfatta', dayFull: 'La giornata è piena: dividi o accorcia una fascia per aggiungerne un’altra.',
+  liveRunning: "Attivo", liveBlocked: 'Condizioni non soddisfatte', runningHelp: 'Una fascia è in corso e le sue condizioni sono soddisfatte.', blockedHelp: 'Una fascia è in corso ma le sue condizioni non sono soddisfatte: l’azione non viene applicata.', currently: 'ora', condMet: 'soddisfatta', condUnmet: 'non soddisfatta', dayFull: 'La giornata è piena: dividi o accorcia una fascia per aggiungerne un’altra.',
+  expected: "atteso:", until: "fino a", conflict: "Conflitto", conflictWith: "Controllato anche da", conflictHelp: "Un’altra programmazione attiva chiede altro allo stesso dispositivo: vince l’ultima attivata.", drift: "Scostamento", deviceIs: "Ora:", driftHelp: "Il dispositivo non è nello stato richiesto dalla fascia in corso (modifica manuale, dispositivo irraggiungibile o altra automazione).",
 };

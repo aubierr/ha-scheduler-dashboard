@@ -5,12 +5,14 @@ import { SunTimes } from '../model/time';
 import type { Hass, Schedule } from '../types';
 import { domainStyle, icon, toneColor, zonedNow } from '../view';
 import { dayBar } from './day-bar';
-import { Item, daysLabel, groupOf, liveState, runningSlot, statusText } from './items';
-import { livePill } from './live';
+import { Insight, Item, daysLabel, markOf, groupOf, runningSlot, statusText } from './items';
+import { liveInfo } from './live';
 
 export interface TableOptions {
   hass: Hass;
   items: Item[];
+  /** analyse de tous les plannings (voir insights) */
+  insights: Map<string, Insight>;
   sun: SunTimes;
   t: Translate;
   language: string;
@@ -49,8 +51,9 @@ function row(item: Item, o: TableOptions) {
   const main = item.enabled ? color : '#8a94a3';
   const badge = item.enabled ? (toneColor(current ?? undefined) ?? color) : main;
   const minute = runsOn(item.schedule, now) ? now.getHours() * 60 + now.getMinutes() : null;
-  const live = liveState(o.hass, item, o.sun);
-  return html`<div class="trow ${item.enabled ? '' : 'off'} ${live ?? ''}" style="--c:${main};--b:${badge}">
+  const insight = o.insights.get(item.schedule.schedule_id);
+  const mark = markOf(insight) ?? '';
+  return html`<div class="trow ${item.enabled ? '' : 'off'} ${mark}" style="--c:${main};--b:${badge}">
     <button class="open" aria-label="${o.t('edit')} ${item.name}" @click=${() => o.onOpen(item.schedule)}></button>
     <div class="tname">
       <span class="tbadge">${icon(path)}</span>
@@ -65,7 +68,7 @@ function row(item: Item, o: TableOptions) {
       </span>
     </div>
     <span class="tdays">${daysLabel(item.schedule.weekdays, o.t, o.language)}</span>
-    <span class="tstatus">${livePill(live, o.t)}<span>${statusText(o.hass, item, o.sun, o.t, o.language)}</span></span>
+    <span class="tstatus">${liveInfo(insight, item, o.hass, o.t)}<span>${statusText(o.hass, item, o.sun, o.t, o.language)}</span></span>
     <div class="tbar">${dayBar(item.schedule.timeslots, o.sun, minute, main, o.t, item.enabled, true)}</div>
     <label class="switch">
       <input type="checkbox" role="switch" .checked=${item.enabled} aria-label=${item.name} @change=${(e: Event) => o.onToggle(item, e)} />
@@ -119,6 +122,8 @@ export const tableStyles = css`
   /* Plannings en marche : liseré vert ; conditions non remplies : liseré orange. */
   .trow.running { box-shadow: inset 4px 0 0 #3fb25a; background: color-mix(in srgb, #3fb25a 6%, transparent); }
   .trow.blocked { box-shadow: inset 4px 0 0 #e0a100; }
+  .trow.drift { box-shadow: inset 4px 0 0 #4f9ee8; }
+  .trow.conflict { box-shadow: inset 4px 0 0 #e74c3c; }
   .tdays { color: var(--sp-muted); }
   .tbar .bar { height: 24px; margin: 0; border-radius: 6px; }
   .tbar .bar .seg span { display: block; font-style: normal; text-align: center; padding: 0 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.72rem; font-weight: 600; line-height: 24px; color: #16181c; }
