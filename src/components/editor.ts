@@ -5,7 +5,7 @@ import { Key, Translate, languageOf, translator } from '../i18n';
 import {
   ActionDef, CATALOG, Field, buildActions, defaultData, displayValue, domainOf, findDef, resolveField, restAction, storedValue, targetsOf, uniformAction,
 } from '../model/actions';
-import { conditionMet, conditionValue } from '../model/conditions';
+import { conditionMet, conditionValue, usesAttribute } from '../model/conditions';
 import {
   addRange, clone, fillGaps, gaps, moveEdge, ranges, sharedConditions, sortSlots, splitSlot, toDraft, validate,
 } from '../model/schedule';
@@ -478,7 +478,7 @@ export class SchedulerPlannerEditor extends LitElement {
           <input class="full" list="entities" placeholder=${t('condEntity')} aria-label=${t('condEntity')} .value=${c.entity_id}
             @change=${(e: Event) => patch(i, { entity_id: value(e).trim(), attribute: null })} />
           ${known
-            ? html`<small class="cond-state">${friendly(this.hass, c.entity_id)}${c.attribute ? ` (${c.attribute})` : ''} · ${t('currently')} <b>${String(current)}</b>
+            ? html`<small class="cond-state">${friendly(this.hass, c.entity_id)}${usesAttribute(c) ? ` (${c.attribute})` : ''} · ${t('currently')} <b>${String(current)}</b>
                 · ${met ? t('condMet') : t('condUnmet')}</small>`
             : nothing}
           <div class="row">

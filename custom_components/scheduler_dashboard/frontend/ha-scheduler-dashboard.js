@@ -2173,13 +2173,13 @@ function nn(e, t) {
 var rn = (e) => e.callWS({ type: "scheduler" }), an = (e, t) => e.connection.subscribeMessage(() => t(), { type: "scheduler_updated" }), on = (e, t) => e.callService("scheduler", "add", Bt(t)), sn = (e, t, n) => e.callService("scheduler", "edit", Vt(t, n)), cn = (e, t) => e.callService("scheduler", "remove", { entity_id: t }), ln = (e, t, n) => e.callService("scheduler", "copy", {
 	entity_id: t,
 	name: n
-}), un = (e, t) => e.callService("scheduler", "run_action", { entity_id: t }), dn = (e, t, n) => e.callService("switch", n ? "turn_on" : "turn_off", { entity_id: t }), fn = (e) => typeof e == "number" ? e : typeof e == "string" && e.trim() !== "" ? Number(e) : NaN;
-function pn(e, t) {
-	let n = e.states[t.entity_id];
-	if (n) return t.attribute ? n.attributes[t.attribute] : n.state;
-}
+}), un = (e, t) => e.callService("scheduler", "run_action", { entity_id: t }), dn = (e, t, n) => e.callService("switch", n ? "turn_on" : "turn_off", { entity_id: t }), fn = (e) => typeof e == "number" ? e : typeof e == "string" && e.trim() !== "" ? Number(e) : NaN, pn = (e) => !!e.attribute && e.attribute !== "state";
 function mn(e, t) {
-	let n = pn(e, t);
+	let n = e.states[t.entity_id];
+	if (n) return pn(t) ? n.attributes[t.attribute] : n.state;
+}
+function hn(e, t) {
+	let n = mn(e, t);
 	if (n == null || n === "unavailable" || n === "unknown") return !1;
 	let r = fn(n), i = fn(t.value), a = !Number.isNaN(r) && !Number.isNaN(i) ? r === i : String(n) === String(t.value);
 	switch (t.match_type) {
@@ -2190,15 +2190,15 @@ function mn(e, t) {
 		default: return !1;
 	}
 }
-function hn(e, t) {
+function gn(e, t) {
 	let n = t.conditions ?? [];
 	if (!n.length) return null;
-	let r = n.map((t) => mn(e, t));
+	let r = n.map((t) => hn(e, t));
 	return t.condition_type === "or" ? r.some(Boolean) : r.every(Boolean);
 }
 // src/components/day-bar.ts
 var Q = (e) => `${e / j * 100}%`;
-function gn(e, t, n, r, i, a = !0, o = !1) {
+function _n(e, t, n, r, i, a = !0, o = !1) {
 	return v`<div class="bar" style="--c:${r}">
     ${B(e, t).map((t) => {
 		let n = e[t.index], r = Y(n.actions[0], i), s = `${I(t.start)}${t.stop === null ? "" : ` – ${I(t.stop)}`} · ${r}`;
@@ -2208,7 +2208,7 @@ function gn(e, t, n, r, i, a = !0, o = !1) {
   </div>`;
 }
 // src/components/editor-styles.ts
-var _n = f`
+var vn = f`
   dialog {
     position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0; width: min(540px, 100%);
     height: 100%; height: 100dvh; max-height: none; max-width: 100%; background: var(--sp-card); color: var(--sp-text); box-shadow: -8px 0 30px #0004;
@@ -2299,7 +2299,7 @@ var _n = f`
   .slots time { min-width: 110px; font-variant-numeric: tabular-nums; }
   @container (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cols > :first-child { grid-column: 1 / -1; } }
   @container (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); } .page .track { height: 64px; } }
-`, vn = () => ({
+`, yn = () => ({
 	name: "",
 	weekdays: ["daily"],
 	start_date: null,
@@ -2307,8 +2307,8 @@ var _n = f`
 	slots: [],
 	repeat_type: "repeat",
 	tags: []
-}), $ = (e) => e.target.value, yn = class extends C {
-	static styles = [W, _n];
+}), $ = (e) => e.target.value, bn = class extends C {
+	static styles = [W, vn];
 	static properties = {
 		hass: { attribute: !1 },
 		schedule: { attribute: !1 },
@@ -2330,11 +2330,11 @@ var _n = f`
 	drag;
 	pendingTargets = [];
 	constructor() {
-		super(), this.schedule = null, this.draft = vn(), this.initialSlot = 0, this.page = !1, this.selected = 0, this.query = this.tagText = this.error = "", this.armed = "", this.busy = this.attempted = !1;
+		super(), this.schedule = null, this.draft = yn(), this.initialSlot = 0, this.page = !1, this.selected = 0, this.query = this.tagText = this.error = "", this.armed = "", this.busy = this.attempted = !1;
 	}
 	willUpdate(e) {
 		if (!this.initial) {
-			this.draft = this.schedule ? Ht(this.schedule) : vn();
+			this.draft = this.schedule ? Ht(this.schedule) : yn();
 			let e = B(this.draft.slots, X(this.hass));
 			this.selected = Math.max(0, e.findIndex((e) => e.index === this.initialSlot)), this.draft.slots = V(this.draft.slots, X(this.hass)), this.tagText = this.draft.tags.join(", "), this.initial = JSON.stringify(this.draft);
 		}
@@ -2647,14 +2647,14 @@ var _n = f`
       <span>${e("conditions")}</span>
       <datalist id="entities">${Object.keys(this.hass.states).sort().map((e) => v`<option value=${e}>${q(this.hass, e)}</option>`)}</datalist>
       ${t.conditions.map((i, a) => {
-			let o = !!this.hass.states[i.entity_id], s = o && mn(this.hass, i), c = pn(this.hass, i);
+			let o = !!this.hass.states[i.entity_id], s = o && hn(this.hass, i), c = mn(this.hass, i);
 			return v`<div class="condition ${o ? s ? "met" : "unmet" : ""}">
           <input class="full" list="entities" placeholder=${e("condEntity")} aria-label=${e("condEntity")} .value=${i.entity_id}
             @change=${(e) => r(a, {
 				entity_id: $(e).trim(),
 				attribute: null
 			})} />
-          ${o ? v`<small class="cond-state">${q(this.hass, i.entity_id)}${i.attribute ? ` (${i.attribute})` : ""} · ${e("currently")} <b>${String(c)}</b>
+          ${o ? v`<small class="cond-state">${q(this.hass, i.entity_id)}${pn(i) ? ` (${i.attribute})` : ""} · ${e("currently")} <b>${String(c)}</b>
                 · ${e(s ? "condMet" : "condUnmet")}</small>` : b}
           <div class="row">
             <select @change=${(e) => r(a, { match_type: $(e) })}>
@@ -2802,9 +2802,9 @@ var _n = f`
     </dialog>`;
 	}
 };
-customElements.get("scheduler-planner-editor") || customElements.define("scheduler-planner-editor", yn);
+customElements.get("scheduler-planner-editor") || customElements.define("scheduler-planner-editor", bn);
 // src/components/items.ts
-function bn(e, t) {
+function xn(e, t) {
 	return t.map((t) => {
 		let n = e.states[t.entity_id], r = n?.attributes.next_trigger ? new Date(n.attributes.next_trigger) : null, i = n ? n.state !== "off" : t.enabled, a = [...new Set(k(t.timeslots).map((t) => Jt(e, t)).filter((e) => !!e))];
 		return {
@@ -2820,14 +2820,14 @@ function bn(e, t) {
 		};
 	});
 }
-function xn(e, t, n) {
+function Sn(e, t, n) {
 	let r = I(nn(e, t));
 	return Z(e, t).toDateString() === Z(e).toDateString() ? r : `${t.toLocaleDateString(n, {
 		weekday: "short",
 		timeZone: e.config?.time_zone
 	})} ${r}`;
 }
-function Sn(e, t, n) {
+function Cn(e, t, n) {
 	for (let n of [
 		"daily",
 		"workday",
@@ -2844,30 +2844,30 @@ function Sn(e, t, n) {
 	];
 	return r.filter((t) => e.includes(t)).map((e) => new Date(2024, 0, 1 + r.indexOf(e)).toLocaleDateString(n, { weekday: "short" })).join(" ");
 }
-function Cn(e, t, n) {
+function wn(e, t, n) {
 	let r = Z(e);
 	return t.enabled && H(t.schedule, r) ? At(t.schedule.timeslots, n, r.getHours() * 60 + r.getMinutes()) : null;
 }
-function wn(e, t, n) {
+function Tn(e, t, n) {
 	if (!t.enabled || t.state === "unavailable") return null;
-	let r = Cn(e, t, n);
-	return r ? hn(e, r) === !1 ? "blocked" : "running" : null;
+	let r = wn(e, t, n);
+	return r ? gn(e, r) === !1 ? "blocked" : "running" : null;
 }
-var Tn = (e) => e.rooms[0] ?? e.schedule.tags[0] ?? "";
-function En(e, t, n, r, i) {
+var En = (e) => e.rooms[0] ?? e.schedule.tags[0] ?? "";
+function Dn(e, t, n, r, i) {
 	if (!t.enabled) return r("disabled");
 	if (t.state === "unavailable") return r("unavailable");
 	if (t.state === "completed") return r("completed");
-	let a = [], o = Cn(e, t, n);
+	let a = [], o = wn(e, t, n);
 	o && a.push(`${Y(o.actions[0], r)} (${r("now").toLowerCase()})`);
 	let s = t.nextSlot === null ? void 0 : t.schedule.timeslots[t.nextSlot];
 	if (t.next && s) {
 		let n = Y(s.actions[0], r);
-		a.push(`${o ? `${r("then")} ` : ""}${n} · ${xn(e, t.next, i)}`);
+		a.push(`${o ? `${r("then")} ` : ""}${n} · ${Sn(e, t.next, i)}`);
 	}
 	return a.join(" · ") || r("nothing");
 }
-async function Dn(e, t, n) {
+async function On(e, t, n) {
 	let r = n.target;
 	try {
 		return await dn(e, t.schedule.entity_id, r.checked), "";
@@ -2875,12 +2875,12 @@ async function Dn(e, t, n) {
 		return r.checked = t.enabled, e?.message ?? String(e);
 	}
 }
-var On = (e, t) => (!t.area || e.areas.includes(t.area)) && (!t.tag || e.schedule.tags.includes(t.tag)) && (!t.domain || e.domain === t.domain) && (!t.hide_disabled || e.enabled), kn = (e, t) => Number(t.enabled) - Number(e.enabled) || (e.next?.getTime() ?? 1e400) - (t.next?.getTime() ?? 1e400) || e.name.localeCompare(t.name);
+var kn = (e, t) => (!t.area || e.areas.includes(t.area)) && (!t.tag || e.schedule.tags.includes(t.tag)) && (!t.domain || e.domain === t.domain) && (!t.hide_disabled || e.enabled), An = (e, t) => Number(t.enabled) - Number(e.enabled) || (e.next?.getTime() ?? 1e400) - (t.next?.getTime() ?? 1e400) || e.name.localeCompare(t.name);
 // src/components/live.ts
-function An(e, t) {
+function jn(e, t) {
 	return e === "running" ? v`<span class="live running" title=${t("runningHelp")}><i></i>${t("liveRunning")}</span>` : e === "blocked" ? v`<span class="live blocked" title=${t("blockedHelp")}>${G("M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16")}${t("liveBlocked")}</span>` : b;
 }
-var jn = f`
+var Mn = f`
   .live { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 1px 8px 1px 6px; border-radius: 99px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
   .live svg { width: 14px; height: 14px; }
   .live.running { color: #1f8a3e; background: #3fb25a26; }
@@ -2890,10 +2890,10 @@ var jn = f`
   @media (prefers-reduced-motion: reduce) { .live.running i { animation: none; } }
 `;
 // src/components/table.ts
-function Mn(e, t) {
+function Nn(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e) {
-		let e = Tn(t), r = e.toLocaleLowerCase(), i = n.get(r);
+		let e = En(t), r = e.toLocaleLowerCase(), i = n.get(r);
 		i ? (i.items.push(t), t.rooms[0] && (i.label = t.rooms[0])) : n.set(r, {
 			label: e,
 			items: [t]
@@ -2901,8 +2901,8 @@ function Mn(e, t) {
 	}
 	return [...n.values()].sort((e, t) => e.label === "" ? 1 : t.label === "" ? -1 : e.label.localeCompare(t.label)).map(({ label: e, items: n }) => [e, n.sort(t)]);
 }
-function Nn(e, t) {
-	let { path: n, color: r } = K(e.domain), i = Z(t.hass), a = Cn(t.hass, e, t.sun), o = e.enabled ? r : "#8a94a3", s = e.enabled ? Qt(a ?? void 0) ?? r : o, c = H(e.schedule, i) ? i.getHours() * 60 + i.getMinutes() : null, l = wn(t.hass, e, t.sun);
+function Pn(e, t) {
+	let { path: n, color: r } = K(e.domain), i = Z(t.hass), a = wn(t.hass, e, t.sun), o = e.enabled ? r : "#8a94a3", s = e.enabled ? Qt(a ?? void 0) ?? r : o, c = H(e.schedule, i) ? i.getHours() * 60 + i.getMinutes() : null, l = Tn(t.hass, e, t.sun);
 	return v`<div class="trow ${e.enabled ? "" : "off"} ${l ?? ""}" style="--c:${o};--b:${s}">
     <button class="open" aria-label="${t.t("edit")} ${e.name}" @click=${() => t.onOpen(e.schedule)}></button>
     <div class="tname">
@@ -2915,16 +2915,16 @@ function Nn(e, t) {
             </small>` : b}
       </span>
     </div>
-    <span class="tdays">${Sn(e.schedule.weekdays, t.t, t.language)}</span>
-    <span class="tstatus">${An(l, t.t)}<span>${En(t.hass, e, t.sun, t.t, t.language)}</span></span>
-    <div class="tbar">${gn(e.schedule.timeslots, t.sun, c, o, t.t, e.enabled, !0)}</div>
+    <span class="tdays">${Cn(e.schedule.weekdays, t.t, t.language)}</span>
+    <span class="tstatus">${jn(l, t.t)}<span>${Dn(t.hass, e, t.sun, t.t, t.language)}</span></span>
+    <div class="tbar">${_n(e.schedule.timeslots, t.sun, c, o, t.t, e.enabled, !0)}</div>
     <label class="switch">
       <input type="checkbox" role="switch" .checked=${e.enabled} aria-label=${e.name} @change=${(n) => t.onToggle(e, n)} />
       <span></span>
     </label>
   </div>`;
 }
-function Pn(e) {
+function Fn(e) {
 	return v`<div class="table">
     <div class="thead" aria-hidden="true">
       <span>${e.t("name")}</span><span>${e.t("days")}</span><span>${e.t("state")}</span>
@@ -2941,13 +2941,13 @@ function Pn(e) {
 	].map((e) => v`<span class=${e % 6 ? "minor" : ""} style="left:${e / 24 * 100}%">${e}h</span>`)}</div>
       <span></span>
     </div>
-    ${Mn(e.items, e.compare).map(([t, n]) => v`<section class="tgroup">
+    ${Nn(e.items, e.compare).map(([t, n]) => v`<section class="tgroup">
       <h3>${t || e.t("noRoom")} <span class="muted">${n.length}</span></h3>
-      ${n.map((t) => Nn(t, e))}
+      ${n.map((t) => Pn(t, e))}
     </section>`)}
   </div>`;
 }
-var Fn = f`
+var In = f`
   .tgroup h3 { display: flex; align-items: center; gap: 6px; }
   .table {
     --cols: minmax(220px, 1.4fr) 120px minmax(170px, 1fr) minmax(260px, 2.2fr) 48px;
@@ -2999,7 +2999,7 @@ var Fn = f`
     .tbar .bar { height: 12px; }
     .tbar .bar .seg span { display: none; }
   }
-`, In = class extends C {
+`, Ln = class extends C {
 	static properties = {
 		hass: { attribute: !1 },
 		schedules: { state: !0 },
@@ -3033,24 +3033,24 @@ var Fn = f`
 			e === this.request && (this.failed = !0);
 		}
 	}
-}, Ln = (e) => typeof e == "string" && e !== "" && e !== "0.7.0";
+}, Rn = (e) => typeof e == "string" && e !== "" && e !== "0.7.1";
 // src/model/week.ts
-function Rn(e, t = 0) {
+function zn(e, t = 0) {
 	let n = new Date(e.getFullYear(), e.getMonth(), e.getDate(), 12);
 	return n.setDate(n.getDate() - (n.getDay() + 6) % 7 + t * 7), Array.from({ length: 7 }, (e, t) => {
 		let r = new Date(n);
 		return r.setDate(n.getDate() + t), r;
 	});
 }
-function zn(e, t) {
+function Bn(e, t) {
 	return t.map((t) => ({
 		date: t,
 		items: e.filter((e) => H(e.schedule, t))
 	}));
 }
 // src/components/week-view.ts
-var Bn = (e) => [e.start, e.stop].some((e) => !!e && M(e).type === "sun");
-function Vn(e, t, n = !1) {
+var Vn = (e) => [e.start, e.stop].some((e) => !!e && M(e).type === "sun");
+function Hn(e, t, n = !1) {
 	let { path: r, color: i } = K(e.domain), a = e.schedule.timeslots, o = n ? e.live : null;
 	return v`<div class="lane ${e.enabled ? "" : "off"} ${o ?? ""}" title=${o === "blocked" ? t.t("liveBlocked") : ""} style="--c:${e.enabled ? i : "#8a94a3"}">
     <button class="lane-name" title=${e.enabled ? e.name : `${e.name} (${t.t("disabled")})`} @click=${() => t.onOpen(e.schedule)}>
@@ -3058,7 +3058,7 @@ function Vn(e, t, n = !1) {
     </button>
     <div class="lane-track">
       ${B(a, t.sun).map((n) => {
-		let r = a[n.index], i = Y(r.actions[0], t.t), o = Bn(r) ? "≈ " : "", s = `${e.name} · ${o}${I(n.start)}${n.stop === null ? "" : ` – ${I(n.stop)}`} · ${i}`, c = tn(r, a) ? "passive" : "", l = () => t.onOpen(e.schedule, n.index), u = e.enabled ? J(r) : "";
+		let r = a[n.index], i = Y(r.actions[0], t.t), o = Vn(r) ? "≈ " : "", s = `${e.name} · ${o}${I(n.start)}${n.stop === null ? "" : ` – ${I(n.stop)}`} · ${i}`, c = tn(r, a) ? "passive" : "", l = () => t.onOpen(e.schedule, n.index), u = e.enabled ? J(r) : "";
 		return n.stop === null ? v`<button class="mark ${c} ${n.start > 1200 ? "flip" : ""}" style="left:${Q(n.start)};${u}" title=${s} aria-label=${s} @click=${l}>
             <span>${I(n.start)} ${i}</span>
           </button>` : v`<button class="block ${c}" style="left:${Q(n.start)};width:${Q(Math.max(0, n.stop - n.start))};${u}"
@@ -3067,15 +3067,15 @@ function Vn(e, t, n = !1) {
     </div>
   </div>`;
 }
-function Hn(e, t, n) {
+function Un(e, t, n) {
 	let r;
 	return e.map((e) => {
 		let i = (e.group ?? "").toLocaleLowerCase(), a = i === r ? b : v`<h3 class="lane-group">${e.group || t.t("noRoom")}</h3>`;
-		return r = i, [a, Vn(e, t, n)];
+		return r = i, [a, Hn(e, t, n)];
 	});
 }
-function Un(e) {
-	let t = Rn(e.now, e.offset), n = R(e.now), r = e.now.getHours() * 60 + e.now.getMinutes(), i = zn(e.items.filter((t) => e.showDisabled || t.enabled).sort((e, t) => {
+function Wn(e) {
+	let t = zn(e.now, e.offset), n = R(e.now), r = e.now.getHours() * 60 + e.now.getMinutes(), i = Bn(e.items.filter((t) => e.showDisabled || t.enabled).sort((e, t) => {
 		let n = (e.group ?? "").toLocaleLowerCase(), r = (t.group ?? "").toLocaleLowerCase();
 		return (n === r ? 0 : n === "" ? 1 : r === "" ? -1 : n.localeCompare(r)) || e.name.localeCompare(t.name);
 	}), t), a = (t) => t.toLocaleDateString(e.language, {
@@ -3123,16 +3123,16 @@ function Un(e) {
 		})}
             ${i ? v`<span class="chip">${e.t("today")}</span>` : b}</h2>
           <div class="lanes">
-            ${t.items.length ? Hn(t.items, e, i) : v`<p class="muted small">${e.t("emptyDay")}</p>`}
+            ${t.items.length ? Un(t.items, e, i) : v`<p class="muted small">${e.t("emptyDay")}</p>`}
             ${i && t.items.length ? v`<div class="now-layer" aria-hidden="true"><i style="left:${Q(r)}"></i></div>` : b}
           </div>
         </section>`;
 	})}
     </div>
-    ${o.some((e) => e.items.some((e) => e.schedule.timeslots.some(Bn))) ? v`<p class="muted small">${e.t("sunApprox")}</p>` : b}
+    ${o.some((e) => e.items.some((e) => e.schedule.timeslots.some(Vn))) ? v`<p class="muted small">${e.t("sunApprox")}</p>` : b}
   `;
 }
-var Wn = f`
+var Gn = f`
   @container (max-width: 1100px) { .week-grid { --name: 220px; } }
   .week-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
   .week-bar strong { min-width: 190px; text-align: center; }
@@ -3194,7 +3194,7 @@ var Wn = f`
     /* Le trait « maintenant » traverse aussi les noms : il est atténué. */
     .now-layer { left: 8px; opacity: 0.55; }
   }
-`, Gn = class extends In {
+`, Kn = class extends Ln {
 	static properties = {
 		narrow: { type: Boolean },
 		panel: { attribute: !1 },
@@ -3233,16 +3233,16 @@ var Wn = f`
 		return { view: "today" };
 	}
 	items() {
-		return bn(this.hass, this.schedules ?? []);
+		return xn(this.hass, this.schedules ?? []);
 	}
 	when(e, t) {
-		return xn(this.hass, e, t);
+		return Sn(this.hass, e, t);
 	}
 	async toggle(e, t) {
-		this.error = await Dn(this.hass, e, t);
+		this.error = await On(this.hass, e, t);
 	}
 	table(e, t, n, r, i) {
-		return Pn({
+		return Fn({
 			hass: this.hass,
 			items: e,
 			sun: t,
@@ -3254,7 +3254,7 @@ var Wn = f`
 		});
 	}
 	todayView(e, t, n, r) {
-		let i = Z(this.hass), a = e.filter((e) => e.enabled && H(e.schedule, i)), o = a.filter((e) => wn(this.hass, e, t) === "running"), s = e.filter((e) => e.next).sort((e, t) => e.next.getTime() - t.next.getTime()), c = (e) => B(e.schedule.timeslots, t)[0]?.start ?? 0;
+		let i = Z(this.hass), a = e.filter((e) => e.enabled && H(e.schedule, i)), o = a.filter((e) => Tn(this.hass, e, t) === "running"), s = e.filter((e) => e.next).sort((e, t) => e.next.getTime() - t.next.getTime()), c = (e) => B(e.schedule.timeslots, t)[0]?.start ?? 0;
 		return v`
       <div class="stats">
         <div><strong>${e.filter((e) => e.enabled).length}</strong><span>${n("statEnabled")}</span></div>
@@ -3318,11 +3318,11 @@ var Wn = f`
 		let i = Z(this.hass), a = this.weekDay === void 0 ? this.offsetWidth <= 640 ? (i.getDay() + 6) % 7 : null : this.weekDay;
 		return v`
       ${this.filterBar(e, n)}
-      ${Un({
+      ${Wn({
 			items: this.filtered(e).map((e) => ({
 				...e,
-				group: Tn(e),
-				live: wn(this.hass, e, t)
+				group: En(e),
+				live: Tn(this.hass, e, t)
 			})),
 			sun: t,
 			now: i,
@@ -3355,7 +3355,7 @@ var Wn = f`
         <button class="btn primary new" aria-label=${t("new")} ?disabled=${!this.schedules} @click=${() => this.open(null)}>${G(l)}<span>${t("new")}</span></button>
       </header>
       <main>
-        ${Ln(this.panel?.config?.version) ? v`<p class="update" role="alert">${t("outdated")}
+        ${Rn(this.panel?.config?.version) ? v`<p class="update" role="alert">${t("outdated")}
               <button class="btn primary" @click=${() => location.reload()}>${G("M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z")} ${t("reload")}</button></p>` : b}
         ${this.error ? v`<p class="alert" role="alert">${G(n)} ${this.error}</p>` : b}
         ${this.failed ? v`<p class="alert" role="alert">${G(n)} ${t("loadError")}</p>
@@ -3369,9 +3369,9 @@ var Wn = f`
 	static styles = [
 		W,
 		Ut,
-		Wn,
-		Fn,
-		jn,
+		Gn,
+		In,
+		Mn,
 		f`
       :host { display: block; background: var(--sp-bg); min-height: 100%; container-type: inline-size; }
       .update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sp-accent) 14%, var(--sp-card)); }
@@ -3434,15 +3434,15 @@ var Wn = f`
     `
 	];
 };
-customElements.get("scheduler-planner") || customElements.define("scheduler-planner", Gn);
-var Kn = class extends Gn {
+customElements.get("scheduler-planner") || customElements.define("scheduler-planner", Kn);
+var qn = class extends Kn {
 	connectedCallback() {
 		this.setAttribute("data-panel", ""), super.connectedCallback();
 	}
 };
-customElements.get("scheduler-planner-panel") || customElements.define("scheduler-planner-panel", Kn);
+customElements.get("scheduler-planner-panel") || customElements.define("scheduler-planner-panel", qn);
 // src/components/card.ts
-var qn = "/scheduler-dashboard", Jn = class extends In {
+var Jn = "/scheduler-dashboard", Yn = class extends Ln {
 	static properties = {
 		config: { state: !0 },
 		editing: { state: !0 },
@@ -3471,31 +3471,31 @@ var qn = "/scheduler-dashboard", Jn = class extends In {
 		};
 	}
 	shown() {
-		return !this.hass || !this.schedules ? [] : bn(this.hass, this.schedules).filter((e) => On(e, this.config)).sort(kn);
+		return !this.hass || !this.schedules ? [] : xn(this.hass, this.schedules).filter((e) => kn(e, this.config)).sort(An);
 	}
 	heading(e) {
 		let { title: t, area: n } = this.config;
 		return t === void 0 ? n && this.hass?.areas?.[n]?.name || e("title") : t;
 	}
 	openPanel() {
-		history.pushState(null, "", qn), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !1 } }));
+		history.pushState(null, "", Jn), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !1 } }));
 	}
 	row(e, t, n, r) {
-		let i = this.hass, { path: a, color: o } = K(e.domain), s = Z(i), c = Cn(i, e, t), l = e.enabled ? Qt(c ?? void 0) ?? o : "#8a94a3", u = H(e.schedule, s) ? s.getHours() * 60 + s.getMinutes() : null;
+		let i = this.hass, { path: a, color: o } = K(e.domain), s = Z(i), c = wn(i, e, t), l = e.enabled ? Qt(c ?? void 0) ?? o : "#8a94a3", u = H(e.schedule, s) ? s.getHours() * 60 + s.getMinutes() : null;
 		return v`<li class="item ${e.enabled ? "" : "off"}" style="--c:${e.enabled ? o : "#8a94a3"};--b:${l}">
       <button class="open" aria-label="${n("edit")} ${e.name}" @click=${() => this.editing = e.schedule}></button>
       <span class="badge">${G(a)}</span>
       <div class="info">
         <span class="name">${e.name}</span>
-        ${An(wn(i, e, t), n)}
-        <span class="muted small">${En(i, e, t, n, r)}</span>
+        ${jn(Tn(i, e, t), n)}
+        <span class="muted small">${Dn(i, e, t, n, r)}</span>
       </div>
       <label class="switch">
         <input type="checkbox" role="switch" .checked=${e.enabled} aria-label=${e.name}
-          @change=${async (t) => this.error = await Dn(i, e, t)} />
+          @change=${async (t) => this.error = await On(i, e, t)} />
         <span></span>
       </label>
-      <div class="wide">${gn(e.schedule.timeslots, t, u, e.enabled ? o : "#8a94a3", n, e.enabled)}</div>
+      <div class="wide">${_n(e.schedule.timeslots, t, u, e.enabled ? o : "#8a94a3", n, e.enabled)}</div>
     </li>`;
 	}
 	render() {
@@ -3516,7 +3516,7 @@ var qn = "/scheduler-dashboard", Jn = class extends In {
 	static styles = [
 		W,
 		Ut,
-		jn,
+		Mn,
 		f`
       :host { display: block; }
       /* Hors de Home Assistant (démo), ha-card n'existe pas : on imite son apparence. */
@@ -3552,9 +3552,9 @@ var qn = "/scheduler-dashboard", Jn = class extends In {
     `
 	];
 };
-customElements.get("scheduler-planner-card") || customElements.define("scheduler-planner-card", Jn);
+customElements.get("scheduler-planner-card") || customElements.define("scheduler-planner-card", Yn);
 // src/components/card-editor.ts
-var Yn = class extends C {
+var Xn = class extends C {
 	static properties = {
 		hass: { attribute: !1 },
 		config: { state: !0 },
@@ -3589,7 +3589,7 @@ var Yn = class extends C {
 	}
 	render() {
 		if (!this.hass) return v``;
-		let e = T(w(this.hass)), t = this.schedules ? bn(this.hass, this.schedules) : [], n = (e) => [...new Map(e).entries()].sort((e, t) => e[1].localeCompare(t[1])), r = n(t.flatMap((e) => e.areas.map((e) => [e, this.hass.areas?.[e]?.name ?? e]))), i = n(t.flatMap((e) => e.schedule.tags.map((e) => [e, e]))), a = n(t.map((t) => [t.domain, Gt(t.domain, e)]));
+		let e = T(w(this.hass)), t = this.schedules ? xn(this.hass, this.schedules) : [], n = (e) => [...new Map(e).entries()].sort((e, t) => e[1].localeCompare(t[1])), r = n(t.flatMap((e) => e.areas.map((e) => [e, this.hass.areas?.[e]?.name ?? e]))), i = n(t.flatMap((e) => e.schedule.tags.map((e) => [e, e]))), a = n(t.map((t) => [t.domain, Gt(t.domain, e)]));
 		return v`<div class="form">
       <label><span>${e("cardTitle")}</span>
         <input .value=${this.config.title ?? ""} placeholder=${e("cardTitleHelp")}
@@ -3612,9 +3612,9 @@ var Yn = class extends C {
       .check { display: flex; align-items: center; gap: 8px; }
     `];
 };
-customElements.get("scheduler-planner-card-editor") || customElements.define("scheduler-planner-card-editor", Yn);
+customElements.get("scheduler-planner-card-editor") || customElements.define("scheduler-planner-card-editor", Xn);
 // src/components/full-editor.ts
-var Xn = class extends C {
+var Zn = class extends C {
 	static properties = {
 		hass: { attribute: !1 },
 		config: { state: !0 }
@@ -3657,9 +3657,9 @@ var Xn = class extends C {
       label > span { font-size: 0.85rem; color: var(--sp-muted); }
     `];
 };
-customElements.get("scheduler-planner-full-editor") || customElements.define("scheduler-planner-full-editor", Xn);
+customElements.get("scheduler-planner-full-editor") || customElements.define("scheduler-planner-full-editor", Zn);
 // src/strategy.ts
-var Zn = class extends HTMLElement {
+var Qn = class extends HTMLElement {
 	static async generate(e, t) {
 		let n = e.title ?? T(t?.language ?? "en")("title");
 		return {
@@ -3674,20 +3674,20 @@ var Zn = class extends HTMLElement {
 		};
 	}
 };
-customElements.get("ll-strategy-dashboard-scheduler-planner") || customElements.define("ll-strategy-dashboard-scheduler-planner", Zn);
+customElements.get("ll-strategy-dashboard-scheduler-planner") || customElements.define("ll-strategy-dashboard-scheduler-planner", Qn);
 // src/index.ts
-var Qn = "https://github.com/aubierr/ha-scheduler-dashboard#usage", $n = [{
+var $n = "https://github.com/aubierr/ha-scheduler-dashboard#usage", er = [{
 	type: "scheduler-planner-card",
 	name: "Scheduler Dashboard – compact",
 	description: "Schedules of a room, tag or device type, with their current mode and switches.",
 	preview: !0,
-	documentationURL: Qn
+	documentationURL: $n
 }, {
 	type: "scheduler-planner",
 	name: "Scheduler Dashboard – full",
 	description: "The whole dashboard (Today, Week, All), full width, made for a computer screen.",
-	documentationURL: Qn
+	documentationURL: $n
 }];
 window.customCards = window.customCards || [];
-for (let e of $n) window.customCards.some((t) => t.type === e.type) || window.customCards.push(e);
-export { Gn as SchedulerPlanner, Jn as SchedulerPlannerCard };
+for (let e of er) window.customCards.some((t) => t.type === e.type) || window.customCards.push(e);
+export { Kn as SchedulerPlanner, Yn as SchedulerPlannerCard };

@@ -22,6 +22,10 @@ describe('conditions', () => {
     expect(conditionMet(hass, c('binary_sensor.b', 'not', 'on'))).toBe(false);
     expect(conditionMet(hass, c('climate.c', 'below', 20, 'current_temperature'))).toBe(true);
   });
+  it('lit l’état quand l’attribut vaut « state », comme le composant l’enregistre', () => {
+    expect(conditionMet(hass, c('sensor.t', 'below', 22, 'state'))).toBe(true);
+    expect(conditionMet(hass, c('binary_sensor.b', 'is', 'on', 'state'))).toBe(true);
+  });
   it('considère une entité absente ou indisponible comme non remplie', () => {
     expect(conditionMet(hass, c('sensor.down', 'not', 'on'))).toBe(false);
     expect(conditionMet(hass, c('sensor.nope', 'is', 'on'))).toBe(false);

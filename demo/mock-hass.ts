@@ -49,7 +49,7 @@ const schedules: Schedule[] = [
     tags: ['Salon'],
     timeslots: [
       { ...slot('00:00:00', '00:00:00', 'input_select.select_option', 'input_select.vmc', { option: 'Ventilation LV2' }),
-        conditions: [{ entity_id: 'sensor.salon_temperature', match_type: 'above', value: 24 }], condition_type: 'and' },
+        conditions: [{ entity_id: 'sensor.salon_temperature', attribute: 'state', match_type: 'above', value: 24 }], condition_type: 'and' },
     ],
   }),
   make('heatpump', 'Pompe à chaleur étage', {
