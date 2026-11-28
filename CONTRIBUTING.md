@@ -24,11 +24,14 @@ npm run build
 | `src/components/` | Lit components |
 | `src/i18n/` | One file per language |
 | `demo/` | Mock `hass` object used by the demo |
+| `custom_components/` | The integration (panel, card registration, setup) |
+| `tests_ha/` | Integration tests, run by CI with a real Home Assistant core |
 
 ### Pull requests
 
 - Keep each pull request focused on one change and add tests for logic in `src/model/`.
-- Run `npm test` and `npm run build`, and commit the updated `dist/` file with source changes.
+- Run `npm test` and `npm run build`, and commit the updated file in
+  `custom_components/scheduler_dashboard/frontend/` with source changes.
 - When calling `scheduler.edit`, always send `start_date` and `end_date`: the component clears omitted dates.
   Never send a `null` name.
 

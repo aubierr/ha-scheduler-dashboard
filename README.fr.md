@@ -5,7 +5,8 @@
 Un tableau de bord Home Assistant complet pour gérer les plannings du
 [composant Scheduler](https://github.com/nielsfaber/scheduler-component).
 
-[![Ouvrir dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+[![Ouvrir dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
+[![Ajouter l’intégration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
 > [!WARNING]
 > **Version précoce.** Elle n'a été testée qu'avec des données fictives, pas encore sur un vrai Home Assistant.
@@ -39,57 +40,53 @@ Un tableau de bord Home Assistant complet pour gérer les plannings du
 
 ## Installation
 
-### Avec le Marketplace (recommandé)
+Installer d'abord le [composant Scheduler](https://github.com/nielsfaber/scheduler-component) et l'ajouter dans
+**Paramètres → Appareils et services**.
 
-Depuis Home Assistant 2026.11, le Marketplace intégré remplace HACS. Cliquer sur le bouton :
+### 1. Télécharger depuis le Marketplace
 
-[![Ouvrir dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+[![Ouvrir dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
 
-Ou l'ajouter à la main :
+Cliquer sur le bouton, puis sur **Installer**, et **redémarrer Home Assistant**.
 
-1. **Paramètres → Marketplace → Ajouter depuis un lien** (*Add from link*).
-2. Saisir `https://github.com/aubierr/ha-scheduler-dashboard` et valider. Si un type est demandé, choisir **Tableau de bord**.
-3. Ouvrir **Scheduler Dashboard** et l'installer.
-4. Recharger la page du navigateur.
+À la main : **Paramètres → Marketplace → Ajouter depuis un lien** (*Add from link*), saisir `https://github.com/aubierr/ha-scheduler-dashboard`, choisir le
+type **Intégration**, puis ouvrir **Scheduler Dashboard** et l'installer. L'ajout d'un dépôt par un lien demande de
+[connecter GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github). Avant Home Assistant 2026.11, utiliser **HACS → ⋮ → Dépôts personnalisés** avec le
+type **Intégration**.
 
-L'ajout d'un dépôt par un lien demande de [connecter GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github) au Marketplace.
-Si les ressources des tableaux de bord sont gérées en YAML, ajouter la ligne affichée pendant l'installation.
+### 2. Ajouter l'intégration
 
-**Ancien Home Assistant avec HACS :** le même bouton ouvre HACS. À la main : HACS → ⋮ → **Dépôts personnalisés**,
-puis ajouter l'adresse ci-dessus avec le type **Tableau de bord**.
+[![Ajouter l’intégration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
-### Manuelle
+Ou **Paramètres → Appareils et services → Ajouter une intégration → Scheduler Dashboard**, puis valider.
 
-1. Télécharger `ha-scheduler-dashboard.js` depuis les [releases](https://github.com/aubierr/ha-scheduler-dashboard/releases)
-   (ou depuis [`dist/`](dist)) dans `config/www/`.
-2. **Paramètres → Tableaux de bord → ⋮ → Ressources** : ajouter `/local/ha-scheduler-dashboard.js`
-   comme **module JavaScript**. Le *mode avancé* du profil utilisateur peut être nécessaire pour voir ce menu.
-3. Recharger la page du navigateur.
+C'est tout : **Plannings** apparaît dans la barre latérale. La carte est enregistrée automatiquement. Si la page ne
+s'affiche pas, recharger le navigateur (ou relancer l'application mobile).
+
+> **Vous aviez la 0.1.0 ?** C'était un dépôt de type tableau de bord (JavaScript). Dans le Marketplace, le
+> désinstaller et retirer le lien du dépôt, supprimer toute ressource ajoutée à la main, puis suivre les étapes
+> ci-dessus.
+
+### Sans le Marketplace
+
+Télécharger `scheduler_dashboard.zip` depuis la [dernière release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), l'extraire dans
+`config/custom_components/scheduler_dashboard/`, redémarrer Home Assistant et faire l'étape 2.
 
 ## Utilisation
 
-### Comme tableau de bord dédié
-
-Ouvrir les tableaux de bord pour en ajouter un vide :
-
-[![Ouvrir vos tableaux de bord](https://my.home-assistant.io/badges/lovelace_dashboards.svg)](https://my.home-assistant.io/redirect/lovelace_dashboards/)
-
-Créer un tableau de bord vide, ouvrir l'éditeur de configuration brut et remplacer son contenu par :
-
-```yaml
-strategy:
-  type: custom:scheduler-planner
-```
-
-Un `title:` facultatif peut être ajouté à côté de `type:`.
-
-### Comme carte
-
-De préférence dans une vue de type *Panneau* :
+Ouvrir **Plannings** dans la barre latérale. L'interface est aussi disponible en carte, de préférence dans une vue de
+type *Panneau* :
 
 ```yaml
 type: custom:scheduler-planner
 view: week # facultatif : today (défaut), week ou all
+```
+
+Ou comme tableau de bord à part entière, dans l'éditeur de configuration brut d'un tableau de bord vide :
+
+```yaml
+strategy:
+  type: custom:scheduler-planner
 ```
 
 ## À savoir
@@ -117,7 +114,7 @@ Node.js 22.12 ou plus récent.
 npm ci
 npm run dev     # démo avec fausses données ; ajouter ?dark, ?lang=en ou ?view=week à l'adresse
 npm test
-npm run build   # produit dist/ha-scheduler-dashboard.js
+npm run build   # produit custom_components/scheduler_dashboard/frontend/
 ```
 
 Voir [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais), notamment pour ajouter une langue.

@@ -9,7 +9,8 @@
 A full Home Assistant dashboard to manage the schedules of the
 [Scheduler component](https://github.com/nielsfaber/scheduler-component).
 
-[![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+[![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
+[![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
 > [!WARNING]
 > **Early version.** It has only been tested with mock data, not yet on a real Home Assistant instance.
@@ -43,57 +44,51 @@ A full Home Assistant dashboard to manage the schedules of the
 
 ## Installation
 
-### With the Marketplace (recommended)
+Install the [Scheduler component](https://github.com/nielsfaber/scheduler-component) first and add it in
+**Settings → Devices & services**.
 
-Home Assistant 2026.11 or later has a built-in Marketplace, which replaces HACS. Click the button:
+### 1. Download from the Marketplace
 
-[![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+[![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
 
-Or add it by hand:
+Click the button, then **Install**, and **restart Home Assistant**.
 
-1. **Settings → Marketplace → Add from link**.
-2. Enter `https://github.com/aubierr/ha-scheduler-dashboard` and select **Add**. If asked for a type, choose **Dashboard**.
-3. Open **Scheduler Dashboard** and install it.
-4. Reload the browser page.
+By hand: **Settings → Marketplace → Add from link**, enter `https://github.com/aubierr/ha-scheduler-dashboard`, choose the type **Integration**, then open
+**Scheduler Dashboard** and install it. Adding a repository from a link requires
+[connecting GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github). Before Home Assistant 2026.11, use **HACS → ⋮ → Custom repositories** with the type
+**Integration**.
 
-Adding a repository from a link requires [connecting GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github) to the Marketplace.
-If your dashboard resources are managed in YAML, add the resource line shown during installation.
+### 2. Add the integration
 
-**Older Home Assistant with HACS:** the same button opens HACS. By hand: HACS → ⋮ → **Custom repositories**,
-then add the address above with the type **Dashboard**.
+[![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
-### Manual
+Or **Settings → Devices & services → Add integration → Scheduler Dashboard**, then confirm.
 
-1. Download `ha-scheduler-dashboard.js` from the [releases](https://github.com/aubierr/ha-scheduler-dashboard/releases)
-   (or from [`dist/`](dist)) into `config/www/`.
-2. **Settings → Dashboards → ⋮ → Resources**: add `/local/ha-scheduler-dashboard.js` as a **JavaScript module**.
-   You may need *Advanced mode* in your user profile to see this menu.
-3. Reload the browser page.
+That's it: **Schedules** appears in the sidebar. The card is registered automatically. If the page does not show
+up, reload the browser (or restart the mobile app).
+
+> **Coming from 0.1.0?** It was a dashboard (JavaScript) repository. In the Marketplace, uninstall it and remove the
+> repository link, delete any resource you added by hand, then follow the steps above.
+
+### Without the Marketplace
+
+Download `scheduler_dashboard.zip` from the [latest release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), extract it into
+`config/custom_components/scheduler_dashboard/`, restart Home Assistant and do step 2.
 
 ## Usage
 
-### As a dedicated dashboard
-
-Open your dashboards to add an empty one:
-
-[![Open your dashboards](https://my.home-assistant.io/badges/lovelace_dashboards.svg)](https://my.home-assistant.io/redirect/lovelace_dashboards/)
-
-Create an empty dashboard, open the raw configuration editor and replace its content with:
-
-```yaml
-strategy:
-  type: custom:scheduler-planner
-```
-
-An optional `title:` can be set next to `type:`.
-
-### As a card
-
-Best in a view of type *Panel*:
+Open **Schedules** in the sidebar. You can also use the interface as a card, preferably in a view of type *Panel*:
 
 ```yaml
 type: custom:scheduler-planner
 view: week # optional: today (default), week or all
+```
+
+Or as a dashboard of its own, in the raw configuration editor of an empty dashboard:
+
+```yaml
+strategy:
+  type: custom:scheduler-planner
 ```
 
 ## Good to know
@@ -121,7 +116,7 @@ Requires Node.js 22.12 or later.
 npm ci
 npm run dev     # demo with mock data; add ?dark, ?lang=en or ?view=week to the address
 npm test
-npm run build   # writes dist/ha-scheduler-dashboard.js
+npm run build   # writes custom_components/scheduler_dashboard/frontend/
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), including how to add a language.

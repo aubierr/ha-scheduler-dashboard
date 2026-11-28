@@ -5,7 +5,8 @@
 Un panel completo de Home Assistant para gestionar las programaciones del
 [componente Scheduler](https://github.com/nielsfaber/scheduler-component).
 
-[![Abrir en el Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+[![Abrir en el Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
+[![Añadir la integración](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
 > [!WARNING]
 > **Versión inicial.** Solo se ha probado con datos ficticios, todavía no en una instalación real de Home Assistant.
@@ -33,43 +34,33 @@ Un panel completo de Home Assistant para gestionar las programaciones del
 
 ## Instalación
 
-### Con el Marketplace (recomendado)
+Instala primero el [componente Scheduler](https://github.com/nielsfaber/scheduler-component) y añádelo en
+**Ajustes → Dispositivos y servicios**.
 
-Desde Home Assistant 2026.11, el Marketplace integrado sustituye a HACS. Pulsa el botón:
+### 1. Descargar desde el Marketplace
 
-[![Abrir en el Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+[![Abrir en el Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
 
-O añádelo a mano:
+Pulsa el botón, luego **Instalar**, y **reinicia Home Assistant**.
 
-1. **Ajustes → Marketplace → Añadir desde un enlace** (*Add from link*).
-2. Introduce `https://github.com/aubierr/ha-scheduler-dashboard` y confirma. Si pide un tipo, elige **Panel** (*Dashboard*).
-3. Abre **Scheduler Dashboard** e instálalo.
-4. Recarga la página del navegador.
+A mano: **Ajustes → Marketplace → Añadir desde un enlace** (*Add from link*), introduce `https://github.com/aubierr/ha-scheduler-dashboard`, elige el tipo
+**Integración** e instala **Scheduler Dashboard**. Para ello hay que [conectar GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github).
+Antes de Home Assistant 2026.11: **HACS → ⋮ → Repositorios personalizados**, tipo **Integración**.
 
-Para añadir un repositorio desde un enlace hay que [conectar GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github) al Marketplace.
-Si los recursos se gestionan en YAML, añade la línea que se muestra durante la instalación.
+### 2. Añadir la integración
 
-**Home Assistant anterior con HACS:** el mismo botón abre HACS. A mano: HACS → ⋮ → **Repositorios personalizados**,
-y añade la dirección anterior con el tipo **Panel** (*Dashboard*).
+[![Añadir la integración](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
-### Manual
+O bien **Ajustes → Dispositivos y servicios → Añadir integración → Scheduler Dashboard**.
 
-1. Copia `ha-scheduler-dashboard.js` desde las [releases](https://github.com/aubierr/ha-scheduler-dashboard/releases)
-   (o desde [`dist/`](dist)) en `config/www/`.
-2. **Ajustes → Paneles de control → ⋮ → Recursos:** añade `/local/ha-scheduler-dashboard.js` como
-   **módulo JavaScript**. Puede que necesites el *modo avanzado* de tu perfil.
-3. Recarga la página del navegador.
+Listo: **Programaciones** aparece en la barra lateral y la tarjeta se registra automáticamente.
+
+> **¿Vienes de la 0.1.0?** Era un repositorio de tipo panel. Desinstálalo en el Marketplace, quita el enlace del
+> repositorio y los recursos añadidos a mano, y sigue los pasos anteriores.
 
 ## Uso
 
-Como panel dedicado (crea un panel vacío y pega esto en el editor de configuración):
-
-```yaml
-strategy:
-  type: custom:scheduler-planner
-```
-
-Como tarjeta, preferiblemente en una vista de tipo *Panel*:
+Abre **Programaciones** en la barra lateral. También puede usarse como tarjeta:
 
 ```yaml
 type: custom:scheduler-planner

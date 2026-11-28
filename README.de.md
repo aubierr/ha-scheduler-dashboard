@@ -5,7 +5,8 @@
 Ein vollständiges Home-Assistant-Dashboard zur Verwaltung der Zeitpläne der
 [Scheduler-Komponente](https://github.com/nielsfaber/scheduler-component).
 
-[![Im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+[![Im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
+[![Integration hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
 > [!WARNING]
 > **Frühe Version.** Sie wurde bisher nur mit Testdaten geprüft, noch nicht auf einer echten Home-Assistant-Instanz.
@@ -33,43 +34,33 @@ Ein vollständiges Home-Assistant-Dashboard zur Verwaltung der Zeitpläne der
 
 ## Installation
 
-### Über den Marketplace (empfohlen)
+Installiere zuerst die [Scheduler-Komponente](https://github.com/nielsfaber/scheduler-component) und füge sie unter
+**Einstellungen → Geräte & Dienste** hinzu.
 
-Ab Home Assistant 2026.11 ersetzt der integrierte Marketplace HACS. Klicke auf den Button:
+### 1. Aus dem Marketplace herunterladen
 
-[![Im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=plugin)
+[![Im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
 
-Oder füge das Repository manuell hinzu:
+Klicke auf den Button, dann auf **Installieren**, und **starte Home Assistant neu**.
 
-1. **Einstellungen → Marketplace → Über Link hinzufügen** (*Add from link*).
-2. `https://github.com/aubierr/ha-scheduler-dashboard` eingeben und bestätigen. Falls nach einem Typ gefragt wird, **Dashboard** wählen.
-3. **Scheduler Dashboard** öffnen und installieren.
-4. Browserseite neu laden.
+Manuell: **Einstellungen → Marketplace → Über Link hinzufügen** (*Add from link*), `https://github.com/aubierr/ha-scheduler-dashboard` eingeben, Typ
+**Integration** wählen und **Scheduler Dashboard** installieren. Dafür muss [GitHub verbunden](https://www.home-assistant.io/integrations/marketplace/#connecting-github) werden.
+Vor Home Assistant 2026.11: **HACS → ⋮ → Benutzerdefinierte Repositories**, Typ **Integration**.
 
-Dafür muss [GitHub mit dem Marketplace verbunden](https://www.home-assistant.io/integrations/marketplace/#connecting-github) werden.
-Werden Ressourcen in YAML verwaltet, die bei der Installation angezeigte Zeile hinzufügen.
+### 2. Integration hinzufügen
 
-**Älteres Home Assistant mit HACS:** Derselbe Button öffnet HACS. Manuell: HACS → ⋮ → **Benutzerdefinierte Repositories**,
-dann die obige Adresse mit dem Typ **Dashboard** hinzufügen.
+[![Integration hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
 
-### Manuell
+Oder **Einstellungen → Geräte & Dienste → Integration hinzufügen → Scheduler Dashboard**.
 
-1. `ha-scheduler-dashboard.js` aus den [Releases](https://github.com/aubierr/ha-scheduler-dashboard/releases)
-   (oder aus [`dist/`](dist)) nach `config/www/` kopieren.
-2. **Einstellungen → Dashboards → ⋮ → Ressourcen:** `/local/ha-scheduler-dashboard.js` als
-   **JavaScript-Modul** hinzufügen. Dafür ist eventuell der *erweiterte Modus* im Benutzerprofil nötig.
-3. Browserseite neu laden.
+Fertig: **Zeitpläne** erscheint in der Seitenleiste, die Karte wird automatisch registriert.
+
+> **Von 0.1.0?** Das war ein Dashboard-Repository. Deinstalliere es im Marketplace, entferne den Repository-Link und
+> manuell angelegte Ressourcen und folge dann den Schritten oben.
 
 ## Verwendung
 
-Als eigenes Dashboard (leeres Dashboard anlegen und im Raw-Konfigurationseditor einfügen):
-
-```yaml
-strategy:
-  type: custom:scheduler-planner
-```
-
-Als Karte, am besten in einer Ansicht vom Typ *Panel*:
+Öffne **Zeitpläne** in der Seitenleiste. Auch als Karte nutzbar:
 
 ```yaml
 type: custom:scheduler-planner
