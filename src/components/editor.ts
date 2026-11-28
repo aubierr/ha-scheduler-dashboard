@@ -12,7 +12,7 @@ import {
 import { DAY, SunTimes, WEEK, clock, expandDays, formatFixed, formatSun, parseTime, resolveStop, resolveTime } from '../model/time';
 import { base } from '../styles';
 import type { Action, Condition, Draft, Hass, MatchType, RepeatType, Schedule, Slot } from '../types';
-import { actionLabel, domainStyle, friendly, icon, isPassive, scheduleName, sunTimes, toneStyle, valueLabel } from '../view';
+import { actionLabel, domainStyle, entityLabels, friendly, icon, isPassive, scheduleName, resolveEntity, sunTimes, toneStyle, valueLabel } from '../view';
 import { percent } from './day-bar';
 import { editorStyles } from './editor-styles';
 
@@ -481,18 +481,20 @@ export class SchedulerPlannerEditor extends LitElement {
     };
     const patch = (index: number, change: Partial<Condition>) =>
       apply({ conditions: shared.conditions.map((c, i) => (i === index ? { ...c, ...change } : c)) });
+    // Le champ et la liste montrent le nom de l'entité (en gras dans la liste) ; l'identifiant est affiché dessous.
+    const labels = entityLabels(this.hass);
     return html`<div class="field">
       <span>${t('conditions')}</span>
-      <datalist id="entities">${Object.keys(this.hass.states).sort().map((id) => html`<option value=${id}>${friendly(this.hass, id)}</option>`)}</datalist>
+      <datalist id="entities">${[...labels].sort((a, b) => a[1].localeCompare(b[1])).map(([id, label]) => html`<option value=${label}>${id}</option>`)}</datalist>
       ${shared.conditions.map((c, i) => {
         const known = !!this.hass.states[c.entity_id];
         const met = known && conditionMet(this.hass, c);
         const current = conditionValue(this.hass, c);
         return html`<div class="condition ${known ? (met ? 'met' : 'unmet') : ''}">
-          <input class="full" list="entities" placeholder=${t('condEntity')} aria-label=${t('condEntity')} .value=${c.entity_id}
-            @change=${(e: Event) => patch(i, { entity_id: value(e).trim(), attribute: null })} />
+          <input class="full" list="entities" placeholder=${t('condEntity')} aria-label=${t('condEntity')} .value=${labels.get(c.entity_id) ?? c.entity_id} title=${c.entity_id}
+            @change=${(e: Event) => patch(i, { entity_id: resolveEntity(this.hass, value(e), labels), attribute: null })} />
           ${known
-            ? html`<small class="cond-state">${friendly(this.hass, c.entity_id)}${usesAttribute(c) ? ` (${c.attribute})` : ''} · ${t('currently')} <b>${String(current)}</b>
+            ? html`<small class="cond-state">${c.entity_id}${usesAttribute(c) ? ` (${c.attribute})` : ''} · ${t('currently')} <b>${String(current)}</b>
                 · ${met ? t('condMet') : t('condUnmet')}</small>`
             : nothing}
           <div class="row">

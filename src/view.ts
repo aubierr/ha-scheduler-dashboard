@@ -45,6 +45,29 @@ export const scheduleDomain = (s: Schedule) => {
 export const friendly = (hass: Hass, entityId: string) =>
   (hass.states[entityId]?.attributes.friendly_name as string | undefined) ?? entityId;
 
+/**
+ * Libellé de chaque entité pour un champ de saisie : son nom, suivi de l'identifiant
+ * quand plusieurs entités portent le même nom.
+ */
+export function entityLabels(hass: Hass): Map<string, string> {
+  const ids = Object.keys(hass.states).sort();
+  const count = new Map<string, number>();
+  for (const id of ids) count.set(friendly(hass, id), (count.get(friendly(hass, id)) ?? 0) + 1);
+  return new Map(ids.map((id) => {
+    const name = friendly(hass, id);
+    return [id, name === id || count.get(name) === 1 ? name : `${name} (${id})`];
+  }));
+}
+
+/** Entité désignée par un texte saisi : un identifiant, ou un libellé de entityLabels. Sinon le texte tel quel. */
+export function resolveEntity(hass: Hass, text: string, labels = entityLabels(hass)): string {
+  const typed = text.trim();
+  if (hass.states[typed]) return typed;
+  const lower = typed.toLocaleLowerCase();
+  for (const [id, label] of labels) if (label.toLocaleLowerCase() === lower) return id;
+  return typed;
+}
+
 export const scheduleName = (hass: Hass, s: Schedule) =>
   s.name || targetsOf(s.timeslots).map((e) => friendly(hass, e)).join(', ') || s.entity_id;
 

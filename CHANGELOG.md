@@ -2,6 +2,14 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.8.1] - 2026-11-28
+
+### Changed
+
+- Editor: condition fields show the entity name instead of its ID (the ID moves to the line below). The name can be
+  typed or picked from the list, which shows names in bold with the ID below, sorted by name; entities sharing a
+  name are told apart by their ID.
+
 ## [0.8.0] - 2026-11-28
 
 ### Added

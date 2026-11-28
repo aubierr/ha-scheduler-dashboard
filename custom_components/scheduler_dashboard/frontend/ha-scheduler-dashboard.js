@@ -2148,8 +2148,24 @@ function G(e) {
 var qt = (e, t) => t(e in Kt ? `d_${e}` : "d_other"), Jt = (e) => {
 	let t = e.timeslots[0]?.actions[0];
 	return A(j(e.timeslots)[0] ?? t?.service ?? "");
-}, K = (e, t) => e.states[t]?.attributes.friendly_name ?? t, Yt = (e, t) => t.name || j(t.timeslots).map((t) => K(e, t)).join(", ") || t.entity_id;
-function Xt(e, t) {
+}, K = (e, t) => e.states[t]?.attributes.friendly_name ?? t;
+function Yt(e) {
+	let t = Object.keys(e.states).sort(), n = /* @__PURE__ */ new Map();
+	for (let r of t) n.set(K(e, r), (n.get(K(e, r)) ?? 0) + 1);
+	return new Map(t.map((t) => {
+		let r = K(e, t);
+		return [t, r === t || n.get(r) === 1 ? r : `${r} (${t})`];
+	}));
+}
+function Xt(e, t, n = Yt(e)) {
+	let r = t.trim();
+	if (e.states[r]) return r;
+	let i = r.toLocaleLowerCase();
+	for (let [e, t] of n) if (t.toLocaleLowerCase() === i) return e;
+	return r;
+}
+var Zt = (e, t) => t.name || j(t.timeslots).map((t) => K(e, t)).join(", ") || t.entity_id;
+function Qt(e, t) {
 	let n = e.entities?.[t];
 	return n?.area_id ?? (n?.device_id ? e.devices?.[n.device_id]?.area_id : null) ?? null;
 }
@@ -2157,7 +2173,7 @@ function q(e, t) {
 	let n = String(e);
 	return Object.hasOwn(pt, n) ? t(pt[n]) : n;
 }
-var Zt = {
+var $t = {
 	off: "#8a94a3",
 	eco: "#5cb878",
 	comfort: "#ee7b2d",
@@ -2166,16 +2182,16 @@ var Zt = {
 	cool: "#4f9ee8",
 	frost: "#4f9ee8",
 	air: "#2fb5ba"
-}, Qt = (e) => {
+}, en = (e) => {
 	let t = e?.service_data;
 	return ft(t?.hvac_mode ?? t?.preset_mode ?? t?.option);
 };
-function $t(e) {
-	let t = Qt(e?.actions[0]);
-	return t && Zt[t];
+function tn(e) {
+	let t = en(e?.actions[0]);
+	return t && $t[t];
 }
 var J = (e) => {
-	let t = $t(e);
+	let t = tn(e);
 	return t ? `--c:${t}` : "";
 };
 function Y(e, t) {
@@ -2191,19 +2207,19 @@ function Y(e, t) {
 	let i = n.extra && e.service_data?.[n.extra.key];
 	return i === void 0 ? t(`a_${n.label}`) : q(i, t);
 }
-var en = /\.(turn_off|close_cover|close_valve|return_to_base)$/, tn = (e) => {
+var nn = /\.(turn_off|close_cover|close_valve|return_to_base)$/, rn = (e) => {
 	let t = e.actions[0], n = t && ht(t), r = n?.field?.type === "number" ? t.service_data?.[n.field.key] : void 0;
 	return typeof r == "number" ? r : null;
 };
-function nn(e, t) {
-	if (en.test(e.actions[0]?.service ?? "") || Qt(e.actions[0]) === "off") return !0;
-	let n = tn(e);
+function an(e, t) {
+	if (nn.test(e.actions[0]?.service ?? "") || en(e.actions[0]) === "off") return !0;
+	let n = rn(e);
 	if (n === null) return !1;
-	let r = e.actions[0].service_data?.hvac_mode, i = t.filter((t) => t.actions[0]?.service === e.actions[0].service && t.actions[0].service_data?.hvac_mode === r).map(tn).filter((e) => e !== null);
+	let r = e.actions[0].service_data?.hvac_mode, i = t.filter((t) => t.actions[0]?.service === e.actions[0].service && t.actions[0].service_data?.hvac_mode === r).map(rn).filter((e) => e !== null);
 	return n === Math.min(...i) && n < Math.max(...i);
 }
 function X(e) {
-	let t = (t, n) => typeof t == "string" ? rn(e, new Date(t)) : n, n = e.states["sun.sun"]?.attributes ?? {};
+	let t = (t, n) => typeof t == "string" ? on(e, new Date(t)) : n, n = e.states["sun.sun"]?.attributes ?? {};
 	return {
 		sunrise: t(n.next_rising, 420),
 		sunset: t(n.next_setting, 1140)
@@ -2213,23 +2229,23 @@ function Z(e, t = /* @__PURE__ */ new Date()) {
 	let n = e.config?.time_zone;
 	return n ? new Date(t.toLocaleString("en-US", { timeZone: n })) : t;
 }
-function rn(e, t) {
+function on(e, t) {
 	let n = Z(e, t);
 	return n.getHours() * 60 + n.getMinutes();
 }
 // src/api.ts
-var an = (e) => e.callWS({ type: "scheduler" }), on = (e, t) => e.connection.subscribeMessage(() => t(), { type: "scheduler_updated" }), sn = (e, t) => e.callService("scheduler", "add", Vt(t)), cn = (e, t, n) => e.callService("scheduler", "edit", Ht(t, n)), ln = (e, t) => e.callService("scheduler", "remove", { entity_id: t }), un = (e, t, n) => e.callService("scheduler", "copy", {
+var sn = (e) => e.callWS({ type: "scheduler" }), cn = (e, t) => e.connection.subscribeMessage(() => t(), { type: "scheduler_updated" }), ln = (e, t) => e.callService("scheduler", "add", Vt(t)), un = (e, t, n) => e.callService("scheduler", "edit", Ht(t, n)), dn = (e, t) => e.callService("scheduler", "remove", { entity_id: t }), fn = (e, t, n) => e.callService("scheduler", "copy", {
 	entity_id: t,
 	name: n
-}), dn = (e, t) => e.callService("scheduler", "run_action", { entity_id: t }), fn = (e, t, n) => e.callService("switch", n ? "turn_on" : "turn_off", { entity_id: t }), pn = (e) => typeof e == "number" ? e : typeof e == "string" && e.trim() !== "" ? Number(e) : NaN, mn = (e) => !!e.attribute && e.attribute !== "state";
-function hn(e, t) {
+}), pn = (e, t) => e.callService("scheduler", "run_action", { entity_id: t }), mn = (e, t, n) => e.callService("switch", n ? "turn_on" : "turn_off", { entity_id: t }), hn = (e) => typeof e == "number" ? e : typeof e == "string" && e.trim() !== "" ? Number(e) : NaN, gn = (e) => !!e.attribute && e.attribute !== "state";
+function _n(e, t) {
 	let n = e.states[t.entity_id];
-	if (n) return mn(t) ? n.attributes[t.attribute] : n.state;
+	if (n) return gn(t) ? n.attributes[t.attribute] : n.state;
 }
-function gn(e, t) {
-	let n = hn(e, t);
+function vn(e, t) {
+	let n = _n(e, t);
 	if (n == null || n === "unavailable" || n === "unknown") return !1;
-	let r = pn(n), i = pn(t.value), a = !Number.isNaN(r) && !Number.isNaN(i) ? r === i : String(n) === String(t.value);
+	let r = hn(n), i = hn(t.value), a = !Number.isNaN(r) && !Number.isNaN(i) ? r === i : String(n) === String(t.value);
 	switch (t.match_type) {
 		case "is": return a;
 		case "not": return !a;
@@ -2238,28 +2254,28 @@ function gn(e, t) {
 		default: return !1;
 	}
 }
-function _n(e, t) {
-	return vn(e, t) === !1 ? (t.conditions ?? []).filter((t) => !gn(e, t)) : [];
+function yn(e, t) {
+	return bn(e, t) === !1 ? (t.conditions ?? []).filter((t) => !vn(e, t)) : [];
 }
-function vn(e, t) {
+function bn(e, t) {
 	let n = t.conditions ?? [];
 	if (!n.length) return null;
-	let r = n.map((t) => gn(e, t));
+	let r = n.map((t) => vn(e, t));
 	return t.condition_type === "or" ? r.some(Boolean) : r.every(Boolean);
 }
 // src/components/day-bar.ts
 var Q = (e) => `${e / N * 100}%`;
-function yn(e, t, n, r, i, a = !0, o = !1) {
+function xn(e, t, n, r, i, a = !0, o = !1) {
 	return y`<div class="bar" style="--c:${r}">
     ${H(e, t).map((t) => {
 		let n = e[t.index], r = Y(n.actions[0], i), s = `${R(t.start)}${t.stop === null ? "" : ` – ${R(t.stop)}`} · ${r}`;
-		return t.stop === null ? y`<i class="dot" style="left:${Q(t.start)};${a ? J(n) : ""}" title=${s}></i>` : y`<i class="seg ${nn(n, e) ? "passive" : ""}" style="left:${Q(t.start)};width:${Q(t.stop - t.start)};${a ? J(n) : ""}" title=${s}>${o && t.stop - t.start >= 60 ? y`<span>${r}</span>` : ""}</i>`;
+		return t.stop === null ? y`<i class="dot" style="left:${Q(t.start)};${a ? J(n) : ""}" title=${s}></i>` : y`<i class="seg ${an(n, e) ? "passive" : ""}" style="left:${Q(t.start)};width:${Q(t.stop - t.start)};${a ? J(n) : ""}" title=${s}>${o && t.stop - t.start >= 60 ? y`<span>${r}</span>` : ""}</i>`;
 	})}
     ${n === null ? "" : y`<b style="left:${Q(n)}"></b>`}
   </div>`;
 }
 // src/components/editor-styles.ts
-var bn = p`
+var Sn = p`
   dialog {
     position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0; width: min(540px, 100%);
     height: 100%; height: 100dvh; max-height: none; max-width: 100%; background: var(--sp-card); color: var(--sp-text); box-shadow: -8px 0 30px #0004;
@@ -2352,7 +2368,7 @@ var bn = p`
   .slots time { min-width: 110px; font-variant-numeric: tabular-nums; }
   @container (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cols > :first-child { grid-column: 1 / -1; } }
   @container (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); } .page .track { height: 64px; } }
-`, xn = () => ({
+`, Cn = () => ({
 	name: "",
 	weekdays: ["daily"],
 	start_date: null,
@@ -2360,8 +2376,8 @@ var bn = p`
 	slots: [],
 	repeat_type: "repeat",
 	tags: []
-}), $ = (e) => e.target.value, Sn = class extends w {
-	static styles = [Wt, bn];
+}), $ = (e) => e.target.value, wn = class extends w {
+	static styles = [Wt, Sn];
 	static properties = {
 		hass: { attribute: !1 },
 		schedule: { attribute: !1 },
@@ -2384,11 +2400,11 @@ var bn = p`
 	drag;
 	pendingTargets = [];
 	constructor() {
-		super(), this.schedule = null, this.draft = xn(), this.initialSlot = 0, this.page = !1, this.selected = 0, this.query = this.tagText = this.error = "", this.armed = "", this.busy = this.attempted = !1;
+		super(), this.schedule = null, this.draft = Cn(), this.initialSlot = 0, this.page = !1, this.selected = 0, this.query = this.tagText = this.error = "", this.armed = "", this.busy = this.attempted = !1;
 	}
 	willUpdate(e) {
 		if (!this.initial) {
-			this.draft = this.schedule ? Ut(this.schedule) : xn();
+			this.draft = this.schedule ? Ut(this.schedule) : Cn();
 			let e = H(this.draft.slots, X(this.hass));
 			this.selected = Math.max(0, e.findIndex((e) => e.index === this.initialSlot)), this.draft.slots = kt(this.draft.slots, X(this.hass)), this.tagText = this.draft.tags.join(", "), this.initial = JSON.stringify(this.draft);
 		}
@@ -2431,14 +2447,14 @@ var bn = p`
 	async save() {
 		if (this.attempted = !0, zt(this.draft, X(this.hass))) return;
 		let e = this.draft;
-		await this.call(() => this.schedule ? cn(this.hass, this.schedule, e) : sn(this.hass, e)) && this.close(!0);
+		await this.call(() => this.schedule ? un(this.hass, this.schedule, e) : ln(this.hass, e)) && this.close(!0);
 	}
 	async deleteSchedule() {
-		this.armed === "delete" ? await this.call(() => ln(this.hass, this.schedule.entity_id)) && this.close(!0) : this.armed = "delete";
+		this.armed === "delete" ? await this.call(() => dn(this.hass, this.schedule.entity_id)) && this.close(!0) : this.armed = "delete";
 	}
 	async duplicate(e) {
-		let t = `${Yt(this.hass, this.schedule)} ${e("copySuffix")}`;
-		await this.call(() => un(this.hass, this.schedule.entity_id, t)) && this.close(!0);
+		let t = `${Zt(this.hass, this.schedule)} ${e("copySuffix")}`;
+		await this.call(() => fn(this.hass, this.schedule.entity_id, t)) && this.close(!0);
 	}
 	get targets() {
 		return j(this.draft.slots);
@@ -2476,7 +2492,7 @@ var bn = p`
         </span>`)}
       </div>
       ${l.map(([n, i]) => y`<p class="shared small">${W(r)}
-        <span>${t.length > 1 ? `${K(this.hass, n)} · ` : ""}${e("conflictWith")} ${i.map((e) => Yt(this.hass, e)).join(", ")}</span></p>`)}
+        <span>${t.length > 1 ? `${K(this.hass, n)} · ` : ""}${e("conflictWith")} ${i.map((e) => Zt(this.hass, e)).join(", ")}</span></p>`)}
       ${n ? y`<p class="muted small">${e("lockedDevices")}</p>` : y`<input type="search" class="full" placeholder=${e("searchDevice")} .value=${this.query} @input=${(e) => this.query = $(e)} />
             ${c ? y`<ul class="results">
                   ${s.slice(0, 40).map((n) => y`<li>
@@ -2555,7 +2571,7 @@ var bn = p`
 			t.target === t.currentTarget && !o && this.add("range", e, this.minuteAt(t));
 		}}>
         ${H(n, e).map((r) => {
-			let i = n[r.index], a = Y(i.actions[0], t), o = `${R(r.start)}${r.stop === null ? "" : ` – ${R(r.stop)}`} · ${a}`, s = `${r.index === this.selected ? "sel" : ""} ${nn(i, n) ? "passive" : ""}`;
+			let i = n[r.index], a = Y(i.actions[0], t), o = `${R(r.start)}${r.stop === null ? "" : ` – ${R(r.stop)}`} · ${a}`, s = `${r.index === this.selected ? "sel" : ""} ${an(i, n) ? "passive" : ""}`;
 			if (r.stop === null) return y`<button class="point ${s}" style="left:${Q(r.start)};${J(i)}" title=${o} aria-label=${o}
               @click=${() => this.selected = r.index}></button>`;
 			let c = (t) => P(i[t]).type === "sun" ? x : y`<i class="handle ${t}"
@@ -2701,36 +2717,36 @@ var bn = p`
 		}, r = (e, r) => n({ conditions: t.conditions.map((t, n) => n === e ? {
 			...t,
 			...r
-		} : t) });
+		} : t) }), i = Yt(this.hass);
 		return y`<div class="field">
       <span>${e("conditions")}</span>
-      <datalist id="entities">${Object.keys(this.hass.states).sort().map((e) => y`<option value=${e}>${K(this.hass, e)}</option>`)}</datalist>
-      ${t.conditions.map((i, a) => {
-			let o = !!this.hass.states[i.entity_id], s = o && gn(this.hass, i), c = hn(this.hass, i);
-			return y`<div class="condition ${o ? s ? "met" : "unmet" : ""}">
-          <input class="full" list="entities" placeholder=${e("condEntity")} aria-label=${e("condEntity")} .value=${i.entity_id}
-            @change=${(e) => r(a, {
-				entity_id: $(e).trim(),
+      <datalist id="entities">${[...i].sort((e, t) => e[1].localeCompare(t[1])).map(([e, t]) => y`<option value=${t}>${e}</option>`)}</datalist>
+      ${t.conditions.map((a, o) => {
+			let s = !!this.hass.states[a.entity_id], c = s && vn(this.hass, a), l = _n(this.hass, a);
+			return y`<div class="condition ${s ? c ? "met" : "unmet" : ""}">
+          <input class="full" list="entities" placeholder=${e("condEntity")} aria-label=${e("condEntity")} .value=${i.get(a.entity_id) ?? a.entity_id} title=${a.entity_id}
+            @change=${(e) => r(o, {
+				entity_id: Xt(this.hass, $(e), i),
 				attribute: null
 			})} />
-          ${o ? y`<small class="cond-state">${K(this.hass, i.entity_id)}${mn(i) ? ` (${i.attribute})` : ""} · ${e("currently")} <b>${String(c)}</b>
-                · ${e(s ? "condMet" : "condUnmet")}</small>` : x}
+          ${s ? y`<small class="cond-state">${a.entity_id}${gn(a) ? ` (${a.attribute})` : ""} · ${e("currently")} <b>${String(l)}</b>
+                · ${e(c ? "condMet" : "condUnmet")}</small>` : x}
           <div class="row">
-            <select @change=${(e) => r(a, { match_type: $(e) })}>
+            <select @change=${(e) => r(o, { match_type: $(e) })}>
               ${[
 				"is",
 				"not",
 				"below",
 				"above"
-			].map((t) => y`<option value=${t} ?selected=${t === i.match_type}>${e(t)}</option>`)}
+			].map((t) => y`<option value=${t} ?selected=${t === a.match_type}>${e(t)}</option>`)}
             </select>
-            <input class="grow" placeholder=${e("condValue")} aria-label=${e("condValue")} .value=${String(i.value)}
+            <input class="grow" placeholder=${e("condValue")} aria-label=${e("condValue")} .value=${String(a.value)}
               @change=${(e) => {
-				let t = $(e).trim(), n = (i.match_type === "below" || i.match_type === "above") && t !== "" && !Number.isNaN(Number(t));
-				r(a, { value: n ? Number(t) : t });
+				let t = $(e).trim(), n = (a.match_type === "below" || a.match_type === "above") && t !== "" && !Number.isNaN(Number(t));
+				r(o, { value: n ? Number(t) : t });
 			}} />
             <button class="btn danger" aria-label=${e("delete")}
-              @click=${() => n({ conditions: t.conditions.filter((e, t) => t !== a) })}>${W(f)}</button>
+              @click=${() => n({ conditions: t.conditions.filter((e, t) => t !== o) })}>${W(f)}</button>
           </div>
         </div>`;
 		})}
@@ -2789,7 +2805,7 @@ var bn = p`
         title=${e("delete")} aria-label=${this.armed === "delete" ? e("confirmDelete") : e("delete")}>${W(f)}${this.armed === "delete" ? e("confirmDelete") : x}</button>
       <button class="btn" ?disabled=${this.busy || this.dirty} title=${e("duplicate")} aria-label=${e("duplicate")} @click=${() => this.duplicate(e)}>${W("M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z")}</button>
       <button class="btn" ?disabled=${this.busy || this.dirty} title=${e("run")} aria-label=${e("run")}
-        @click=${() => this.call(() => dn(this.hass, this.schedule.entity_id))}>${W(l)}</button>` : x;
+        @click=${() => this.call(() => pn(this.hass, this.schedule.entity_id))}>${W(l)}</button>` : x;
 	}
 	messages(e, t) {
 		return y`${t ? y`<p class="problem" role="alert">${e(`err_${t}`)}</p>` : x}
@@ -2807,7 +2823,7 @@ var bn = p`
 		return y`<div class="page">
       <div class="page-head">
         <button class="btn" @click=${() => this.close()}>${W("M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z")} ${e("back")}</button>
-        <h2>${this.schedule ? Yt(this.hass, this.schedule) : e("new")}</h2>
+        <h2>${this.schedule ? Zt(this.hass, this.schedule) : e("new")}</h2>
         ${this.actions(e)}
         <button class="btn" @click=${() => this.close()}>${e("cancel")}</button>
         <button class="btn primary" ?disabled=${this.busy} @click=${() => this.save()}>${e("save")}</button>
@@ -2838,7 +2854,7 @@ var bn = p`
 			e.preventDefault(), this.close();
 		}}>
       <header>
-        <h2>${this.schedule ? Yt(this.hass, this.schedule) : e("new")}</h2>
+        <h2>${this.schedule ? Zt(this.hass, this.schedule) : e("new")}</h2>
         <button class="btn" aria-label=${e("close")} @click=${() => this.close()}>${W(i)}</button>
       </header>
       <div class="body">
@@ -2861,16 +2877,16 @@ var bn = p`
     </dialog>`;
 	}
 };
-customElements.get("scheduler-planner-editor") || customElements.define("scheduler-planner-editor", Sn);
+customElements.get("scheduler-planner-editor") || customElements.define("scheduler-planner-editor", wn);
 // src/model/applied.ts
-var Cn = /* @__PURE__ */ new Set([
+var Tn = /* @__PURE__ */ new Set([
 	"light",
 	"switch",
 	"input_boolean",
 	"fan",
 	"humidifier"
 ]);
-function wn(e) {
+function En(e) {
 	let t = e.entity_id;
 	if (!t) return null;
 	let [n, r] = e.service.split(".");
@@ -2897,30 +2913,30 @@ function wn(e) {
 		case "valve.open_valve": return a("open", "opening");
 		case "valve.close_valve": return a("closed", "closing");
 	}
-	return Cn.has(n) && r === "turn_on" ? a("on") : Cn.has(n) && r === "turn_off" ? a("off") : null;
+	return Tn.has(n) && r === "turn_on" ? a("on") : Tn.has(n) && r === "turn_off" ? a("off") : null;
 }
-var Tn = (e, t) => {
+var Dn = (e, t) => {
 	let n = typeof e == "number" ? e : typeof e == "string" && e.trim() !== "" ? Number(e) : NaN, r = typeof t == "number" ? t : Number(t);
 	return !Number.isNaN(n) && !Number.isNaN(r) ? n === r : String(e) === String(t);
 };
-function En(e, t) {
-	let n = wn(t);
+function On(e, t) {
+	let n = En(t);
 	if (!n) return null;
 	let r = e.states[n.entity_id];
 	if (!r || r.state === "unavailable" || r.state === "unknown") return null;
 	let i = n.attribute ? r.attributes[n.attribute] : r.state;
-	return i == null || n.values.some((e) => Tn(i, e)) ? null : {
+	return i == null || n.values.some((e) => Dn(i, e)) ? null : {
 		entity_id: n.entity_id,
 		actual: i
 	};
 }
 // src/components/items.ts
-function Dn(e, t) {
+function kn(e, t) {
 	return t.map((t) => {
-		let n = e.states[t.entity_id], r = n?.attributes.next_trigger ? new Date(n.attributes.next_trigger) : null, i = n ? n.state !== "off" : t.enabled, a = [...new Set(j(t.timeslots).map((t) => Xt(e, t)).filter((e) => !!e))];
+		let n = e.states[t.entity_id], r = n?.attributes.next_trigger ? new Date(n.attributes.next_trigger) : null, i = n ? n.state !== "off" : t.enabled, a = [...new Set(j(t.timeslots).map((t) => Qt(e, t)).filter((e) => !!e))];
 		return {
 			schedule: t,
-			name: Yt(e, t),
+			name: Zt(e, t),
 			domain: Jt(t),
 			areas: a,
 			rooms: a.map((t) => e.areas?.[t]?.name).filter((e) => !!e),
@@ -2931,14 +2947,14 @@ function Dn(e, t) {
 		};
 	});
 }
-function On(e, t, n) {
-	let r = R(rn(e, t));
+function An(e, t, n) {
+	let r = R(on(e, t));
 	return Z(e, t).toDateString() === Z(e).toDateString() ? r : `${t.toLocaleDateString(n, {
 		weekday: "short",
 		timeZone: e.config?.time_zone
 	})} ${r}`;
 }
-function kn(e, t, n) {
+function jn(e, t, n) {
 	for (let n of [
 		"daily",
 		"workday",
@@ -2955,26 +2971,26 @@ function kn(e, t, n) {
 	];
 	return r.filter((t) => e.includes(t)).map((e) => new Date(2024, 0, 1 + r.indexOf(e)).toLocaleDateString(n, { weekday: "short" })).join(" ");
 }
-function An(e, t, n) {
+function Mn(e, t, n) {
 	let r = Z(e);
 	return t.enabled && jt(t.schedule, r) ? At(t.schedule.timeslots, n, r.getHours() * 60 + r.getMinutes()) : null;
 }
-function jn(e, t, n) {
+function Nn(e, t, n) {
 	if (!t.enabled || t.state === "unavailable") return null;
-	let r = An(e, t, n);
-	return r ? vn(e, r) === !1 ? "blocked" : "running" : null;
+	let r = Mn(e, t, n);
+	return r ? bn(e, r) === !1 ? "blocked" : "running" : null;
 }
-var Mn = 2, Nn = (e) => `${e.service}|${JSON.stringify(e.service_data ?? {})}`;
-function Pn(e, t, n) {
+var Pn = 2, Fn = (e) => `${e.service}|${JSON.stringify(e.service_data ?? {})}`;
+function In(e, t, n) {
 	let r = Z(e), i = r.getHours() * 60 + r.getMinutes(), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map();
 	for (let r of t) {
-		let t = jn(e, r, n), i = t ? An(e, r, n) : null;
+		let t = Nn(e, r, n), i = t ? Mn(e, r, n) : null;
 		t === "running" && i && a.set(r.schedule.schedule_id, {
 			item: r,
 			slot: i
 		}), o.set(r.schedule.schedule_id, {
 			live: t,
-			blocking: t === "blocked" && i ? _n(e, i) : [],
+			blocking: t === "blocked" && i ? yn(e, i) : [],
 			drift: null,
 			conflicts: []
 		});
@@ -2982,23 +2998,23 @@ function Pn(e, t, n) {
 	let s = [...a.values()];
 	for (let { item: t, slot: r } of s) {
 		let a = o.get(t.schedule.schedule_id);
-		if (a.conflicts = s.filter((e) => e.item !== t).filter((e) => r.actions.some((t) => t.entity_id && e.slot.actions.some((e) => e.entity_id === t.entity_id && Nn(t) !== Nn(e)))).map((e) => e.item), a.conflicts.length) continue;
+		if (a.conflicts = s.filter((e) => e.item !== t).filter((e) => r.actions.some((t) => t.entity_id && e.slot.actions.some((e) => e.entity_id === t.entity_id && Fn(t) !== Fn(e)))).map((e) => e.item), a.conflicts.length) continue;
 		let c = H(t.schedule.timeslots, n).find((e) => t.schedule.timeslots[e.index] === r)?.start;
-		c !== void 0 && i - c < Mn || (a.drift = r.actions.map((t) => En(e, t)).find((e) => e) ?? null);
+		c !== void 0 && i - c < Pn || (a.drift = r.actions.map((t) => On(e, t)).find((e) => e) ?? null);
 	}
 	return o;
 }
-var Fn = (e) => e?.conflicts.length ? "conflict" : e?.drift ? "drift" : e?.live ?? null;
-function In(e, t, n, r) {
-	let i = Fn(e);
+var Ln = (e) => e?.conflicts.length ? "conflict" : e?.drift ? "drift" : e?.live ?? null;
+function Rn(e, t, n, r) {
+	let i = Ln(e);
 	return !e || !i ? "" : [{
 		running: r("liveRunning"),
 		blocked: r("liveBlocked"),
 		drift: r("drift"),
 		conflict: r("conflict")
-	}[i], ...e.conflicts.length ? [`${r("conflictWith")} ${e.conflicts.map((e) => e.name).join(", ")}`] : e.drift ? [`${r("deviceIs")} ${zn(n, e.drift, r, j(t.schedule.timeslots).length > 1)}`] : e.blocking.map((e) => Rn(n, e, r))].join("\n");
+	}[i], ...e.conflicts.length ? [`${r("conflictWith")} ${e.conflicts.map((e) => e.name).join(", ")}`] : e.drift ? [`${r("deviceIs")} ${Vn(n, e.drift, r, j(t.schedule.timeslots).length > 1)}`] : e.blocking.map((e) => Bn(n, e, r))].join("\n");
 }
-function Ln(e, t, n, r) {
+function zn(e, t, n, r) {
 	let i = e.states[t];
 	try {
 		if (i && r && e.formatEntityAttributeValue) return e.formatEntityAttributeValue(i, r, n);
@@ -3006,55 +3022,55 @@ function Ln(e, t, n, r) {
 	} catch {}
 	return String(n);
 }
-function Rn(e, t, n) {
-	let r = mn(t) ? t.attribute : null, i = K(e, t.entity_id) + (r ? ` (${r})` : ""), a = hn(e, t), o = (n) => Ln(e, t.entity_id, n, r);
+function Bn(e, t, n) {
+	let r = gn(t) ? t.attribute : null, i = K(e, t.entity_id) + (r ? ` (${r})` : ""), a = _n(e, t), o = (n) => zn(e, t.entity_id, n, r);
 	return `${i} : ${a === void 0 ? "?" : o(a)} (${n("expected")} ${n(t.match_type)} ${o(t.value)})`;
 }
-function zn(e, t, n, r) {
-	let i = q(t.actual, n), a = i === String(t.actual) ? Ln(e, t.entity_id, t.actual) : i;
+function Vn(e, t, n, r) {
+	let i = q(t.actual, n), a = i === String(t.actual) ? zn(e, t.entity_id, t.actual) : i;
 	return r ? `${K(e, t.entity_id)} : ${a}` : a;
 }
-var Bn = (e) => e.rooms[0] ?? e.schedule.tags[0] ?? "";
-function Vn(e, t, n, r, i) {
+var Hn = (e) => e.rooms[0] ?? e.schedule.tags[0] ?? "";
+function Un(e, t, n, r, i) {
 	if (!t.enabled) return r("disabled");
 	if (t.state === "unavailable") return r("unavailable");
 	if (t.state === "completed") return r("completed");
-	let a = [], o = An(e, t, n);
+	let a = [], o = Mn(e, t, n);
 	o && a.push(`${Y(o.actions[0], r)} (${r("now").toLowerCase()})`);
 	let s = t.nextSlot === null ? void 0 : t.schedule.timeslots[t.nextSlot];
 	if (t.next && s) {
-		let n = Y(s.actions[0], r), c = On(e, t.next, i);
+		let n = Y(s.actions[0], r), c = An(e, t.next, i);
 		if (o && n === Y(o.actions[0], r)) return `${n} ${r("until")} ${c}`;
 		a.push(`${o ? `${r("then")} ` : ""}${n} · ${c}`);
 	}
 	return a.join(" · ") || r("nothing");
 }
-async function Hn(e, t, n) {
+async function Wn(e, t, n) {
 	let r = n.target;
 	try {
-		return await fn(e, t.schedule.entity_id, r.checked), "";
+		return await mn(e, t.schedule.entity_id, r.checked), "";
 	} catch (e) {
 		return r.checked = t.enabled, e?.message ?? String(e);
 	}
 }
-var Un = (e, t) => (!t.area || e.areas.includes(t.area)) && (!t.tag || e.schedule.tags.includes(t.tag)) && (!t.domain || e.domain === t.domain) && (!t.hide_disabled || e.enabled), Wn = (e, t) => Number(t.enabled) - Number(e.enabled) || (e.next?.getTime() ?? 1e400) - (t.next?.getTime() ?? 1e400) || e.name.localeCompare(t.name);
+var Gn = (e, t) => (!t.area || e.areas.includes(t.area)) && (!t.tag || e.schedule.tags.includes(t.tag)) && (!t.domain || e.domain === t.domain) && (!t.hide_disabled || e.enabled), Kn = (e, t) => Number(t.enabled) - Number(e.enabled) || (e.next?.getTime() ?? 1e400) - (t.next?.getTime() ?? 1e400) || e.name.localeCompare(t.name);
 // src/components/live.ts
-function Gn(e, t) {
+function qn(e, t) {
 	return e === "running" ? y`<span class="live running" title=${t("runningHelp")}><i></i>${t("liveRunning")}</span>` : e === "blocked" ? y`<span class="live blocked" title=${t("blockedHelp")}>${W("M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16")}${t("liveBlocked")}</span>` : x;
 }
-function Kn(e, t, n, i) {
+function Jn(e, t, n, i) {
 	if (!e?.live) return x;
-	let a = e.blocking.map((e) => Rn(n, e, i));
+	let a = e.blocking.map((e) => Bn(n, e, i));
 	return y`
-    ${e.conflicts.length ? y`<span class="live conflict" title=${i("conflictHelp")}>${W(r)}${i("conflict")}</span>` : e.drift ? y`<span class="live drift" title=${i("driftHelp")}>${W("M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z")}${i("drift")}</span>` : Gn(e.live, i)}
+    ${e.conflicts.length ? y`<span class="live conflict" title=${i("conflictHelp")}>${W(r)}${i("conflict")}</span>` : e.drift ? y`<span class="live drift" title=${i("driftHelp")}>${W("M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z")}${i("drift")}</span>` : qn(e.live, i)}
     ${a.length > 1 ? y`<details class="why" @click=${(e) => e.stopPropagation()}>
           <summary>${a[0]} <b>+${a.length - 1}</b></summary>
           ${a.slice(1).map((e) => y`<span>${e}</span>`)}
         </details>` : a.length ? y`<span class="why">${a[0]}</span>` : x}
-    ${e.conflicts.length ? y`<span class="why" title=${i("conflictHelp")}>${i("conflictWith")} ${e.conflicts.map((e) => e.name).join(", ")}</span>` : e.drift ? y`<span class="why" title=${i("driftHelp")}>${i("deviceIs")} ${zn(n, e.drift, i, j(t.schedule.timeslots).length > 1)}</span>` : x}
+    ${e.conflicts.length ? y`<span class="why" title=${i("conflictHelp")}>${i("conflictWith")} ${e.conflicts.map((e) => e.name).join(", ")}</span>` : e.drift ? y`<span class="why" title=${i("driftHelp")}>${i("deviceIs")} ${Vn(n, e.drift, i, j(t.schedule.timeslots).length > 1)}</span>` : x}
   `;
 }
-var qn = p`
+var Yn = p`
   .live { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 1px 8px 1px 6px; border-radius: 99px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
   .live svg { width: 14px; height: 14px; }
   .live.running { color: color-mix(in srgb, #1f8a3e 75%, var(--sp-text)); background: #3fb25a26; }
@@ -3075,10 +3091,10 @@ var qn = p`
   @media (prefers-reduced-motion: reduce) { .live.running i { animation: none; } }
 `;
 // src/components/table.ts
-function Jn(e, t) {
+function Xn(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e) {
-		let e = Bn(t), r = e.toLocaleLowerCase(), i = n.get(r);
+		let e = Hn(t), r = e.toLocaleLowerCase(), i = n.get(r);
 		i ? (i.items.push(t), t.rooms[0] && (i.label = t.rooms[0])) : n.set(r, {
 			label: e,
 			items: [t]
@@ -3086,8 +3102,8 @@ function Jn(e, t) {
 	}
 	return [...n.values()].sort((e, t) => e.label === "" ? 1 : t.label === "" ? -1 : e.label.localeCompare(t.label)).map(({ label: e, items: n }) => [e, n.sort(t)]);
 }
-function Yn(e, t) {
-	let { path: n, color: r } = G(e.domain), i = Z(t.hass), a = An(t.hass, e, t.sun), o = e.enabled ? r : "#8a94a3", s = e.enabled ? $t(a ?? void 0) ?? r : o, c = jt(e.schedule, i) ? i.getHours() * 60 + i.getMinutes() : null, l = t.insights.get(e.schedule.schedule_id), u = Fn(l) ?? "";
+function Zn(e, t) {
+	let { path: n, color: r } = G(e.domain), i = Z(t.hass), a = Mn(t.hass, e, t.sun), o = e.enabled ? r : "#8a94a3", s = e.enabled ? tn(a ?? void 0) ?? r : o, c = jt(e.schedule, i) ? i.getHours() * 60 + i.getMinutes() : null, l = t.insights.get(e.schedule.schedule_id), u = Ln(l) ?? "";
 	return y`<div class="trow ${e.enabled ? "" : "off"} ${u}" style="--c:${o};--b:${s}">
     <button class="open" aria-label="${t.t("edit")} ${e.name}" @click=${() => t.onOpen(e.schedule)}></button>
     <div class="tname">
@@ -3100,16 +3116,16 @@ function Yn(e, t) {
             </small>` : x}
       </span>
     </div>
-    <span class="tdays">${kn(e.schedule.weekdays, t.t, t.language)}</span>
-    <span class="tstatus">${Kn(l, e, t.hass, t.t)}<span>${Vn(t.hass, e, t.sun, t.t, t.language)}</span></span>
-    <div class="tbar">${yn(e.schedule.timeslots, t.sun, c, o, t.t, e.enabled, !0)}</div>
+    <span class="tdays">${jn(e.schedule.weekdays, t.t, t.language)}</span>
+    <span class="tstatus">${Jn(l, e, t.hass, t.t)}<span>${Un(t.hass, e, t.sun, t.t, t.language)}</span></span>
+    <div class="tbar">${xn(e.schedule.timeslots, t.sun, c, o, t.t, e.enabled, !0)}</div>
     <label class="switch">
       <input type="checkbox" role="switch" .checked=${e.enabled} aria-label=${e.name} @change=${(n) => t.onToggle(e, n)} />
       <span></span>
     </label>
   </div>`;
 }
-function Xn(e) {
+function Qn(e) {
 	return y`<div class="table">
     <div class="thead" aria-hidden="true">
       <span>${e.t("name")}</span><span>${e.t("days")}</span><span>${e.t("state")}</span>
@@ -3126,13 +3142,13 @@ function Xn(e) {
 	].map((e) => y`<span class=${e % 6 ? "minor" : ""} style="left:${e / 24 * 100}%">${e}h</span>`)}</div>
       <span></span>
     </div>
-    ${Jn(e.items, e.compare).map(([t, n]) => y`<section class="tgroup">
+    ${Xn(e.items, e.compare).map(([t, n]) => y`<section class="tgroup">
       <h3>${t || e.t("noRoom")} <span class="muted">${n.length}</span></h3>
-      ${n.map((t) => Yn(t, e))}
+      ${n.map((t) => Zn(t, e))}
     </section>`)}
   </div>`;
 }
-var Zn = p`
+var $n = p`
   .tgroup h3 { display: flex; align-items: center; gap: 6px; }
   .table {
     --cols: minmax(220px, 1.4fr) 120px minmax(170px, 1fr) minmax(260px, 2.2fr) 48px;
@@ -3186,7 +3202,7 @@ var Zn = p`
     .tbar .bar { height: 12px; }
     .tbar .bar .seg span { display: none; }
   }
-`, Qn = class extends w {
+`, er = class extends w {
 	static properties = {
 		hass: { attribute: !1 },
 		schedules: { state: !0 },
@@ -3208,36 +3224,36 @@ var Zn = p`
 		this.hass && !this.unsubscribe && this.isConnected && this.connect();
 	}
 	connect() {
-		!this.unsubscribe && this.hass && (this.unsubscribe = on(this.hass, () => this.load()), this.unsubscribe.catch(() => this.failed = !0), this.load());
+		!this.unsubscribe && this.hass && (this.unsubscribe = cn(this.hass, () => this.load()), this.unsubscribe.catch(() => this.failed = !0), this.load());
 	}
 	async load() {
 		let e = ++this.request;
 		try {
-			let t = await an(this.hass);
+			let t = await sn(this.hass);
 			if (e !== this.request) return;
 			this.schedules = t, this.failed = !1;
 		} catch {
 			e === this.request && (this.failed = !0);
 		}
 	}
-}, $n = (e) => typeof e == "string" && e !== "" && e !== "0.8.0";
+}, tr = (e) => typeof e == "string" && e !== "" && e !== "0.8.1";
 // src/model/week.ts
-function er(e, t = 0) {
+function nr(e, t = 0) {
 	let n = new Date(e.getFullYear(), e.getMonth(), e.getDate(), 12);
 	return n.setDate(n.getDate() - (n.getDay() + 6) % 7 + t * 7), Array.from({ length: 7 }, (e, t) => {
 		let r = new Date(n);
 		return r.setDate(n.getDate() + t), r;
 	});
 }
-function tr(e, t) {
+function rr(e, t) {
 	return t.map((t) => ({
 		date: t,
 		items: e.filter((e) => jt(e.schedule, t))
 	}));
 }
 // src/components/week-view.ts
-var nr = (e) => [e.start, e.stop].some((e) => !!e && P(e).type === "sun");
-function rr(e, t, n = !1) {
+var ir = (e) => [e.start, e.stop].some((e) => !!e && P(e).type === "sun");
+function ar(e, t, n = !1) {
 	let { path: r, color: i } = G(e.domain), a = e.schedule.timeslots, o = n ? e.live : null;
 	return y`<div class="lane ${e.enabled ? "" : "off"} ${o ?? ""}" title=${o && e.note ? e.note : ""} style="--c:${e.enabled ? i : "#8a94a3"}">
     <button class="lane-name" title=${e.enabled ? [e.name, o ? e.note : ""].filter(Boolean).join("\n") : `${e.name} (${t.t("disabled")})`} @click=${() => t.onOpen(e.schedule)}>
@@ -3245,7 +3261,7 @@ function rr(e, t, n = !1) {
     </button>
     <div class="lane-track">
       ${H(a, t.sun).map((n) => {
-		let r = a[n.index], i = Y(r.actions[0], t.t), o = nr(r) ? "≈ " : "", s = `${e.name} · ${o}${R(n.start)}${n.stop === null ? "" : ` – ${R(n.stop)}`} · ${i}`, c = nn(r, a) ? "passive" : "", l = () => t.onOpen(e.schedule, n.index), u = e.enabled ? J(r) : "";
+		let r = a[n.index], i = Y(r.actions[0], t.t), o = ir(r) ? "≈ " : "", s = `${e.name} · ${o}${R(n.start)}${n.stop === null ? "" : ` – ${R(n.stop)}`} · ${i}`, c = an(r, a) ? "passive" : "", l = () => t.onOpen(e.schedule, n.index), u = e.enabled ? J(r) : "";
 		return n.stop === null ? y`<button class="mark ${c} ${n.start > 1200 ? "flip" : ""}" style="left:${Q(n.start)};${u}" title=${s} aria-label=${s} @click=${l}>
             <span>${R(n.start)} ${i}</span>
           </button>` : y`<button class="block ${c}" style="left:${Q(n.start)};width:${Q(Math.max(0, n.stop - n.start))};${u}"
@@ -3254,15 +3270,15 @@ function rr(e, t, n = !1) {
     </div>
   </div>`;
 }
-function ir(e, t, n) {
+function or(e, t, n) {
 	let r;
 	return e.map((e) => {
 		let i = (e.group ?? "").toLocaleLowerCase(), a = i === r ? x : y`<h3 class="lane-group">${e.group || t.t("noRoom")}</h3>`;
-		return r = i, [a, rr(e, t, n)];
+		return r = i, [a, ar(e, t, n)];
 	});
 }
-function ar(e) {
-	let t = er(e.now, e.offset), n = B(e.now), r = e.now.getHours() * 60 + e.now.getMinutes(), i = tr(e.items.filter((t) => e.showDisabled || t.enabled).sort((e, t) => {
+function sr(e) {
+	let t = nr(e.now, e.offset), n = B(e.now), r = e.now.getHours() * 60 + e.now.getMinutes(), i = rr(e.items.filter((t) => e.showDisabled || t.enabled).sort((e, t) => {
 		let n = (e.group ?? "").toLocaleLowerCase(), r = (t.group ?? "").toLocaleLowerCase();
 		return (n === r ? 0 : n === "" ? 1 : r === "" ? -1 : n.localeCompare(r)) || e.name.localeCompare(t.name);
 	}), t), a = (t) => t.toLocaleDateString(e.language, {
@@ -3310,16 +3326,16 @@ function ar(e) {
 		})}
             ${i ? y`<span class="chip">${e.t("today")}</span>` : x}</h2>
           <div class="lanes">
-            ${t.items.length ? ir(t.items, e, i) : y`<p class="muted small">${e.t("emptyDay")}</p>`}
+            ${t.items.length ? or(t.items, e, i) : y`<p class="muted small">${e.t("emptyDay")}</p>`}
             ${i && t.items.length ? y`<div class="now-layer" aria-hidden="true"><i style="left:${Q(r)}"></i></div>` : x}
           </div>
         </section>`;
 	})}
     </div>
-    ${o.some((e) => e.items.some((e) => e.schedule.timeslots.some(nr))) ? y`<p class="muted small">${e.t("sunApprox")}</p>` : x}
+    ${o.some((e) => e.items.some((e) => e.schedule.timeslots.some(ir))) ? y`<p class="muted small">${e.t("sunApprox")}</p>` : x}
   `;
 }
-var or = p`
+var cr = p`
   @container (max-width: 1100px) { .week-grid { --name: 220px; } }
   .week-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
   .week-bar strong { min-width: 190px; text-align: center; }
@@ -3383,7 +3399,7 @@ var or = p`
     /* Le trait « maintenant » traverse aussi les noms : il est atténué. */
     .now-layer { left: 8px; opacity: 0.55; }
   }
-`, sr = class extends Qn {
+`, lr = class extends er {
 	static properties = {
 		narrow: { type: Boolean },
 		panel: { attribute: !1 },
@@ -3423,16 +3439,16 @@ var or = p`
 		return { view: "today" };
 	}
 	items() {
-		return Dn(this.hass, this.schedules ?? []);
+		return kn(this.hass, this.schedules ?? []);
 	}
 	when(e, t) {
-		return On(this.hass, e, t);
+		return An(this.hass, e, t);
 	}
 	async toggle(e, t) {
-		this.error = await Hn(this.hass, e, t);
+		this.error = await Wn(this.hass, e, t);
 	}
 	table(e, t, n, r, i) {
-		return Xn({
+		return Qn({
 			hass: this.hass,
 			items: e,
 			insights: this.found,
@@ -3462,7 +3478,7 @@ var or = p`
               <ol>
                 ${s.slice(0, 8).map((e) => {
 			let t = e.nextSlot === null ? void 0 : e.schedule.timeslots[e.nextSlot], { color: i } = G(e.domain);
-			return y`<li style="--c:${$t(t) ?? i}">
+			return y`<li style="--c:${tn(t) ?? i}">
                     <button @click=${() => this.open(e.schedule)}>
                       <time>${this.when(e.next, r)}</time>
                       <span>${e.name}<small class="muted">${Y(t?.actions[0], n)}</small></span>
@@ -3509,14 +3525,14 @@ var or = p`
 		let i = Z(this.hass), a = this.weekDay === void 0 ? this.offsetWidth <= 640 ? (i.getDay() + 6) % 7 : null : this.weekDay;
 		return y`
       ${this.filterBar(e, n)}
-      ${ar({
+      ${sr({
 			items: this.filtered(e).map((e) => {
 				let t = this.found.get(e.schedule.schedule_id);
 				return {
 					...e,
-					group: Bn(e),
-					live: Fn(t),
-					note: In(t, e, this.hass, n)
+					group: Hn(e),
+					live: Ln(t),
+					note: Rn(t, e, this.hass, n)
 				};
 			}),
 			sun: t,
@@ -3536,7 +3552,7 @@ var or = p`
 	render() {
 		if (!this.hass) return x;
 		let e = T(this.hass), t = E(e), r = X(this.hass), i = this.schedules ? this.items() : [];
-		this.found = Pn(this.hass, i, r);
+		this.found = In(this.hass, i, r);
 		let a = (e, t, n) => y`<button class=${this.view === e ? "active" : ""} aria-current=${this.view === e ? "page" : "false"} @click=${() => this.view = e}>
         ${W(t)}<span>${n}</span>
       </button>`;
@@ -3552,7 +3568,7 @@ var or = p`
         <button class="btn primary new" aria-label=${t("new")} ?disabled=${!this.schedules} @click=${() => this.open(null)}>${W(u)}<span>${t("new")}</span></button>
       </header>
       <main>
-        ${$n(this.panel?.config?.version) ? y`<p class="update" role="alert">${t("outdated")}
+        ${tr(this.panel?.config?.version) ? y`<p class="update" role="alert">${t("outdated")}
               <button class="btn primary" @click=${() => location.reload()}>${W("M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z")} ${t("reload")}</button></p>` : x}
         ${this.error ? y`<p class="alert" role="alert">${W(n)} ${this.error}</p>` : x}
         ${this.failed ? y`<p class="alert" role="alert">${W(n)} ${t("loadError")}</p>
@@ -3566,9 +3582,9 @@ var or = p`
 	static styles = [
 		Wt,
 		Gt,
-		or,
-		Zn,
-		qn,
+		cr,
+		$n,
+		Yn,
 		p`
       :host { display: block; background: var(--sp-bg); min-height: 100%; container-type: inline-size; }
       .update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sp-accent) 14%, var(--sp-card)); }
@@ -3631,15 +3647,15 @@ var or = p`
     `
 	];
 };
-customElements.get("scheduler-planner") || customElements.define("scheduler-planner", sr);
-var cr = class extends sr {
+customElements.get("scheduler-planner") || customElements.define("scheduler-planner", lr);
+var ur = class extends lr {
 	connectedCallback() {
 		this.setAttribute("data-panel", ""), super.connectedCallback();
 	}
 };
-customElements.get("scheduler-planner-panel") || customElements.define("scheduler-planner-panel", cr);
+customElements.get("scheduler-planner-panel") || customElements.define("scheduler-planner-panel", ur);
 // src/components/card.ts
-var lr = "/scheduler-dashboard", ur = class extends Qn {
+var dr = "/scheduler-dashboard", fr = class extends er {
 	static properties = {
 		config: { state: !0 },
 		editing: { state: !0 },
@@ -3668,34 +3684,34 @@ var lr = "/scheduler-dashboard", ur = class extends Qn {
 		};
 	}
 	shown() {
-		return !this.hass || !this.schedules ? [] : Dn(this.hass, this.schedules).filter((e) => Un(e, this.config)).sort(Wn);
+		return !this.hass || !this.schedules ? [] : kn(this.hass, this.schedules).filter((e) => Gn(e, this.config)).sort(Kn);
 	}
 	analyse(e) {
-		return this.hass && this.schedules ? Pn(this.hass, Dn(this.hass, this.schedules), e) : /* @__PURE__ */ new Map();
+		return this.hass && this.schedules ? In(this.hass, kn(this.hass, this.schedules), e) : /* @__PURE__ */ new Map();
 	}
 	heading(e) {
 		let { title: t, area: n } = this.config;
 		return t === void 0 ? n && this.hass?.areas?.[n]?.name || e("title") : t;
 	}
 	openPanel() {
-		history.pushState(null, "", lr), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !1 } }));
+		history.pushState(null, "", dr), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !1 } }));
 	}
 	row(e, t, n, r, i) {
-		let a = this.hass, { path: o, color: s } = G(e.domain), c = Z(a), l = An(a, e, t), u = e.enabled ? $t(l ?? void 0) ?? s : "#8a94a3", d = jt(e.schedule, c) ? c.getHours() * 60 + c.getMinutes() : null;
+		let a = this.hass, { path: o, color: s } = G(e.domain), c = Z(a), l = Mn(a, e, t), u = e.enabled ? tn(l ?? void 0) ?? s : "#8a94a3", d = jt(e.schedule, c) ? c.getHours() * 60 + c.getMinutes() : null;
 		return y`<li class="item ${e.enabled ? "" : "off"}" style="--c:${e.enabled ? s : "#8a94a3"};--b:${u}">
       <button class="open" aria-label="${n("edit")} ${e.name}" @click=${() => this.editing = e.schedule}></button>
       <span class="badge">${W(o)}</span>
       <div class="info">
         <span class="name">${e.name}</span>
-        ${Kn(i.get(e.schedule.schedule_id), e, a, n)}
-        <span class="muted small">${Vn(a, e, t, n, r)}</span>
+        ${Jn(i.get(e.schedule.schedule_id), e, a, n)}
+        <span class="muted small">${Un(a, e, t, n, r)}</span>
       </div>
       <label class="switch">
         <input type="checkbox" role="switch" .checked=${e.enabled} aria-label=${e.name}
-          @change=${async (t) => this.error = await Hn(a, e, t)} />
+          @change=${async (t) => this.error = await Wn(a, e, t)} />
         <span></span>
       </label>
-      <div class="wide">${yn(e.schedule.timeslots, t, d, e.enabled ? s : "#8a94a3", n, e.enabled)}</div>
+      <div class="wide">${xn(e.schedule.timeslots, t, d, e.enabled ? s : "#8a94a3", n, e.enabled)}</div>
     </li>`;
 	}
 	render() {
@@ -3716,7 +3732,7 @@ var lr = "/scheduler-dashboard", ur = class extends Qn {
 	static styles = [
 		Wt,
 		Gt,
-		qn,
+		Yn,
 		p`
       :host { display: block; }
       /* Hors de Home Assistant (démo), ha-card n'existe pas : on imite son apparence. */
@@ -3752,9 +3768,9 @@ var lr = "/scheduler-dashboard", ur = class extends Qn {
     `
 	];
 };
-customElements.get("scheduler-planner-card") || customElements.define("scheduler-planner-card", ur);
+customElements.get("scheduler-planner-card") || customElements.define("scheduler-planner-card", fr);
 // src/components/card-editor.ts
-var dr = class extends w {
+var pr = class extends w {
 	static properties = {
 		hass: { attribute: !1 },
 		config: { state: !0 },
@@ -3768,7 +3784,7 @@ var dr = class extends w {
 		this.config = { ...e };
 	}
 	updated() {
-		this.hass && !this.fetching && (this.fetching = !0, an(this.hass).then((e) => this.schedules = e).catch(() => {}));
+		this.hass && !this.fetching && (this.fetching = !0, sn(this.hass).then((e) => this.schedules = e).catch(() => {}));
 	}
 	set(e, t) {
 		let n = { ...this.config };
@@ -3789,7 +3805,7 @@ var dr = class extends w {
 	}
 	render() {
 		if (!this.hass) return y``;
-		let e = E(T(this.hass)), t = this.schedules ? Dn(this.hass, this.schedules) : [], n = (e) => [...new Map(e).entries()].sort((e, t) => e[1].localeCompare(t[1])), r = n(t.flatMap((e) => e.areas.map((e) => [e, this.hass.areas?.[e]?.name ?? e]))), i = n(t.flatMap((e) => e.schedule.tags.map((e) => [e, e]))), a = n(t.map((t) => [t.domain, qt(t.domain, e)]));
+		let e = E(T(this.hass)), t = this.schedules ? kn(this.hass, this.schedules) : [], n = (e) => [...new Map(e).entries()].sort((e, t) => e[1].localeCompare(t[1])), r = n(t.flatMap((e) => e.areas.map((e) => [e, this.hass.areas?.[e]?.name ?? e]))), i = n(t.flatMap((e) => e.schedule.tags.map((e) => [e, e]))), a = n(t.map((t) => [t.domain, qt(t.domain, e)]));
 		return y`<div class="form">
       <label><span>${e("cardTitle")}</span>
         <input .value=${this.config.title ?? ""} placeholder=${e("cardTitleHelp")}
@@ -3812,9 +3828,9 @@ var dr = class extends w {
       .check { display: flex; align-items: center; gap: 8px; }
     `];
 };
-customElements.get("scheduler-planner-card-editor") || customElements.define("scheduler-planner-card-editor", dr);
+customElements.get("scheduler-planner-card-editor") || customElements.define("scheduler-planner-card-editor", pr);
 // src/components/full-editor.ts
-var fr = class extends w {
+var mr = class extends w {
 	static properties = {
 		hass: { attribute: !1 },
 		config: { state: !0 }
@@ -3857,9 +3873,9 @@ var fr = class extends w {
       label > span { font-size: 0.85rem; color: var(--sp-muted); }
     `];
 };
-customElements.get("scheduler-planner-full-editor") || customElements.define("scheduler-planner-full-editor", fr);
+customElements.get("scheduler-planner-full-editor") || customElements.define("scheduler-planner-full-editor", mr);
 // src/strategy.ts
-var pr = class extends HTMLElement {
+var hr = class extends HTMLElement {
 	static async generate(e, t) {
 		let n = e.title ?? E(t?.language ?? "en")("title");
 		return {
@@ -3874,20 +3890,20 @@ var pr = class extends HTMLElement {
 		};
 	}
 };
-customElements.get("ll-strategy-dashboard-scheduler-planner") || customElements.define("ll-strategy-dashboard-scheduler-planner", pr);
+customElements.get("ll-strategy-dashboard-scheduler-planner") || customElements.define("ll-strategy-dashboard-scheduler-planner", hr);
 // src/index.ts
-var mr = "https://github.com/aubierr/ha-scheduler-dashboard#usage", hr = [{
+var gr = "https://github.com/aubierr/ha-scheduler-dashboard#usage", _r = [{
 	type: "scheduler-planner-card",
 	name: "Scheduler Dashboard – compact",
 	description: "Schedules of a room, tag or device type, with their current mode and switches.",
 	preview: !0,
-	documentationURL: mr
+	documentationURL: gr
 }, {
 	type: "scheduler-planner",
 	name: "Scheduler Dashboard – full",
 	description: "The whole dashboard (Today, Week, All), full width, made for a computer screen.",
-	documentationURL: mr
+	documentationURL: gr
 }];
 window.customCards = window.customCards || [];
-for (let e of hr) window.customCards.some((t) => t.type === e.type) || window.customCards.push(e);
-export { sr as SchedulerPlanner, ur as SchedulerPlannerCard };
+for (let e of _r) window.customCards.some((t) => t.type === e.type) || window.customCards.push(e);
+export { lr as SchedulerPlanner, fr as SchedulerPlannerCard };
