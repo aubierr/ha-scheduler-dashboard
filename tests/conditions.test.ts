@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { conditionMet, slotConditionsMet, valueSuggestions } from '../src/model/conditions';
+import { conditionMet, slotConditionsMet, slotPending, valueSuggestions } from '../src/model/conditions';
 import type { Condition, Hass, Slot } from '../src/types';
 
 const hass = {
@@ -8,6 +8,7 @@ const hass = {
     'binary_sensor.b': { state: 'on', attributes: {} },
     'climate.c': { state: 'heat', attributes: { current_temperature: 19 } },
     'sensor.down': { state: 'unavailable', attributes: {} },
+    'sensor.boot': { state: 'unknown', attributes: {} },
     'input_select.pac': { state: 'Arret', attributes: { options: ['Arret', 'Chauffe 16 AUTO'] } },
     'climate.salon': { state: 'heat', attributes: { hvac_modes: ['off', 'heat'], preset_modes: ['eco', 'comfort'], preset_mode: 'eco' } },
   },
@@ -46,5 +47,18 @@ describe('conditions', () => {
     expect(valueSuggestions(hass, c('climate.salon', 'is', '', 'preset_mode'))).toEqual(['eco', 'comfort']);
     expect(valueSuggestions(hass, c('sensor.t', 'above', 0))).toEqual(['21.5']);
     expect(valueSuggestions(hass, c('sensor.nope', 'is', ''))).toEqual([]);
+  });
+  it('attend les capteurs sans valeur plutôt que de bloquer', () => {
+    const slot = (type: 'and' | 'or', ...conditions: Condition[]): Slot => ({ start: '08:00:00', actions: [], condition_type: type, conditions });
+    const boot = c('sensor.boot', 'below', 21);
+    // Seul un capteur inconnu empêche la plage : en attente.
+    expect(slotPending(hass, slot('and', boot, c('binary_sensor.b', 'is', 'on')))).toBe(true);
+    // Une condition connue la bloque déjà : vraiment bloquée.
+    expect(slotPending(hass, slot('and', boot, c('binary_sensor.b', 'is', 'off')))).toBe(false);
+    // « Au moins une » : rien de rempli et un capteur inconnu, en attente.
+    expect(slotPending(hass, slot('or', boot, c('binary_sensor.b', 'is', 'off')))).toBe(true);
+    // Remplie, ou entité absente : pas d'attente.
+    expect(slotPending(hass, slot('or', boot, c('binary_sensor.b', 'is', 'on')))).toBe(false);
+    expect(slotPending(hass, slot('and', c('sensor.nope', 'is', 'on')))).toBe(false);
   });
 });

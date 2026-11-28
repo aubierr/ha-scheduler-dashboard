@@ -40,4 +40,5 @@ export const es: Record<Key, string> = {
   clashWith: "Mismos días y horas, sin condición, que", clashHelp: "Estas programaciones controlan el dispositivo a la vez y sin condición: gana la última que se activó.",
   notApplied: "no aplicado",
   statBlocked: "bloqueadas", statDrift: "con desajuste", statConflict: "en conflicto", statAttention: "por revisar", statFilter: "Haz clic para mostrar solo estas programaciones",
+  liveWaiting: "Esperando sensores", waitingHelp: "Hay una franja en curso, pero algunos sensores de sus condiciones aún no tienen valor (a menudo justo después de reiniciar): su acción no se aplica por ahora.", pendingSensor: "esperando sensores",
 };

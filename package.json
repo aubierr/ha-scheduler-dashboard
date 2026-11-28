@@ -1,6 +1,6 @@
 {
   "name": "ha-scheduler-dashboard",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "description": "Home Assistant dashboard to manage the schedules of the Scheduler component",
   "license": "MIT",
   "author": "aubierr",

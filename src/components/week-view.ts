@@ -158,6 +158,7 @@ export const weekStyles = css`
   .lane-group:first-child { margin-top: 0; }
   .lane.running .lane-name { box-shadow: inset 3px 0 0 #3fb25a; }
   .lane.blocked .lane-name { box-shadow: inset 3px 0 0 #e0a100; }
+  .lane.waiting .lane-name { box-shadow: inset 3px 0 0 #8a94a3; }
   .lane.drift .lane-name { box-shadow: inset 3px 0 0 #4f9ee8; }
   .lane.conflict .lane-name { box-shadow: inset 3px 0 0 #e74c3c; }
   .lane-name:hover { background: var(--sp-soft); }

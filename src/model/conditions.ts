@@ -77,3 +77,25 @@ export function slotConditionsMet(hass: Hass, slot: Slot): boolean | null {
   const results = conditions.map((c) => conditionMet(hass, c));
   return slot.condition_type === 'or' ? results.some(Boolean) : results.every(Boolean);
 }
+
+/**
+ * L'entité existe mais n'a pas encore de valeur (« inconnu » ou « indisponible »), typiquement juste après
+ * un redémarrage de Home Assistant. Une entité absente est un vrai problème, pas une attente.
+ */
+export function conditionPending(hass: Hass, condition: Condition): boolean {
+  const state = hass.states[condition.entity_id];
+  return !!state && (state.state === 'unknown' || state.state === 'unavailable');
+}
+
+/**
+ * La plage est bloquée seulement parce que des capteurs n'ont pas encore de valeur :
+ * aucune condition connue ne la bloque (« toutes ») ou aucune n'est remplie (« au moins une »).
+ */
+export function slotPending(hass: Hass, slot: Slot): boolean {
+  if (slotConditionsMet(hass, slot) !== false) return false;
+  const conditions = slot.conditions ?? [];
+  const pending = conditions.filter((c) => conditionPending(hass, c));
+  if (!pending.length) return false;
+  if (slot.condition_type === 'or') return true;
+  return conditions.every((c) => conditionPending(hass, c) || conditionMet(hass, c));
+}

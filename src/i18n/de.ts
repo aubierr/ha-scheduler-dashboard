@@ -40,4 +40,5 @@ export const de: Record<Key, string> = {
   clashWith: "Gleiche Tage und Zeiten ohne Bedingung wie", clashHelp: "Diese Zeitpläne steuern das Gerät zur selben Zeit ohne Bedingung: der zuletzt ausgelöste gewinnt.",
   notApplied: "nicht angewendet",
   statBlocked: "blockiert", statDrift: "mit Abweichung", statConflict: "im Konflikt", statAttention: "zu prüfen", statFilter: "Klicken, um nur diese Zeitpläne anzuzeigen",
+  liveWaiting: "Warte auf Sensoren", waitingHelp: "Ein Zeitfenster läuft, aber einige Sensoren seiner Bedingungen haben noch keinen Wert (oft direkt nach einem Neustart): die Aktion wird vorerst nicht ausgeführt.", pendingSensor: "warte auf Sensoren",
 };

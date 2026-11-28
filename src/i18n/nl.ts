@@ -40,4 +40,5 @@ export const nl: Record<Key, string> = {
   clashWith: "Zelfde dagen en tijden, zonder voorwaarde, als", clashHelp: "Deze schema’s sturen het apparaat op dezelfde momenten zonder voorwaarde aan: het laatst gestarte wint.",
   notApplied: "niet toegepast",
   statBlocked: "geblokkeerd", statDrift: "met afwijking", statConflict: "in conflict", statAttention: "te controleren", statFilter: "Klik om alleen deze schema’s te tonen",
+  liveWaiting: "Wacht op sensoren", waitingHelp: "Er loopt een tijdvak, maar sommige sensoren van de voorwaarden hebben nog geen waarde (vaak vlak na een herstart): de actie wordt voorlopig niet uitgevoerd.", pendingSensor: "wacht op sensoren",
 };

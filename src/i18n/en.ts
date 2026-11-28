@@ -40,4 +40,5 @@ export const en: Record<Key, string> = {
   clashWith: "Same days and times, with no condition, as", clashHelp: "These schedules drive this device at the same times with no condition: the last one triggered wins.",
   notApplied: "not applied",
   statBlocked: "blocked", statDrift: "mismatched", statConflict: "in conflict", statAttention: "to check", statFilter: "Click to show only these schedules",
+  liveWaiting: "Waiting for sensors", waitingHelp: "A slot is in progress, but some sensors of its conditions have no value yet (often right after a restart): its action is not applied for now.", pendingSensor: "waiting for sensors",
 };

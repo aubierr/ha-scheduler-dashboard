@@ -1,4 +1,4 @@
-import { mdiAlertOutline, mdiCallSplit, mdiSwapHorizontal } from '@mdi/js';
+import { mdiAlertOutline, mdiCallSplit, mdiSwapHorizontal, mdiTimerSand } from '@mdi/js';
 import { css, html, nothing } from 'lit';
 import type { Translate } from '../i18n';
 import type { Hass } from '../types';
@@ -6,10 +6,11 @@ import { icon } from '../view';
 import { targetsOf } from '../model/actions';
 import { Insight, Item, Live, conditionText, driftText } from './items';
 
-/** Pastille « Actif » ou « Conditions non remplies ». */
+/** Pastille « Actif », « Conditions non remplies » ou « En attente des capteurs ». */
 export function livePill(live: Live, t: Translate) {
   if (live === 'running') return html`<span class="live running" title=${t('runningHelp')}><i></i>${t('liveRunning')}</span>`;
   if (live === 'blocked') return html`<span class="live blocked" title=${t('blockedHelp')}>${icon(mdiAlertOutline)}${t('liveBlocked')}</span>`;
+  if (live === 'waiting') return html`<span class="live waiting" title=${t('waitingHelp')}>${icon(mdiTimerSand)}${t('liveWaiting')}</span>`;
   return nothing;
 }
 
@@ -46,6 +47,7 @@ export const liveStyles = css`
   .live.running { color: color-mix(in srgb, #1f8a3e 75%, var(--sp-text)); background: #3fb25a26; }
   .live.running i { width: 8px; height: 8px; border-radius: 50%; background: #3fb25a; box-shadow: 0 0 0 0 #3fb25a99; animation: pulse 2s infinite; }
   .live.blocked { color: color-mix(in srgb, #a86400 75%, var(--sp-text)); background: #e0a10026; }
+  .live.waiting { color: var(--sp-muted); background: var(--sp-soft); }
   .live.drift { color: color-mix(in srgb, #2f6fc0 75%, var(--sp-text)); background: #4f9ee826; }
   .live.conflict { color: color-mix(in srgb, #c0392b 75%, var(--sp-text)); background: #e74c3c22; }
   .why { font-size: 0.75rem; line-height: 1.3; color: var(--sp-muted); overflow-wrap: anywhere; }

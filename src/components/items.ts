@@ -2,7 +2,7 @@ import { setEnabled } from '../api';
 import type { Translate } from '../i18n';
 import { targetsOf } from '../model/actions';
 import { driftOf } from '../model/applied';
-import { blockingConditions, conditionValue, slotConditionsMet, usesAttribute } from '../model/conditions';
+import { blockingConditions, conditionValue, slotConditionsMet, slotPending, usesAttribute } from '../model/conditions';
 import { currentSlot, ranges, runsOn } from '../model/schedule';
 import { SunTimes, clock } from '../model/time';
 import type { Action, Condition, Hass, Schedule, Slot } from '../types';
@@ -74,13 +74,15 @@ export function runningSlot(hass: Hass, item: Item, sun: SunTimes): Slot | null 
  * « running » : une plage est en cours et ses conditions sont remplies (ou elle n'en a pas) ;
  * « blocked » : une plage est en cours mais ses conditions ne sont pas remplies ; null : rien en cours.
  */
-export type Live = 'running' | 'blocked' | null;
+export type Live = 'running' | 'blocked' | 'waiting' | null;
 
 export function liveState(hass: Hass, item: Item, sun: SunTimes): Live {
   if (!item.enabled || item.state === 'unavailable') return null;
   const slot = runningSlot(hass, item, sun);
   if (!slot) return null;
-  return slotConditionsMet(hass, slot) === false ? 'blocked' : 'running';
+  if (slotConditionsMet(hass, slot) !== false) return 'running';
+  // Capteurs sans valeur (redémarrage) : en attente plutôt que bloqué.
+  return slotPending(hass, slot) ? 'waiting' : 'blocked';
 }
 
 /** Ce qui mérite d'être signalé sur un planning en cours. */
@@ -114,7 +116,7 @@ export function insights(hass: Hass, items: Item[], sun: SunTimes): Map<string, 
     if (live === 'running' && slot) running.set(item.schedule.schedule_id, { item, slot });
     out.set(item.schedule.schedule_id, {
       live,
-      blocking: live === 'blocked' && slot ? blockingConditions(hass, slot) : [],
+      blocking: (live === 'blocked' || live === 'waiting') && slot ? blockingConditions(hass, slot) : [],
       drift: null,
       conflicts: [],
     });
@@ -146,7 +148,7 @@ export const markOf = (insight: Insight | undefined): Mark =>
 export function insightNote(insight: Insight | undefined, item: Item, hass: Hass, t: Translate): string {
   const mark = markOf(insight);
   if (!insight || !mark) return '';
-  const head = { running: t('liveRunning'), blocked: t('liveBlocked'), drift: t('drift'), conflict: t('conflict') }[mark];
+  const head = { running: t('liveRunning'), blocked: t('liveBlocked'), waiting: t('liveWaiting'), drift: t('drift'), conflict: t('conflict') }[mark];
   const detail = insight.conflicts.length
     ? [`${t('conflictWith')} ${insight.conflicts.map((i) => i.name).join(', ')}`]
     : insight.drift
@@ -195,8 +197,9 @@ export function statusText(hass: Hass, item: Item, sun: SunTimes, t: Translate, 
   const current = runningSlot(hass, item, sun);
   // Plage bloquée par ses conditions : son action n'est pas appliquée, il ne faut pas laisser croire le contraire.
   const blocked = !!current && slotConditionsMet(hass, current) === false;
+  const waiting = blocked && slotPending(hass, current!);
   const label = current ? actionLabel(current.actions[0], t) : '';
-  if (current) parts.push(`${label} (${(blocked ? t('notApplied') : t('now')).toLowerCase()})`);
+  if (current) parts.push(`${label} (${(waiting ? t('pendingSensor') : blocked ? t('notApplied') : t('now')).toLowerCase()})`);
   const upcoming = item.nextSlot === null ? undefined : item.schedule.timeslots[item.nextSlot];
   if (item.next && upcoming) {
     const verb = actionLabel(upcoming.actions[0], t);

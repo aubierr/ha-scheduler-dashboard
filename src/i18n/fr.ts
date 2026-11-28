@@ -39,6 +39,7 @@ export const fr = {
   clashWith: "Mêmes jours et heures, sans condition, que", clashHelp: "Ces plannings commandent cet appareil aux mêmes moments sans condition : le dernier déclenché l’emporte.",
   notApplied: "non appliqué",
   statBlocked: "bloqués", statDrift: "en écart", statConflict: "en conflit", statAttention: "à vérifier", statFilter: "Cliquer pour n’afficher que ces plannings",
+  liveWaiting: "En attente des capteurs", waitingHelp: "Une plage est en cours, mais des capteurs de ses conditions n’ont pas encore de valeur (souvent juste après un redémarrage) : son action n’est pas appliquée pour l’instant.", pendingSensor: "en attente des capteurs",
 };
 
 export type Key = keyof typeof fr;

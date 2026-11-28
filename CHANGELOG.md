@@ -2,6 +2,14 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.8.3] - 2026-11-28
+
+### Changed
+
+- A slot held back only because condition sensors have no value yet ("unknown" or "unavailable", typically right
+  after a Home Assistant restart) shows a grey **Waiting for sensors** badge instead of the orange "Conditions not
+  met", and is not counted in **to check**. A missing entity, or a known condition that fails, still shows as blocked.
+
 ## [0.8.2] - 2026-11-28
 
 ### Changed

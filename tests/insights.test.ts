@@ -85,4 +85,11 @@ describe('état réel des appareils', () => {
     const [item] = buildItems(h, [schedule('c', select('Arret'), [{ entity_id: 'binary_sensor.vent', attribute: 'state', match_type: 'is', value: 'off' }])]);
     expect(statusText(h, item, sunTimes(h), t, 'fr')).toBe('Arret (non appliqué) jusqu\x27à 23:59');
   });
+  it('marque « en attente » une plage bloquée seulement par un capteur sans valeur', () => {
+    const h = hass('Chauffe', { 'binary_sensor.vent': { state: 'unknown', attributes: { friendly_name: 'Ventilation' } } });
+    const blocked = schedule('c', select('Arret'), [{ entity_id: 'binary_sensor.vent', attribute: 'state', match_type: 'is', value: 'off' }]);
+    const [item] = buildItems(h, [blocked]);
+    expect(insights(h, [item], sunTimes(h)).get('c')).toMatchObject({ live: 'waiting', drift: null });
+    expect(statusText(h, item, sunTimes(h), t, 'fr')).toBe('Arret (en attente des capteurs)');
+  });
 });

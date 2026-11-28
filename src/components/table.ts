@@ -122,6 +122,7 @@ export const tableStyles = css`
   /* Plannings en marche : liseré vert ; conditions non remplies : liseré orange. */
   .trow.running { box-shadow: inset 4px 0 0 #3fb25a; background: color-mix(in srgb, #3fb25a 6%, transparent); }
   .trow.blocked { box-shadow: inset 4px 0 0 #e0a100; }
+  .trow.waiting { box-shadow: inset 4px 0 0 #8a94a3; }
   .trow.drift { box-shadow: inset 4px 0 0 #4f9ee8; }
   .trow.conflict { box-shadow: inset 4px 0 0 #e74c3c; }
   .tdays { color: var(--sp-muted); }
