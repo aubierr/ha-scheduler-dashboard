@@ -1,0 +1,33 @@
+/** Langue de référence : ses clés définissent celles de toutes les autres. */
+export const fr = {
+  title: 'Plannings', today: "Aujourd'hui", week: 'Semaine', wholeWeek: 'Toute la semaine', thisWeek: 'Cette semaine', previousWeek: 'Semaine précédente', nextWeek: 'Semaine suivante', showDisabled: 'Afficher les désactivés', emptyDay: 'Rien de prévu.', sunApprox: "Les heures liées au soleil sont approximatives : elles sont calculées avec le prochain lever et coucher connus.", all: 'Tous les plannings', new: 'Nouveau planning',
+  search: 'Rechercher', room: 'Pièce', type: 'Type', tag: 'Tag', anyRoom: 'Toutes les pièces', anyType: 'Tous les types', anyTag: 'Tous les tags',
+  sort: 'Trier', sortNext: 'Prochain déclenchement', sortName: 'Nom',
+  statEnabled: 'activés', statRunning: 'plages en cours', statNext: 'prochain déclenchement',
+  upcoming: 'Prochains déclenchements', runningToday: "Prévus aujourd'hui",
+  empty: 'Aucun planning pour le moment.', emptyFiltered: 'Aucun planning ne correspond.', emptyToday: "Rien de prévu aujourd'hui.",
+  loading: 'Chargement…', loadError: "Impossible de lire les plannings. Le composant Scheduler est-il installé ?", retry: 'Réessayer',
+  disabled: 'Désactivé', now: 'En cours', then: 'puis', nothing: 'Rien en cours', unavailable: 'Indisponible', completed: 'Terminé',
+  edit: 'Modifier', name: 'Nom', namePlaceholder: 'Ex. Chauffage salon', devices: 'Appareils', searchDevice: 'Chercher un appareil…',
+  sameType: 'Un planning vise des appareils du même type.', lockedDevices: 'Des plages contiennent des actions personnalisées : les appareils ne sont pas modifiables ici.',
+  pickDevice: 'Choisis d’abord un appareil.', timeline: 'Horaires', addSlot: 'Ajouter une plage', addPoint: 'Ajouter une heure', fillGaps: 'Remplir les vides', split: 'Diviser', delete: 'Supprimer',
+  timelineHelp: 'Touche un vide pour ajouter une plage. Glisse les bords pour ajuster.',
+  stopHelp: "L'action est lancée au début de la plage. La fin n'annule rien : pour changer d'état, ajoute une plage qui commence à cette heure.",
+  start: 'Début', end: 'Fin', hasEnd: 'Définir une fin', fixed: 'Heure', sunrise: 'Lever', sunset: 'Coucher', offset: 'Décalage (min)',
+  action: 'Action', custom: 'Action personnalisée (conservée)', keep: 'Ne pas préciser',
+  days: 'Jours', daily: 'Tous les jours', workday: 'Jours ouvrés', weekend: 'Week-end', chosen: 'Au choix', daysHelp: 'Les jours s’appliquent à toutes les plages du planning.',
+  options: 'Options', tags: 'Tags (séparés par des virgules)', from: 'Du', to: 'Au',
+  repeat: 'Après la dernière plage', repeat_repeat: 'Répéter', repeat_pause: 'Mettre en pause', repeat_single: 'Supprimer le planning',
+  conditions: 'Conditions', addCondition: 'Ajouter une condition', condEntity: 'Entité', condValue: 'Valeur', and: 'Toutes', or: 'Au moins une', track: 'Réévaluer quand les conditions changent',
+  mixedConditions: 'Les conditions diffèrent selon les plages : elles sont conservées telles quelles.',
+  is: 'est', not: "n'est pas", below: 'inférieur à', above: 'supérieur à',
+  save: 'Enregistrer', cancel: 'Annuler', close: 'Fermer', duplicate: 'Dupliquer', run: 'Exécuter maintenant', confirmDelete: 'Confirmer la suppression', copySuffix: '(copie)',
+  discard: 'Abandonner les modifications',
+  renameWarning: 'Renommer recrée l’entité. Un bug signalé peut masquer le planning jusqu’au redémarrage de Home Assistant.',
+  err_noSlot: 'Ajoute au moins un horaire.', err_noDay: 'Choisis au moins un jour.', err_noAction: 'Chaque plage doit avoir une action.',
+  err_badRange: 'Une plage se termine avant de commencer.', err_overlap: 'Deux plages se chevauchent.', err_badDates: 'La date de fin précède la date de début.', err_badCondition: 'Complète les conditions.',
+  a_turn_on: 'Allumer', a_turn_off: 'Éteindre', a_set_temperature: 'Température', a_set_preset_mode: 'Préréglage', a_set_hvac_mode: 'Mode', a_open: 'Ouvrir', a_close: 'Fermer', a_set_position: 'Position', a_start: 'Démarrer', a_return_to_base: 'Retour à la base', a_run: 'Lancer', a_activate: 'Activer', a_set_value: 'Valeur', a_select_option: 'Choisir',
+  d_light: 'Lumières', d_climate: 'Chauffage / clim', d_cover: 'Volets', d_switch: 'Prises et interrupteurs', d_fan: 'Ventilateurs', d_water_heater: 'Chauffe-eau', d_script: 'Scripts', d_scene: 'Scènes', d_input_boolean: 'Interrupteurs virtuels', d_media_player: 'Multimédia', d_vacuum: 'Aspirateurs', d_valve: 'Vannes', d_humidifier: 'Humidificateurs', d_input_number: 'Nombres', d_input_select: 'Listes', d_other: 'Autres',
+};
+
+export type Key = keyof typeof fr;

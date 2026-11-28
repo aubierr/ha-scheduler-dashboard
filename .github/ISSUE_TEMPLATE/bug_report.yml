@@ -1,0 +1,32 @@
+name: Bug report
+description: Something does not work (English or French)
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, expected result and actual result.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Scheduler component version
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Scheduler Dashboard version
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Browser or app, and device
+  - type: textarea
+    attributes:
+      label: Console errors and screenshots
+      description: Remove any personal data first.

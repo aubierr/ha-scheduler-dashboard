@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Démo — Scheduler Dashboard</title>
+    <style>
+      html.dark {
+        color-scheme: dark;
+        --primary-text-color: #e6e9ee;
+        --secondary-text-color: #9aa5b4;
+        --card-background-color: #1c2129;
+        --primary-background-color: #11151b;
+        --secondary-background-color: #272e38;
+        --divider-color: #2e3642;
+        --primary-color: #2d9cf0;
+      }
+      body { margin: 0; background: var(--primary-background-color, #f3f5f8); color: var(--primary-text-color, #1c2430); font-family: system-ui, sans-serif; }
+      footer { display: flex; gap: 12px; align-items: center; padding: 12px 16px; font-size: 12px; opacity: 0.7; }
+      footer code { overflow-wrap: anywhere; min-width: 0; }
+    </style>
+  </head>
+  <body>
+    <scheduler-planner></scheduler-planner>
+    <footer><button id="theme">Clair / sombre</button><span>Démo avec fausses données</span><code id="log"></code></footer>
+    <script type="module" src="/demo/main.ts"></script>
+  </body>
+</html>

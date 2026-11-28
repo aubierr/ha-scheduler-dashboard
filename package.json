@@ -1,0 +1,32 @@
+{
+  "name": "ha-scheduler-dashboard",
+  "version": "0.1.0",
+  "description": "Home Assistant dashboard to manage the schedules of the Scheduler component",
+  "license": "MIT",
+  "author": "aubierr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aubierr/ha-scheduler-dashboard.git"
+  },
+  "homepage": "https://github.com/aubierr/ha-scheduler-dashboard#readme",
+  "bugs": "https://github.com/aubierr/ha-scheduler-dashboard/issues",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mdi/js": "^7.4.47",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
