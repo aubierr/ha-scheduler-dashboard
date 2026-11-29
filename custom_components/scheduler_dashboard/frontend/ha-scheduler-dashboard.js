@@ -3559,7 +3559,7 @@ var _r = m`
 			e === this.request && (this.failed = !0);
 		}
 	}
-}, yr = (e) => typeof e == "string" && e !== "" && e !== "0.8.4";
+}, yr = (e) => typeof e == "string" && e !== "" && e !== "0.8.5";
 // src/model/week.ts
 function br(e, t = 0) {
 	let n = new Date(e.getFullYear(), e.getMonth(), e.getDate(), 12);
