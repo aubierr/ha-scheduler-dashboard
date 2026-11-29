@@ -2,8 +2,9 @@ name: Validate
 
 # Les deux contrôles exigés pour le Marketplace (HACS) : ils doivent passer sans aucun « ignore ».
 # Lancés aussi chaque jour, pour savoir à tout moment que le dépôt reste conforme.
-# Les actions suivent volontairement @main et @master, comme le demandent HACS et Home Assistant :
-# figées sur une version, elles valideraient avec des règles périmées. Elles ne reçoivent que la lecture du dépôt.
+# Les actions sont figées sur un commit précis : une modification en amont ne s'exécute pas sans revue.
+# hassfest suit ses versions publiées (mises à jour par Dependabot). hacs/action ne publie plus de version
+# depuis 2022 : elle est figée sur un commit de main, à avancer à la main (gh api repos/hacs/action/commits/main).
 on:
   push:
     branches: [main]
@@ -20,7 +21,7 @@ jobs:
     name: HACS validation
     runs-on: ubuntu-latest
     steps:
-      - uses: hacs/action@main
+      - uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main du 2026-06-08
         with:
           category: integration
 
@@ -29,4 +30,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: home-assistant/actions/hassfest@master
+      - uses: home-assistant/actions/hassfest@07f46fd2e19967768b5fd3000f91f857452b767c # 2026.11.0

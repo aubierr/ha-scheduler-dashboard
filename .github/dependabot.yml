@@ -10,4 +10,5 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      # Chaque semaine : hassfest, figé sur une version, suit les règles de Home Assistant.
+      interval: weekly
