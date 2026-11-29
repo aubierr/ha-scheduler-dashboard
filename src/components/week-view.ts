@@ -3,11 +3,11 @@ import { css, html, nothing } from 'lit';
 import type { Translate } from '../i18n';
 import { ranges } from '../model/schedule';
 import { SunTimes, clock, isoDate, parseTime } from '../model/time';
-import { planWeek, weekDates } from '../model/week';
+import { DayPiece, planWeek, weekDates } from '../model/week';
 import type { Schedule, Slot } from '../types';
 import { actionLabel, domainStyle, icon, isPassive, toneStyle } from '../view';
 import type { Mark } from './items';
-import { percent, pieces } from './day-bar';
+import { percent } from './day-bar';
 
 export interface WeekItem {
   schedule: Schedule;
@@ -40,16 +40,18 @@ export interface WeekOptions {
 
 const usesSun = (slot: Slot) => [slot.start, slot.stop].some((v) => !!v && parseTime(v).type === 'sun');
 
-function lane(item: WeekItem, o: WeekOptions, isToday = false) {
+function lane(item: WeekItem & { pieces: DayPiece[] }, o: WeekOptions, isToday = false) {
   const { path, color } = domainStyle(item.domain);
   const slots = item.schedule.timeslots;
+  const full = new Map(ranges(slots, o.sun).map((r) => [r.index, r]));
   const live = isToday ? item.live : null;
   return html`<div class="lane ${item.enabled ? '' : 'off'} ${live ?? ''}" title=${live && item.note ? item.note : ''} style="--c:${item.enabled ? color : '#8a94a3'}">
     <button class="lane-name" title=${item.enabled ? [item.name, live ? item.note : ''].filter(Boolean).join('\n') : `${item.name} (${o.t('disabled')})`} @click=${() => o.onOpen(item.schedule)}>
       ${icon(path)}<span>${item.name}</span>
     </button>
     <div class="lane-track">
-      ${ranges(slots, o.sun).map((r) => {
+      ${item.pieces.map((piece) => {
+        const r = full.get(piece.index)!;
         const slot = slots[r.index];
         const label = actionLabel(slot.actions[0], o.t);
         const approx = usesSun(slot) ? '≈ ' : '';
@@ -57,20 +59,21 @@ function lane(item: WeekItem, o: WeekOptions, isToday = false) {
         const classes = isPassive(slot, slots) ? 'passive' : '';
         const open = () => o.onOpen(item.schedule, r.index);
         const tone = item.enabled ? toneStyle(slot) : '';
-        if (r.stop === null)
+        if (piece.length === null)
           // Le libellé d'un point tardif passe à gauche pour rester dans la frise.
           return html`<button class="mark ${classes} ${r.start > 1200 ? 'flip' : ''}" style="left:${percent(r.start)};${tone}" title=${title} aria-label=${title} @click=${open}>
             <span>${clock(r.start)} ${label}</span>
           </button>`;
-        return pieces(r).map(([start, length]) => html`<button class="block ${classes}" style="left:${percent(start)};width:${percent(length)};${tone}"
-          title=${title} aria-label=${title} @click=${open}><span>${label}</span></button>`);
+        // Le matin d'une plage commencée la veille : même plage, bord gauche ouvert.
+        return html`<button class="block ${classes} ${piece.continued ? 'continued' : ''}" style="left:${percent(piece.start)};width:${percent(piece.length)};${tone}"
+          title=${title} aria-label=${title} @click=${open}><span>${label}</span></button>`;
       })}
     </div>
   </div>`;
 }
 
 /** Lignes du jour avec un intertitre à chaque changement de pièce. */
-function grouped(items: WeekItem[], o: WeekOptions, isToday: boolean) {
+function grouped(items: Array<WeekItem & { pieces: DayPiece[] }>, o: WeekOptions, isToday: boolean) {
   let last: string | undefined;
   return items.map((i) => {
     const group = (i.group ?? '').toLocaleLowerCase();
@@ -91,7 +94,7 @@ export function weekView(o: WeekOptions) {
       const gb = (b.group ?? '').toLocaleLowerCase();
       return (ga === gb ? 0 : ga === '' ? 1 : gb === '' ? -1 : ga.localeCompare(gb)) || a.name.localeCompare(b.name);
     });
-  const planned = planWeek(visible, dates);
+  const planned = planWeek(visible, dates, o.sun);
   const short = (date: Date) => date.toLocaleDateString(o.language, { day: 'numeric', month: 'short' });
   const shown = planned.map((d, index) => ({ ...d, index })).filter((d) => o.day === null || d.index === o.day);
 
@@ -171,6 +174,7 @@ export const weekStyles = css`
   }
   .block { position: absolute; top: 0; bottom: 0; padding: 0; overflow: hidden; border-radius: 7px; background: var(--c); color: #16181c; font-size: 0.8rem; font-weight: 600; box-shadow: inset 0 0 0 1px var(--sp-card); }
   .block span { display: block; padding: 0 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .block.continued { border-top-left-radius: 0; border-bottom-left-radius: 0; }
   .block.passive { background: color-mix(in srgb, var(--c) 28%, var(--sp-card)); color: var(--sp-text); font-weight: 400; }
   .block:hover { filter: brightness(1.08); }
   .block:focus-visible, .mark:focus-visible { z-index: 3; }

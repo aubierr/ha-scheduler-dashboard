@@ -2,6 +2,17 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Week view: the morning part of a slot that crosses midnight (00:00 → 02:00 for 22:00 → 02:00) is drawn on the
+  next day, where it happens, and only when the schedule was planned the day before.
+
+### Added
+
+- Tests of the editor, the compact card and the full card in a simulated browser (happy-dom).
+
 ## [0.8.5] - 2026-11-29
 
 ### Added
