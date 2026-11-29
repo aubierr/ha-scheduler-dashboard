@@ -34,9 +34,10 @@ jobs:
             python: '3.14'
             core: ''
           # La version minimale annoncée dans hacs.json (ressources du tableau de bord encore en dict).
+          # pycares 4.9 et plus laisse un fil d'exécution que le banc de test de cette version refuse.
           - name: minimum
             python: '3.13'
-            core: homeassistant==2025.1.4
+            core: homeassistant==2025.1.4 pycares<4.9
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
