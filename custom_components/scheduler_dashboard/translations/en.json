@@ -9,5 +9,18 @@
     "abort": {
       "scheduler_missing": "The Scheduler component is not installed or not set up. Install it, add it in Devices & services, then try again."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scheduler Dashboard",
+        "data": {
+          "title": "Title in the sidebar"
+        },
+        "data_description": {
+          "title": "Leave empty to use the default title, in the language of the server."
+        }
+      }
+    }
   }
 }

@@ -9,5 +9,18 @@
     "abort": {
       "scheduler_missing": "Le composant Scheduler n’est pas installé ou pas configuré. Installez-le, ajoutez-le dans Appareils et services, puis réessayez."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scheduler Dashboard",
+        "data": {
+          "title": "Titre dans la barre latérale"
+        },
+        "data_description": {
+          "title": "Laisser vide pour le titre par défaut, dans la langue du serveur."
+        }
+      }
+    }
   }
 }

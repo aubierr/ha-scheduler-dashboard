@@ -149,3 +149,26 @@ async def test_removal_survives_a_resource_error(hass: HomeAssistant) -> None:
         await hass.async_block_till_done()
 
     assert PANEL_URL not in hass.data[frontend.DATA_PANELS]
+
+
+async def _set_title(hass: HomeAssistant, entry, title: str) -> None:
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    assert result["type"] is FlowResultType.FORM
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {"title": title})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    await hass.async_block_till_done()
+
+
+async def test_title_can_be_chosen_in_the_options(hass: HomeAssistant) -> None:
+    entry = await _install(hass)
+    assert hass.data[frontend.DATA_PANELS][PANEL_URL].sidebar_title == "Schedules"
+
+    await _set_title(hass, entry, "  Chauffage  ")
+    assert entry.options == {"title": "Chauffage"}
+    assert hass.data[frontend.DATA_PANELS][PANEL_URL].sidebar_title == "Chauffage"
+    assert len(await _our_resources(hass)) == 1
+
+    # Vide : retour au titre dans la langue du serveur.
+    await _set_title(hass, entry, "")
+    assert entry.options == {}
+    assert hass.data[frontend.DATA_PANELS][PANEL_URL].sidebar_title == "Schedules"

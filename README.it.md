@@ -103,6 +103,8 @@ view: week # facoltativo: today (predefinito), week o all
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
 - Il pannello e le schede sono aperti a tutti gli utenti, non solo agli amministratori: come ogni utente di
   Home Assistant, possono già chiamare le azioni di Scheduler. Una fascia può superare la mezzanotte (22:00 → 02:00).
+- Il titolo nella barra laterale segue la lingua del server. Per cambiarlo: **Impostazioni → Dispositivi e servizi →
+  Scheduler Dashboard → Configura**.
 - Le azioni che l’editor non sa rappresentare sono conservate così come sono e mostrate come *personalizzate*.
 
 ## Riconoscimenti

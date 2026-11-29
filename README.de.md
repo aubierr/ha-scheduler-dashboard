@@ -100,6 +100,8 @@ view: week # optional: today (Standard), week oder all
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
 - Panel und Karten stehen allen Benutzern offen, nicht nur Administratoren: wie jeder Home-Assistant-Benutzer
   können sie die Scheduler-Aktionen ohnehin aufrufen. Ein Zeitfenster kann über Mitternacht gehen (22:00 → 02:00).
+- Der Titel in der Seitenleiste folgt der Sprache des Servers. Ändern: **Einstellungen → Geräte & Dienste →
+  Scheduler Dashboard → Konfigurieren**.
 - Aktionen, die der Editor nicht darstellen kann, bleiben unverändert erhalten.
 
 ## Entwicklung und Lizenz

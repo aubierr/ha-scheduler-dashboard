@@ -7,7 +7,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.start import async_at_started
 
-from .const import DOMAIN
+from .const import CONF_TITLE, DOMAIN
 from .frontend import (
     async_module_url,
     async_register_card,
@@ -22,13 +22,19 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Add the panel, then the card once Home Assistant has started."""
     module_url = await async_module_url(hass)
-    await async_register_panel(hass, module_url)
+    await async_register_panel(hass, module_url, entry.options.get(CONF_TITLE))
+    # Un nouveau titre choisi dans les options : le panneau est ajouté de nouveau.
+    entry.async_on_unload(entry.add_update_listener(_async_options_updated))
 
     async def _register_card(hass: HomeAssistant) -> None:
         await async_register_card(hass, module_url)
 
     entry.async_on_unload(async_at_started(hass, _register_card))
     return True
+
+
+async def _async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

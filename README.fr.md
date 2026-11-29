@@ -119,6 +119,8 @@ strategy:
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
 - Le panneau et les cartes sont ouverts à tous les utilisateurs, pas seulement aux administrateurs : comme tout
   utilisateur de Home Assistant, ils peuvent déjà appeler les actions de Scheduler. Une plage peut passer minuit (22:00 → 02:00).
+- Le titre dans la barre latérale suit la langue du serveur. Pour le changer : **Paramètres → Appareils et services →
+  Scheduler Dashboard → Configurer**.
 - Les actions que l'éditeur ne sait pas représenter sont conservées et affichées comme *personnalisées*.
 
 ## Prévu ensuite

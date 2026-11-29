@@ -33,10 +33,16 @@ async def async_module_url(hass: HomeAssistant) -> str:
     return f"{MODULE_URL}?v={integration.version}"
 
 
-async def async_register_panel(hass: HomeAssistant, module_url: str) -> None:
+def default_title(hass: HomeAssistant) -> str:
+    """Title of the panel in the language of the server."""
+    return PANEL_TITLES.get(hass.config.language.split("-")[0], PANEL_TITLES["en"])
+
+
+async def async_register_panel(hass: HomeAssistant, module_url: str, title: str | None = None) -> None:
     """Serve the script and add the panel to the sidebar.
 
     The panel receives the installed version: an outdated page (mobile app, old tab) can then ask to reload.
+    Home Assistant shows custom panel titles as they are, so the title is a setting of the integration.
     """
     integration = await async_get_integration(hass, DOMAIN)
     data = hass.data.setdefault(DOMAIN, {})
@@ -47,11 +53,10 @@ async def async_register_panel(hass: HomeAssistant, module_url: str) -> None:
         )
         data["static_registered"] = True
 
-    language = hass.config.language.split("-")[0]
     frontend.async_register_built_in_panel(
         hass,
         component_name="custom",
-        sidebar_title=PANEL_TITLES.get(language, PANEL_TITLES["en"]),
+        sidebar_title=(title or "").strip() or default_title(hass),
         sidebar_icon=PANEL_ICON,
         frontend_url_path=PANEL_URL,
         require_admin=False,

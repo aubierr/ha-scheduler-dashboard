@@ -9,5 +9,18 @@
     "abort": {
       "scheduler_missing": "Die Scheduler-Komponente ist nicht installiert oder nicht eingerichtet. Installiere sie, füge sie unter Geräte & Dienste hinzu und versuche es erneut."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scheduler Dashboard",
+        "data": {
+          "title": "Titel in der Seitenleiste"
+        },
+        "data_description": {
+          "title": "Leer lassen für den Standardtitel in der Sprache des Servers."
+        }
+      }
+    }
   }
 }

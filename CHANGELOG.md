@@ -2,6 +2,17 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- The title of the panel in the sidebar can be changed: **Settings → Devices & services → Scheduler Dashboard →
+  Configure**. Left empty, it stays in the language of the server.
+
+### Changed
+
+- The demo workflow gives write access to GitHub Pages only to its deployment job.
+
 ## [0.8.6] - 2026-11-29
 
 ### Fixed

@@ -9,5 +9,18 @@
     "abort": {
       "scheduler_missing": "De Scheduler-component is niet geïnstalleerd of ingesteld. Installeer deze, voeg hem toe bij Apparaten en diensten en probeer opnieuw."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scheduler Dashboard",
+        "data": {
+          "title": "Titel in de zijbalk"
+        },
+        "data_description": {
+          "title": "Laat leeg voor de standaardtitel, in de taal van de server."
+        }
+      }
+    }
   }
 }

@@ -103,6 +103,8 @@ view: week # optioneel: today (standaard), week of all
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
 - Het paneel en de kaarten staan open voor alle gebruikers, niet alleen beheerders: zoals elke Home Assistant-gebruiker
   kunnen ze de Scheduler-acties al aanroepen. Een tijdvak kan over middernacht gaan (22:00 → 02:00).
+- De titel in de zijbalk volgt de taal van de server. Wijzigen: **Instellingen → Apparaten & services →
+  Scheduler Dashboard → Configureren**.
 - Acties die de editor niet kan weergeven, blijven ongewijzigd behouden en worden als *aangepast* getoond.
 
 ## Met dank aan
