@@ -8,6 +8,11 @@ export const editorStyles = css`
   dialog[open] { display: flex; flex-direction: column; }
   dialog::backdrop { background: #0007; }
   header, footer { padding: 12px 16px; flex: none; }
+  /* La fenêtre s'affiche au-dessus de tout, hors des marges de Home Assistant : elle évite elle-même la barre d'état,
+     l'encoche et la barre du bas du téléphone. */
+  dialog header { padding-top: calc(12px + var(--safe-area-inset-top, 0px)); padding-right: calc(16px + var(--safe-area-inset-right, 0px)); }
+  dialog footer { padding-bottom: calc(12px + var(--safe-area-inset-bottom, 0px)); padding-right: calc(16px + var(--safe-area-inset-right, 0px)); }
+  dialog .body { padding-right: calc(16px + var(--safe-area-inset-right, 0px)); }
   header { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--sp-line); }
   footer { border-top: 1px solid var(--sp-line); }
   h2 { margin: 0 auto 0 0; font-size: 1.15rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -74,7 +79,8 @@ export const editorStyles = css`
   /* ---- Page entière ---- */
   :host([page]) { display: block; container-type: inline-size; }
   .page { display: flex; flex-direction: column; gap: 16px; }
-  .page-head { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; background: var(--sp-bg); border-bottom: 1px solid var(--sp-line); }
+  /* Collé au bord du conteneur qui défile, par-dessus sa marge intérieure, pour que rien ne dépasse au-dessus. */
+  .page-head { position: sticky; top: calc(-1 * var(--sp-shell-pad, 0px)); z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; background: var(--sp-bg); border-bottom: 1px solid var(--sp-line); }
   .page-head h2 { margin: 0 auto 0 8px; font-size: 1.4rem; font-weight: 600; white-space: normal; }
   .box { background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 18px; padding: 18px; min-width: 0; }
   .box > section + *, .box > * + section { margin-top: 18px; }

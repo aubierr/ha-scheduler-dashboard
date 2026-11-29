@@ -91,7 +91,24 @@ export class SchedulerPlannerEditor extends LitElement {
 
   protected firstUpdated() {
     this.renderRoot.querySelector('dialog')?.showModal();
-    if (this.page) this.scrollIntoView({ block: 'start' });
+    if (this.page) this.scrollToStart();
+  }
+
+  /** Brings the page to the top by scrolling only its nearest scroll container: scrollIntoView would also move
+   * the outer containers (Home Assistant's own layout, the window), pushing the top margin out of view on a phone. */
+  private scrollToStart() {
+    let node: Node | null = this;
+    while ((node = node.parentNode ?? (node as ShadowRoot).host ?? null)) {
+      if (!(node instanceof Element)) continue;
+      const overflow = getComputedStyle(node).overflowY;
+      if ((overflow === 'auto' || overflow === 'scroll') && node.scrollHeight > node.clientHeight) {
+        const top = this.getBoundingClientRect().top - node.getBoundingClientRect().top;
+        node.scrollTop += top - parseFloat(getComputedStyle(node).paddingTop);
+        return;
+      }
+    }
+    const top = this.getBoundingClientRect().top;
+    if (top < 0) window.scrollBy(0, top);
   }
 
   private get dirty() {

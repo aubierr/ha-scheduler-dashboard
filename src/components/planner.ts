@@ -304,8 +304,14 @@ export class SchedulerPlanner extends ScheduleSource {
       .update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sp-accent) 14%, var(--sp-card)); }
       .update .btn { margin-left: auto; }
       /* En panneau latéral, l'élément gère lui-même le défilement et les marges de sécurité du téléphone. */
-      :host([data-panel]) { height: 100vh; height: 100dvh; overflow-y: auto; padding-top: var(--safe-area-inset-top, 0px); padding-bottom: var(--safe-area-inset-bottom, 0px); }
-      .shell { max-width: none; margin: 0 auto; padding: 16px; }
+      /* La marge reste fixe et seul .shell défile : les en-têtes collants (tableau, éditeur) s'arrêtent sous la barre d'état. */
+      :host([data-panel]) {
+        box-sizing: border-box; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+        padding: var(--safe-area-inset-top, 0px) var(--safe-area-content-inset-right, var(--safe-area-inset-right, 0px))
+          var(--safe-area-inset-bottom, 0px) var(--safe-area-content-inset-left, var(--safe-area-inset-left, 0px));
+      }
+      :host([data-panel]) .shell { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; overflow-y: auto; }
+      .shell { --sp-shell-pad: 16px; max-width: none; margin: 0 auto; padding: var(--sp-shell-pad); }
       .menu { padding: 8px 10px; }
       header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
       h1 { margin: 0; font-size: 1.6rem; font-weight: 600; margin-right: auto; }
@@ -355,7 +361,7 @@ export class SchedulerPlanner extends ScheduleSource {
         .today { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
       }
       @container (max-width: 640px) {
-        .shell { padding: 12px; }
+        .shell { --sp-shell-pad: 12px; }
         nav { order: 3; width: 100%; }
         nav button { flex: 1; justify-content: center; gap: 4px; padding: 8px 4px; font-size: 0.85rem; }
         nav button svg { display: none; }

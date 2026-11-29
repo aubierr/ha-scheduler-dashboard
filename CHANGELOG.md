@@ -2,6 +2,19 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.8.4] - 2026-11-29
+
+### Fixed
+
+- Mobile app: no more empty space at the top of the dashboard. Recent Home Assistant versions add the phone's
+  safe-area margin around custom panels, on top of the one the panel already applies; the panel now tells Home
+  Assistant it handles it, including the side margins (notch in landscape).
+- Mobile app: when scrolling, the sticky headers (table, full-page editor) stop below the status bar instead of
+  sliding under it.
+- Mobile app: the side editor opened from the compact card no longer goes under the status bar or the bottom bar.
+- Opening a schedule scrolls only the dashboard to the editor, no longer the whole Home Assistant page, which could
+  push the top margin out of view.
+
 ## [0.8.3] - 2026-11-28
 
 ### Changed

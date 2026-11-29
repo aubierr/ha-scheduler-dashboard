@@ -61,6 +61,9 @@ async def async_register_panel(hass: HomeAssistant, module_url: str) -> None:
                 "module_url": module_url,
                 "embed_iframe": False,
                 "trust_external": False,
+                # The panel applies the phone safe areas itself: without this, Home Assistant
+                # (2026.x and later) pads the panel too and the top margin is doubled.
+                "handle_safe_area": True,
             },
             "version": str(integration.version),
         },

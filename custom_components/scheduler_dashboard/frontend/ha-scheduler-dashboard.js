@@ -2450,6 +2450,11 @@ var Nn = g`
   dialog[open] { display: flex; flex-direction: column; }
   dialog::backdrop { background: #0007; }
   header, footer { padding: 12px 16px; flex: none; }
+  /* La fenêtre s'affiche au-dessus de tout, hors des marges de Home Assistant : elle évite elle-même la barre d'état,
+     l'encoche et la barre du bas du téléphone. */
+  dialog header { padding-top: calc(12px + var(--safe-area-inset-top, 0px)); padding-right: calc(16px + var(--safe-area-inset-right, 0px)); }
+  dialog footer { padding-bottom: calc(12px + var(--safe-area-inset-bottom, 0px)); padding-right: calc(16px + var(--safe-area-inset-right, 0px)); }
+  dialog .body { padding-right: calc(16px + var(--safe-area-inset-right, 0px)); }
   header { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--sp-line); }
   footer { border-top: 1px solid var(--sp-line); }
   h2 { margin: 0 auto 0 0; font-size: 1.15rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -2516,7 +2521,8 @@ var Nn = g`
   /* ---- Page entière ---- */
   :host([page]) { display: block; container-type: inline-size; }
   .page { display: flex; flex-direction: column; gap: 16px; }
-  .page-head { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; background: var(--sp-bg); border-bottom: 1px solid var(--sp-line); }
+  /* Collé au bord du conteneur qui défile, par-dessus sa marge intérieure, pour que rien ne dépasse au-dessus. */
+  .page-head { position: sticky; top: calc(-1 * var(--sp-shell-pad, 0px)); z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; background: var(--sp-bg); border-bottom: 1px solid var(--sp-line); }
   .page-head h2 { margin: 0 auto 0 8px; font-size: 1.4rem; font-weight: 600; white-space: normal; }
   .box { background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 18px; padding: 18px; min-width: 0; }
   .box > section + *, .box > * + section { margin-top: 18px; }
@@ -2578,7 +2584,21 @@ var Nn = g`
 		}
 	}
 	firstUpdated() {
-		this.renderRoot.querySelector("dialog")?.showModal(), this.page && this.scrollIntoView({ block: "start" });
+		this.renderRoot.querySelector("dialog")?.showModal(), this.page && this.scrollToStart();
+	}
+	scrollToStart() {
+		let e = this;
+		for (; e = e.parentNode ?? e.host ?? null;) {
+			if (!(e instanceof Element)) continue;
+			let t = getComputedStyle(e).overflowY;
+			if ((t === "auto" || t === "scroll") && e.scrollHeight > e.clientHeight) {
+				let t = this.getBoundingClientRect().top - e.getBoundingClientRect().top;
+				e.scrollTop += t - parseFloat(getComputedStyle(e).paddingTop);
+				return;
+			}
+		}
+		let t = this.getBoundingClientRect().top;
+		t < 0 && window.scrollBy(0, t);
 	}
 	get dirty() {
 		return JSON.stringify(this.draft) !== this.initial;
@@ -3438,7 +3458,7 @@ var ur = g`
 			e === this.request && (this.failed = !0);
 		}
 	}
-}, fr = (e) => typeof e == "string" && e !== "" && e !== "0.8.3";
+}, fr = (e) => typeof e == "string" && e !== "" && e !== "0.8.4";
 // src/model/week.ts
 function pr(e, t = 0) {
 	let n = new Date(e.getFullYear(), e.getMonth(), e.getDate(), 12);
@@ -3802,8 +3822,14 @@ var yr = g`
       .update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sp-accent) 14%, var(--sp-card)); }
       .update .btn { margin-left: auto; }
       /* En panneau latéral, l'élément gère lui-même le défilement et les marges de sécurité du téléphone. */
-      :host([data-panel]) { height: 100vh; height: 100dvh; overflow-y: auto; padding-top: var(--safe-area-inset-top, 0px); padding-bottom: var(--safe-area-inset-bottom, 0px); }
-      .shell { max-width: none; margin: 0 auto; padding: 16px; }
+      /* La marge reste fixe et seul .shell défile : les en-têtes collants (tableau, éditeur) s'arrêtent sous la barre d'état. */
+      :host([data-panel]) {
+        box-sizing: border-box; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+        padding: var(--safe-area-inset-top, 0px) var(--safe-area-content-inset-right, var(--safe-area-inset-right, 0px))
+          var(--safe-area-inset-bottom, 0px) var(--safe-area-content-inset-left, var(--safe-area-inset-left, 0px));
+      }
+      :host([data-panel]) .shell { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; overflow-y: auto; }
+      .shell { --sp-shell-pad: 16px; max-width: none; margin: 0 auto; padding: var(--sp-shell-pad); }
       .menu { padding: 8px 10px; }
       header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
       h1 { margin: 0; font-size: 1.6rem; font-weight: 600; margin-right: auto; }
@@ -3853,7 +3879,7 @@ var yr = g`
         .today { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
       }
       @container (max-width: 640px) {
-        .shell { padding: 12px; }
+        .shell { --sp-shell-pad: 12px; }
         nav { order: 3; width: 100%; }
         nav button { flex: 1; justify-content: center; gap: 4px; padding: 8px 4px; font-size: 0.85rem; }
         nav button svg { display: none; }
