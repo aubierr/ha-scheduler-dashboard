@@ -69,7 +69,8 @@ export class ScheduleSource extends LitElement {
       const schedules = await fetchSchedules(this.hass!);
       if (request !== this.request) return;
       this.schedules = schedules;
-      this.failed = false;
+      // Sans abonnement, la liste ne suivrait plus les changements : l'erreur et « Réessayer » restent affichés.
+      this.failed = this.subscribeFailed;
     } catch {
       if (request === this.request) this.failed = true;
     }

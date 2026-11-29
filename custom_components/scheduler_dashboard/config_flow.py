@@ -43,7 +43,9 @@ class SchedulerDashboardOptionsFlow(OptionsFlow):
     ) -> ConfigFlowResult:
         if user_input is not None:
             title = user_input.get(CONF_TITLE, "").strip()
-            return self.async_create_entry(data={CONF_TITLE: title} if title else {})
+            # The field shows the default title: sent back unchanged, it must keep following the language.
+            custom = title and title != default_title(self.hass)
+            return self.async_create_entry(data={CONF_TITLE: title} if custom else {})
         current = self.config_entry.options.get(CONF_TITLE) or default_title(self.hass)
         schema = vol.Schema(
             {vol.Optional(CONF_TITLE, description={"suggested_value": current}): str}

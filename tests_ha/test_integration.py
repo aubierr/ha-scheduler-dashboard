@@ -172,3 +172,16 @@ async def test_title_can_be_chosen_in_the_options(hass: HomeAssistant) -> None:
     await _set_title(hass, entry, "")
     assert entry.options == {}
     assert hass.data[frontend.DATA_PANELS][PANEL_URL].sidebar_title == "Schedules"
+
+
+async def test_default_title_sent_back_keeps_following_the_language(hass: HomeAssistant) -> None:
+    entry = await _install(hass)
+
+    # The field is filled with the default title: confirming it unchanged stores nothing.
+    await _set_title(hass, entry, "Schedules")
+    assert entry.options == {}
+
+    hass.config.language = "fr"
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.data[frontend.DATA_PANELS][PANEL_URL].sidebar_title == "Plannings"

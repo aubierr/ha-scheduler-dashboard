@@ -50,7 +50,7 @@ function row(item: Item, o: TableOptions) {
   const current = runningSlot(o.hass, item, o.sun);
   const main = item.enabled ? color : '#8a94a3';
   const badge = item.enabled ? (toneColor(current ?? undefined) ?? color) : main;
-  const minute = runsOn(item.schedule, now) ? now.getHours() * 60 + now.getMinutes() : null;
+  const minute = runsOn(item.schedule, now) || current ? now.getHours() * 60 + now.getMinutes() : null;
   const insight = o.insights.get(item.schedule.schedule_id);
   const mark = markOf(insight) ?? '';
   return html`<div class="trow ${item.enabled ? '' : 'off'} ${mark}" style="--c:${main};--b:${badge}">

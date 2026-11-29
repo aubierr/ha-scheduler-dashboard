@@ -2,6 +2,23 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Editor: the end of a slot that touches a slot crossing midnight (08:00 → 22:00, then 22:00 → 06:00) can be dragged again.
+- Editor: the warning about schedules driving the same device at the same time puts the morning part of a slot
+  that crosses midnight on the next day (no false warning on the same day, no missed one on the next).
+- A room, type or tag filter whose value no longer exists (its last schedule was deleted) no longer empties the list.
+- The header of the panel shows the title chosen in the options of the integration.
+- Confirming the options without changing the suggested title keeps the title in the language of the server.
+- The "now" line is drawn on the 24-hour bar while a slot started the day before is running.
+- When following the changes of the schedules fails, the error and the Retry button stay visible.
+
+### Changed
+
+- Every workflow action is pinned to a commit.
+
 ## [0.8.7] - 2026-11-29
 
 ### Added

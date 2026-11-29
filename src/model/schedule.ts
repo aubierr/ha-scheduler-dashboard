@@ -1,5 +1,5 @@
 import type { Action, Condition, Draft, Schedule, Slot } from '../types';
-import { DAY, SunTimes, dayKey, expandDays, formatFixed, isoDate, parseTime, resolveStop, resolveTime } from './time';
+import { DAY, SunTimes, WEEK, dayKey, expandDays, formatFixed, isoDate, parseTime, resolveStop, resolveTime } from './time';
 
 export interface Range {
   index: number;
@@ -121,7 +121,9 @@ export function moveEdge(
     max = self.stop !== null ? self.stop - step : all[pos + 1] ? all[pos + 1].start - step : DAY - step;
   } else {
     min = self.start + step;
-    max = !neighbour ? DAY : linked ? (neighbour.stop ?? DAY) - step : neighbour.start;
+    // Une voisine qui passe minuit finit le lendemain : son début peut aller jusqu'au bout de la journée.
+    const neighbourStop = !neighbour || neighbour.stop === null || overnight(neighbour) ? DAY : neighbour.stop;
+    max = !neighbour ? DAY : linked ? neighbourStop - step : neighbour.start;
   }
   if (min > max) return slots;
 
@@ -292,15 +294,18 @@ export type Timing = Pick<Schedule, 'weekdays' | 'start_date' | 'end_date' | 'ti
  * Des jours différents (semaine / week-end) ou une plage à conditions (une dérogation voulue) ne comptent pas.
  */
 export function clashes(a: Timing, b: Timing, entityId: string, sun: SunTimes): boolean {
-  const days = expandDays(b.weekdays);
-  if (!expandDays(a.weekdays).some((d) => days.includes(d))) return false;
   if ((a.end_date && b.start_date && a.end_date < b.start_date) || (b.end_date && a.start_date && b.end_date < a.start_date)) return false;
-  const spans = (s: Timing) =>
-    // Un déclenchement ponctuel occupe sa minute ; une plage qui passe minuit, deux portions.
-    segments(ranges(s.timeslots, sun).filter((r) => {
+  /** Portions occupées, par jour de la semaine (0 = lundi). Le matin d'une plage qui passe minuit est le lendemain. */
+  const spans = (s: Timing): Array<[day: number, start: number, stop: number]> => {
+    const days = expandDays(s.weekdays).map((d) => WEEK.indexOf(d as (typeof WEEK)[number]));
+    const list = ranges(s.timeslots, sun).filter((r) => {
       const slot = s.timeslots[r.index];
       return !slot.conditions?.length && slot.actions.some((x) => x.entity_id === entityId);
-    }));
+    });
+    // Un déclenchement ponctuel occupe sa minute ; une plage qui passe minuit, deux portions.
+    return days.flatMap((day) => segments(list).map(([start, stop, r]): [number, number, number] =>
+      [overnight(r) && start < r.start ? (day + 1) % 7 : day, start, stop]));
+  };
   const other = spans(b);
-  return spans(a).some(([s1, e1]) => other.some(([s2, e2]) => s1 < e2 && s2 < e1));
+  return spans(a).some(([d1, s1, e1]) => other.some(([d2, s2, e2]) => d1 === d2 && s1 < e2 && s2 < e1));
 }

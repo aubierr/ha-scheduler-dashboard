@@ -141,7 +141,51 @@ describe('lecture des plannings', () => {
   });
 });
 
+describe('lecture des plannings, abonnement refusé', () => {
+  it('garde l’erreur affichée même si la lecture réussit', async () => {
+    const s = schedule();
+    const card = document.createElement('scheduler-planner-card') as SchedulerPlannerCard;
+    card.setConfig({});
+    card.hass = makeHass({
+      callWS: vi.fn().mockResolvedValue([s]),
+      connection: { subscribeMessage: vi.fn().mockRejectedValue(new Error('unknown command')) },
+    } as Partial<Hass>);
+    document.body.append(card);
+    await settle();
+    expect(card.schedules).toEqual([s]);
+    expect(card.failed).toBe(true);
+    expect(button(card, t('retry'))).toBeDefined();
+  });
+});
+
+async function openPlanner(schedules: Schedule[], panel?: SchedulerPlanner['panel']) {
+  const planner = document.createElement('scheduler-planner') as SchedulerPlanner;
+  planner.setConfig({ view: 'all' });
+  planner.panel = panel;
+  planner.hass = makeHass({ callWS: vi.fn(async () => schedules as never) });
+  document.body.append(planner);
+  await settle();
+  return planner;
+}
+
 describe('carte complète', () => {
+  it('affiche le titre choisi pour le panneau', async () => {
+    expect(root(await openPlanner([])).querySelector('h1')!.textContent).toBe(t('title'));
+    document.body.innerHTML = '';
+    expect(root(await openPlanner([], { title: 'Chauffage' })).querySelector('h1')!.textContent).toBe('Chauffage');
+  });
+
+  it('ignore un filtre dont la valeur a disparu', async () => {
+    const planner = await openPlanner([{ ...schedule(), tags: ['salon'] }]);
+    planner.tag = 'salon';
+    await planner.updateComplete;
+    expect(root(planner).querySelectorAll('.trow')).toHaveLength(1);
+    // Le dernier planning portant ce tag ne l'a plus : la liste n'est pas vidée par un filtre invisible.
+    planner.schedules = [schedule()];
+    await planner.updateComplete;
+    expect(root(planner).querySelectorAll('.trow')).toHaveLength(1);
+  });
+
   it('ignore une vue inconnue dans la configuration', () => {
     const planner = new SchedulerPlanner();
     planner.setConfig({ view: 'semaine' as never });

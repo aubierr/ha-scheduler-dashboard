@@ -7,7 +7,7 @@ import { buildActions, resolveField, restAction } from '../src/model/actions';
 import {
   activeSlot, clashes, currentSlot, editPayload, fillGaps, gaps, moveEdge, ranges, splitSlot, toDraft, validate,
 } from '../src/model/schedule';
-import { resolveStop } from '../src/model/time';
+import { DAY, resolveStop } from '../src/model/time';
 import type { Draft, Hass, Schedule, Slot } from '../src/types';
 import { zonedNow } from '../src/view';
 
@@ -52,6 +52,21 @@ describe('plage qui passe minuit', () => {
     const timing = (timeslots: Slot[]) => ({ weekdays: ['daily'], start_date: null, end_date: null, timeslots });
     expect(clashes(timing([night]), timing([slot('01:00:00', '03:00:00')]), 'light.a', sun)).toBe(true);
     expect(clashes(timing([night]), timing([slot('03:00:00', '05:00:00')]), 'light.a', sun)).toBe(false);
+  });
+  it('compte le matin d’une plage de nuit le lendemain pour les conflits', () => {
+    const plan = (weekdays: string[], timeslots: Slot[]) => ({ weekdays, start_date: null, end_date: null, timeslots });
+    const friday = plan(['fri'], [night]);
+    expect(clashes(friday, plan(['sat'], [slot('01:00:00', '03:00:00')]), 'light.a', sun)).toBe(true);
+    expect(clashes(friday, plan(['fri'], [slot('01:00:00', '03:00:00')]), 'light.a', sun)).toBe(false);
+    // dimanche soir → lundi matin
+    expect(clashes(plan(['sun'], [night]), plan(['mon'], [slot('01:00:00')]), 'light.a', sun)).toBe(true);
+  });
+  it('déplace la fin d’une plage collée à une plage de nuit', () => {
+    const slots = [slot('08:00:00', '22:00:00'), night];
+    const moved = moveEdge(slots, sun, 0, 'stop', 20 * 60, 15);
+    expect(moved.map((s) => [s.start, s.stop])).toEqual([['08:00:00', '20:00:00'], ['20:00:00', '02:00:00']]);
+    // la plage de nuit garde au moins un pas avant minuit
+    expect(moveEdge(slots, sun, 0, 'stop', DAY, 15)[0].stop).toBe('23:45:00');
   });
 });
 

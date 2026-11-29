@@ -85,7 +85,7 @@ export class SchedulerPlannerCard extends ScheduleSource {
     const current = runningSlot(hass, item, sun);
     // La pastille prend la couleur du mode en cours (éco, confort, arrêt…).
     const badge = item.enabled ? (toneColor(current ?? undefined) ?? color) : '#8a94a3';
-    const minute = runsOn(item.schedule, now) ? now.getHours() * 60 + now.getMinutes() : null;
+    const minute = runsOn(item.schedule, now) || current ? now.getHours() * 60 + now.getMinutes() : null;
     return html`<li class="item ${item.enabled ? '' : 'off'}" style="--c:${item.enabled ? color : '#8a94a3'};--b:${badge}">
       <button class="open" aria-label="${t('edit')} ${item.name}" @click=${() => (this.editing = item.schedule)}></button>
       <span class="badge">${icon(path)}</span>

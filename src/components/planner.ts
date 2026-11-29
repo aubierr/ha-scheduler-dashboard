@@ -43,8 +43,8 @@ export class SchedulerPlanner extends ScheduleSource {
 
   /** Fourni par Home Assistant au panneau : écran étroit, barre latérale repliée. */
   declare narrow: boolean;
-  /** Fourni par Home Assistant au panneau ; contient la version installée. */
-  declare panel?: { config?: { version?: string } };
+  /** Fourni par Home Assistant au panneau : son titre (réglable dans les options) et la version installée. */
+  declare panel?: { title?: string; config?: { version?: string } };
   declare view: View;
   declare search: string;
   declare room: string;
@@ -204,12 +204,26 @@ export class SchedulerPlanner extends ScheduleSource {
     </select>`;
   }
 
+  /**
+   * Filtres en vigueur. Un choix qui n'existe plus (dernier planning de ce tag supprimé…) est ignoré :
+   * sinon il viderait la liste sans apparaître dans les menus.
+   */
+  private filters(items: Item[]) {
+    const keep = (value: string, list: string[]) => (list.includes(value) ? value : '');
+    return {
+      room: keep(this.room, items.flatMap((i) => i.rooms)),
+      type: keep(this.type, items.map((i) => i.domain)),
+      tag: keep(this.tag, items.flatMap((i) => i.schedule.tags)),
+    };
+  }
+
   private filtered(items: Item[]): Item[] {
     const needle = this.search.trim().toLowerCase();
+    const { room, type, tag } = this.filters(items);
     return items
-      .filter((i) => !this.room || i.rooms.includes(this.room))
-      .filter((i) => !this.type || i.domain === this.type)
-      .filter((i) => !this.tag || i.schedule.tags.includes(this.tag))
+      .filter((i) => !room || i.rooms.includes(room))
+      .filter((i) => !type || i.domain === type)
+      .filter((i) => !tag || i.schedule.tags.includes(tag))
       .filter((i) =>
         !needle ||
         [i.name, ...targetsOf(i.schedule.timeslots).map((e) => friendly(this.hass!, e))].join(' ').toLowerCase().includes(needle),
@@ -219,14 +233,15 @@ export class SchedulerPlanner extends ScheduleSource {
   private filterBar(items: Item[], t: Translate, extra: unknown = nothing) {
     const unique = (list: string[]) => [...new Set(list)].sort((a, b) => a.localeCompare(b));
     const asOptions = (list: string[]) => unique(list).map((v): [string, string] => [v, v]);
+    const { room, type, tag } = this.filters(items);
     return html`<div class="filters">
         <label class="search">${icon(mdiMagnify)}
           <input type="search" placeholder=${t('search')} .value=${this.search} @input=${(e: Event) => (this.search = (e.target as HTMLInputElement).value)} />
         </label>
-        ${this.filterSelect(t('room'), t('anyRoom'), this.room, asOptions(items.flatMap((i) => i.rooms)), (v) => (this.room = v))}
-        ${this.filterSelect(t('type'), t('anyType'), this.type,
+        ${this.filterSelect(t('room'), t('anyRoom'), room, asOptions(items.flatMap((i) => i.rooms)), (v) => (this.room = v))}
+        ${this.filterSelect(t('type'), t('anyType'), type,
           unique(items.map((i) => i.domain)).map((d): [string, string] => [d, domainLabel(d, t)]), (v) => (this.type = v))}
-        ${this.filterSelect(t('tag'), t('anyTag'), this.tag, asOptions(items.flatMap((i) => i.schedule.tags)), (v) => (this.tag = v))}
+        ${this.filterSelect(t('tag'), t('anyTag'), tag, asOptions(items.flatMap((i) => i.schedule.tags)), (v) => (this.tag = v))}
         ${extra}
       </div>`;
   }
@@ -291,7 +306,7 @@ export class SchedulerPlanner extends ScheduleSource {
           ? html`<button class="btn menu" aria-label=${t('menu')}
               @click=${() => this.dispatchEvent(new Event('hass-toggle-menu', { bubbles: true, composed: true }))}>${icon(mdiMenu)}</button>`
           : nothing}
-        <h1>${t('title')}</h1>
+        <h1>${this.panel?.title || t('title')}</h1>
         <nav>${tab('today', mdiCalendarClock, t('today'))}${tab('week', mdiCalendarWeek, t('week'))}${tab('all', mdiFormatListBulleted, t('all'))}</nav>
         <button class="btn primary new" aria-label=${t('new')} ?disabled=${!this.schedules} @click=${() => this.open(null)}>${icon(mdiPlus)}<span>${t('new')}</span></button>
       </header>
