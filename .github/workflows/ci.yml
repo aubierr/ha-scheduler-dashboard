@@ -23,15 +23,30 @@ jobs:
         run: git diff --exit-code -- custom_components/scheduler_dashboard/frontend
 
   integration:
+    name: integration (${{ matrix.name }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # La dernière version de Home Assistant, pour être prévenu au plus tôt d'un changement.
+          - name: latest
+            python: '3.14'
+            core: ''
+          # La version minimale annoncée dans hacs.json (ressources du tableau de bord encore en dict).
+          - name: minimum
+            python: '3.13'
+            core: homeassistant==2025.1.4
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.14'
+          python-version: ${{ matrix.python }}
       - name: Install a real Home Assistant core
+        env:
+          CORE: ${{ matrix.core }}
         run: |
-          pip install pytest-homeassistant-custom-component
+          pip install pytest-homeassistant-custom-component $CORE
           # The frontend package is not a dependency of the core: install the version it expects.
           constraints=$(python -c "import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / 'package_constraints.txt')")
           pip install home-assistant-frontend -c "$constraints"

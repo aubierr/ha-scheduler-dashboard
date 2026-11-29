@@ -65,6 +65,11 @@ herlaad dan de browser (of herstart de mobiele app).
 Download `scheduler_dashboard.zip` uit de [laatste release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), pak het uit in
 `config/custom_components/scheduler_dashboard/`, herstart Home Assistant en voer stap 2 uit.
 
+### Zonder de Marketplace
+
+Download `scheduler_dashboard.zip` van de [nieuwste release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), pak het uit in
+`config/custom_components/scheduler_dashboard/`, herstart Home Assistant en volg stap 2.
+
 ## Gebruik
 
 Open **Schema’s** in de zijbalk om alles te beheren.
@@ -96,6 +101,8 @@ view: week # optioneel: today (standaard), week of all
 - Weekdagen gelden voor alle tijdvakken van een schema (datamodel van de component).
 - Een schema hernoemen maakt zijn entiteit opnieuw aan. Een verwant probleem is gemeld in
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
+- Het paneel en de kaarten staan open voor alle gebruikers, niet alleen beheerders: zoals elke Home Assistant-gebruiker
+  kunnen ze de Scheduler-acties al aanroepen. Een tijdvak kan over middernacht gaan (22:00 → 02:00).
 - Acties die de editor niet kan weergeven, blijven ongewijzigd behouden en worden als *aangepast* getoond.
 
 ## Met dank aan

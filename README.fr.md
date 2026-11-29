@@ -117,6 +117,8 @@ strategy:
   à exécution unique apparaît à chaque jour prévu.
 - Renommer un planning recrée son entité. Un problème lié est signalé dans
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
+- Le panneau et les cartes sont ouverts à tous les utilisateurs, pas seulement aux administrateurs : comme tout
+  utilisateur de Home Assistant, ils peuvent déjà appeler les actions de Scheduler. Une plage peut passer minuit (22:00 → 02:00).
 - Les actions que l'éditeur ne sait pas représenter sont conservées et affichées comme *personnalisées*.
 
 ## Prévu ensuite

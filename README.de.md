@@ -61,6 +61,11 @@ Fertig: **Zeitpläne** erscheint in der Seitenleiste, die Karte wird automatisch
 > **Von 0.1.0?** Das war ein Dashboard-Repository. Deinstalliere es im Marketplace, entferne den Repository-Link und
 > manuell angelegte Ressourcen und folge dann den Schritten oben.
 
+### Ohne Marketplace
+
+Lade `scheduler_dashboard.zip` aus dem [neuesten Release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest) herunter, entpacke es nach
+`config/custom_components/scheduler_dashboard/`, starte Home Assistant neu und folge Schritt 2.
+
 ## Verwendung
 
 Öffne **Zeitpläne** in der Seitenleiste, um alles zu verwalten.
@@ -93,6 +98,8 @@ view: week # optional: today (Standard), week oder all
   Zeitplan erscheint an jedem geplanten Tag.
 - Beim Umbenennen wird die Entität neu erstellt. Siehe
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
+- Panel und Karten stehen allen Benutzern offen, nicht nur Administratoren: wie jeder Home-Assistant-Benutzer
+  können sie die Scheduler-Aktionen ohnehin aufrufen. Ein Zeitfenster kann über Mitternacht gehen (22:00 → 02:00).
 - Aktionen, die der Editor nicht darstellen kann, bleiben unverändert erhalten.
 
 ## Entwicklung und Lizenz

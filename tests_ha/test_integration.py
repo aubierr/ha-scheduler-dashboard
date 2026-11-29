@@ -1,7 +1,9 @@
 """Tests run against a real Home Assistant core (see .github/workflows/ci.yml)."""
 
+from unittest.mock import patch
+
 from homeassistant.components import frontend
-from homeassistant.config_entries import SOURCE_USER
+from homeassistant.config_entries import SOURCE_USER, ConfigEntryDisabler
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.setup import async_setup_component
@@ -12,6 +14,8 @@ from custom_components.scheduler_dashboard.const import (
     PANEL_ELEMENT,
     PANEL_URL,
 )
+
+FRONTEND = "custom_components.scheduler_dashboard.frontend"
 
 
 async def _start_flow(hass: HomeAssistant):
@@ -29,8 +33,14 @@ async def _install(hass: HomeAssistant):
     return result["result"]
 
 
+def _resources(hass: HomeAssistant):
+    lovelace = hass.data["lovelace"]
+    # Un dict avant Home Assistant 2025.2 (version minimale testée par la CI).
+    return lovelace["resources"] if isinstance(lovelace, dict) else lovelace.resources
+
+
 async def _our_resources(hass: HomeAssistant) -> list[str]:
-    resources = hass.data["lovelace"].resources
+    resources = _resources(hass)
     await resources.async_get_info()
     return [i["url"] for i in resources.async_items() if i["url"].startswith(MODULE_URL)]
 
@@ -90,3 +100,52 @@ async def test_removal_cleans_up(hass: HomeAssistant) -> None:
 
     assert PANEL_URL not in hass.data[frontend.DATA_PANELS]
     assert await _our_resources(hass) == []
+
+
+async def test_update_fixes_the_url_and_removes_duplicates(hass: HomeAssistant) -> None:
+    assert await async_setup_component(hass, "lovelace", {})
+    resources = _resources(hass)
+    await resources.async_get_info()
+    for version in ("0.0.1", "0.0.2"):
+        await resources.async_create_item({"res_type": "module", "url": f"{MODULE_URL}?v={version}"})
+
+    await _install(hass)
+
+    panel = hass.data[frontend.DATA_PANELS][PANEL_URL]
+    assert await _our_resources(hass) == [panel.config["_panel_custom"]["module_url"]]
+
+
+def _extra_modules(hass: HomeAssistant) -> set[str]:
+    return set(hass.data[frontend.DATA_EXTRA_MODULE_URL].urls)
+
+
+async def test_yaml_resources_load_the_script_on_every_page(hass: HomeAssistant) -> None:
+    with patch(f"{FRONTEND}._storage_resources", return_value=None):
+        entry = await _install(hass)
+        module_url = hass.data[frontend.DATA_PANELS][PANEL_URL].config["_panel_custom"]["module_url"]
+        assert module_url in _extra_modules(hass)
+
+        await hass.config_entries.async_remove(entry.entry_id)
+        await hass.async_block_till_done()
+
+    assert module_url not in _extra_modules(hass)
+
+
+async def test_disabling_removes_the_card(hass: HomeAssistant) -> None:
+    entry = await _install(hass)
+
+    await hass.config_entries.async_set_disabled_by(entry.entry_id, ConfigEntryDisabler.USER)
+    await hass.async_block_till_done()
+
+    assert PANEL_URL not in hass.data[frontend.DATA_PANELS]
+    assert await _our_resources(hass) == []
+
+
+async def test_removal_survives_a_resource_error(hass: HomeAssistant) -> None:
+    entry = await _install(hass)
+
+    with patch.object(type(_resources(hass)), "async_delete_item", side_effect=RuntimeError("boom")):
+        await hass.config_entries.async_remove(entry.entry_id)
+        await hass.async_block_till_done()
+
+    assert PANEL_URL not in hass.data[frontend.DATA_PANELS]

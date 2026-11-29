@@ -15,6 +15,8 @@ export class ScheduleSource extends LitElement {
   declare failed: boolean;
 
   private unsubscribe?: Promise<() => unknown>;
+  /** L'abonnement aux changements a échoué : « Réessayer » le refait. */
+  private subscribeFailed = false;
   private timer?: number;
   private request = 0;
 
@@ -44,9 +46,21 @@ export class ScheduleSource extends LitElement {
 
   private connect() {
     if (this.unsubscribe || !this.hass) return;
+    this.subscribeFailed = false;
     this.unsubscribe = subscribeSchedules(this.hass, () => this.load());
-    this.unsubscribe.catch(() => (this.failed = true));
+    this.unsubscribe.catch(() => {
+      this.subscribeFailed = true;
+      this.failed = true;
+    });
     this.load();
+  }
+
+  /** Relit les plannings, et refait l'abonnement s'il avait échoué (composant installé entre-temps…). */
+  protected retry() {
+    if (this.subscribeFailed) {
+      this.unsubscribe = undefined;
+      this.connect();
+    } else this.load();
   }
 
   protected async load() {

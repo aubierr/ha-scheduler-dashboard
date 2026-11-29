@@ -10,9 +10,11 @@ export const editorStyles = css`
   header, footer { padding: 12px 16px; flex: none; }
   /* La fenêtre s'affiche au-dessus de tout, hors des marges de Home Assistant : elle évite elle-même la barre d'état,
      l'encoche et la barre du bas du téléphone. */
-  dialog header { padding-top: calc(12px + var(--safe-area-inset-top, 0px)); padding-right: calc(16px + var(--safe-area-inset-right, 0px)); }
-  dialog footer { padding-bottom: calc(12px + var(--safe-area-inset-bottom, 0px)); padding-right: calc(16px + var(--safe-area-inset-right, 0px)); }
-  dialog .body { padding-right: calc(16px + var(--safe-area-inset-right, 0px)); }
+  dialog header, dialog footer, dialog .body {
+    padding-left: calc(16px + var(--safe-area-inset-left, 0px)); padding-right: calc(16px + var(--safe-area-inset-right, 0px));
+  }
+  dialog header { padding-top: calc(12px + var(--safe-area-inset-top, 0px)); }
+  dialog footer { padding-bottom: calc(12px + var(--safe-area-inset-bottom, 0px)); }
   header { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--sp-line); }
   footer { border-top: 1px solid var(--sp-line); }
   h2 { margin: 0 auto 0 0; font-size: 1.15rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -75,6 +77,7 @@ export const editorStyles = css`
   details[open] summary { margin-bottom: 10px; }
   .warn { color: var(--warning-color, #b26a00); margin: -10px 0 0; }
   .problem { color: var(--sp-danger); margin: 0 0 8px; }
+  .elsewhere { color: var(--warning-color, #b26a00); margin: 0 0 8px; }
   .discard { margin-bottom: 8px; }
   /* ---- Page entière ---- */
   :host([page]) { display: block; container-type: inline-size; }
@@ -90,7 +93,7 @@ export const editorStyles = css`
   .page .slot > button { font-size: 0.9rem; }
   .page .slot > button span { white-space: normal; line-height: 1.2; }
   .page .results { max-height: 320px; }
-  .page .problem { margin: 0; }
+  .page .problem, .page .elsewhere { margin: 0; }
   .cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
   .slots { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; border-top: 1px solid var(--sp-line); padding-top: 12px; }
   .slots button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 10px; text-align: left; }

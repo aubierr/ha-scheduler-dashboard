@@ -61,6 +61,11 @@ Listo: **Programaciones** aparece en la barra lateral y la tarjeta se registra a
 > **¿Vienes de la 0.1.0?** Era un repositorio de tipo panel. Desinstálalo en el Marketplace, quita el enlace del
 > repositorio y los recursos añadidos a mano, y sigue los pasos anteriores.
 
+### Sin el Marketplace
+
+Descarga `scheduler_dashboard.zip` desde la [última versión](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), descomprímelo en
+`config/custom_components/scheduler_dashboard/`, reinicia Home Assistant y sigue el paso 2.
+
 ## Uso
 
 Abre **Programaciones** en la barra lateral para gestionarlo todo.
@@ -94,6 +99,8 @@ view: week # opcional: today (por defecto), week o all
   de una sola vez aparece cada día previsto.
 - Al cambiar el nombre se vuelve a crear la entidad. Véase
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
+- El panel y las tarjetas están abiertos a todos los usuarios, no solo a los administradores: como cualquier usuario
+  de Home Assistant, ya pueden llamar a las acciones de Scheduler. Una franja puede pasar la medianoche (22:00 → 02:00).
 - Las acciones que el editor no puede representar se conservan sin cambios.
 
 ## Desarrollo y licencia

@@ -42,8 +42,10 @@ export function resolveTime(value: string, sun: SunTimes): number {
   return Math.min(DAY - 1, Math.max(0, sun[t.event] + t.offset));
 }
 
+/** "00:00" en fin de plage veut dire minuit, la fin de la journée. Une heure solaire n'est jamais lue ainsi. */
 export function resolveStop(value: string, sun: SunTimes): number {
-  return resolveTime(value, sun) || DAY;
+  const t = parseTime(value);
+  return t.type === 'fixed' && t.minutes === 0 ? DAY : resolveTime(value, sun);
 }
 
 export function clock(minutes: number): string {

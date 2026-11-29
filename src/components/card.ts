@@ -1,6 +1,7 @@
 import { mdiAlertCircle, mdiArrowRight, mdiPlus } from '@mdi/js';
 import { css, html, nothing } from 'lit';
 import { Translate, languageOf, translator } from '../i18n';
+import { PANEL_PATH } from '../api';
 import { runsOn } from '../model/schedule';
 import { SunTimes } from '../model/time';
 import { controls, base } from '../styles';
@@ -12,8 +13,6 @@ import { CardConfig, Insight, Item, buildItems, byNext, insights, matchesCard, r
 import { liveInfo, liveStyles } from './live';
 import { ScheduleSource } from './source';
 
-/** Adresse du panneau créé par l'intégration (voir const.py). */
-const PANEL_PATH = '/scheduler-dashboard';
 
 /**
  * Carte compacte : les plannings d'une pièce, d'un tag ou d'un type, avec leur mode en cours.
@@ -60,14 +59,12 @@ export class SchedulerPlannerCard extends ScheduleSource {
     return { columns: 12, min_columns: 6 };
   }
 
-  private shown(): Item[] {
-    if (!this.hass || !this.schedules) return [];
-    return buildItems(this.hass, this.schedules).filter((i) => matchesCard(i, this.config)).sort(byNext);
+  private all(): Item[] {
+    return this.hass && this.schedules ? buildItems(this.hass, this.schedules) : [];
   }
 
-  /** Analyse sur tous les plannings : un conflit peut venir d'un planning hors du filtre. */
-  private analyse(sun: SunTimes): Map<string, Insight> {
-    return this.hass && this.schedules ? insights(this.hass, buildItems(this.hass, this.schedules), sun) : new Map();
+  private shown(all = this.all()): Item[] {
+    return all.filter((i) => matchesCard(i, this.config)).sort(byNext);
   }
 
   private heading(t: Translate) {
@@ -111,8 +108,10 @@ export class SchedulerPlannerCard extends ScheduleSource {
     const language = languageOf(this.hass);
     const t = translator(language);
     const sun = sunTimes(this.hass);
-    const items = this.shown();
-    const found = this.analyse(sun);
+    const all = this.all();
+    const items = this.shown(all);
+    // Analyse sur tous les plannings : un conflit peut venir d'un planning hors du filtre.
+    const found: Map<string, Insight> = insights(this.hass, all, sun);
     const title = this.heading(t);
     return html`<ha-card>
       <div class="head">
@@ -123,7 +122,8 @@ export class SchedulerPlannerCard extends ScheduleSource {
       </div>
       ${this.error ? html`<p class="alert" role="alert">${icon(mdiAlertCircle)} ${this.error}</p>` : nothing}
       ${this.failed
-        ? html`<p class="alert" role="alert">${icon(mdiAlertCircle)} ${t('loadError')}</p>`
+        ? html`<p class="alert" role="alert">${icon(mdiAlertCircle)} ${t('loadError')}
+            <button class="btn" @click=${() => this.retry()}>${t('retry')}</button></p>`
         : !this.schedules
           ? html`<p class="empty">${t('loading')}</p>`
           : items.length

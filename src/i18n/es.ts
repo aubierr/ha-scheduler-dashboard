@@ -27,7 +27,7 @@ export const es: Record<Key, string> = {
   discard: 'Descartar cambios',
   renameWarning: 'Al cambiar el nombre se vuelve a crear la entidad. Un error notificado puede ocultar la programación hasta reiniciar Home Assistant.',
   err_noSlot: 'Añade al menos un horario.', err_noDay: 'Elige al menos un día.', err_noAction: 'Cada franja necesita una acción.',
-  err_badRange: 'Una franja termina antes de empezar.', err_overlap: 'Dos franjas se solapan.', err_badDates: 'La fecha final es anterior a la inicial.', err_badCondition: 'Completa las condiciones.',
+  err_badRange: "Una franja termina a la misma hora en que empieza.", err_overlap: 'Dos franjas se solapan.', err_badDates: 'La fecha final es anterior a la inicial.', err_badCondition: 'Completa las condiciones.',
   a_turn_on: 'Encender', a_turn_off: 'Apagar', a_set_temperature: 'Temperatura', a_set_preset_mode: 'Preajuste', a_set_hvac_mode: 'Modo', a_open: 'Abrir', a_close: 'Cerrar', a_set_position: 'Posición', a_start: 'Iniciar', a_return_to_base: 'Volver a la base', a_run: 'Ejecutar', a_activate: 'Activar', a_set_value: 'Valor', a_select_option: 'Seleccionar',
   d_light: 'Luces', d_climate: 'Climatización', d_cover: 'Persianas', d_switch: 'Enchufes e interruptores', d_fan: 'Ventiladores', d_water_heater: 'Calentador de agua', d_script: 'Scripts', d_scene: 'Escenas', d_input_boolean: 'Interruptores virtuales', d_media_player: 'Multimedia', d_vacuum: 'Aspiradoras', d_valve: 'Válvulas', d_humidifier: 'Humidificadores', d_input_number: 'Números', d_input_select: 'Listas', d_select: 'Selectores', d_other: 'Otros',
   unsupported: 'Las acciones de este dispositivo aún no son compatibles: las franjas existentes se conservan.',
@@ -41,4 +41,5 @@ export const es: Record<Key, string> = {
   notApplied: "no aplicado",
   statBlocked: "bloqueadas", statDrift: "con desajuste", statConflict: "en conflicto", statAttention: "por revisar", statFilter: "Haz clic para mostrar solo estas programaciones",
   liveWaiting: "Esperando sensores", waitingHelp: "Hay una franja en curso, pero algunos sensores de sus condiciones aún no tienen valor (a menudo justo después de reiniciar): su acción no se aplica por ahora.", pendingSensor: "esperando sensores",
+  changedElsewhere: "Esta programación se modificó en otro lugar desde que se abrió el editor. Guardar reemplazará esos cambios.", removedElsewhere: "Esta programación se eliminó en otro lugar: ya no se puede guardar.", overwrite: "Reemplazar de todos modos",
 };

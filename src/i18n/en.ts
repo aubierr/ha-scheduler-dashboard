@@ -27,7 +27,7 @@ export const en: Record<Key, string> = {
   discard: 'Discard changes',
   renameWarning: 'Renaming recreates the entity. A reported bug can hide the schedule until Home Assistant restarts.',
   err_noSlot: 'Add at least one time.', err_noDay: 'Pick at least one day.', err_noAction: 'Every slot needs an action.',
-  err_badRange: 'A slot ends before it starts.', err_overlap: 'Two slots overlap.', err_badDates: 'End date is before start date.', err_badCondition: 'Complete the conditions.',
+  err_badRange: "A slot ends at the time it starts.", err_overlap: 'Two slots overlap.', err_badDates: 'End date is before start date.', err_badCondition: 'Complete the conditions.',
   a_turn_on: 'Turn on', a_turn_off: 'Turn off', a_set_temperature: 'Temperature', a_set_preset_mode: 'Preset', a_set_hvac_mode: 'Mode', a_open: 'Open', a_close: 'Close', a_set_position: 'Position', a_start: 'Start', a_return_to_base: 'Return to base', a_run: 'Run', a_activate: 'Activate', a_set_value: 'Value', a_select_option: 'Select',
   d_light: 'Lights', d_climate: 'Climate', d_cover: 'Covers', d_switch: 'Switches', d_fan: 'Fans', d_water_heater: 'Water heater', d_script: 'Scripts', d_scene: 'Scenes', d_input_boolean: 'Toggles', d_media_player: 'Media', d_vacuum: 'Vacuums', d_valve: 'Valves', d_humidifier: 'Humidifiers', d_input_number: 'Numbers', d_input_select: 'Selects', d_select: 'Selectors', d_other: 'Other',
   unsupported: 'Actions for this device are not supported yet: existing slots are kept.',
@@ -41,4 +41,5 @@ export const en: Record<Key, string> = {
   notApplied: "not applied",
   statBlocked: "blocked", statDrift: "mismatched", statConflict: "in conflict", statAttention: "to check", statFilter: "Click to show only these schedules",
   liveWaiting: "Waiting for sensors", waitingHelp: "A slot is in progress, but some sensors of its conditions have no value yet (often right after a restart): its action is not applied for now.", pendingSensor: "waiting for sensors",
+  changedElsewhere: "This schedule was changed elsewhere since the editor was opened. Saving will replace those changes.", removedElsewhere: "This schedule was deleted elsewhere: it can no longer be saved.", overwrite: "Replace anyway",
 };

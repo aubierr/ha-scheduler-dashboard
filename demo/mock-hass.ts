@@ -184,6 +184,8 @@ export function createMockHass(language: string, onUpdate: (hass: Hass) => void,
     callService: async (domain, service, payload: any = {}) => {
       log(`${domain}.${service} ${JSON.stringify(payload)}`);
       const index = data.findIndex((s) => s.entity_id === payload.entity_id);
+      // Comme Home Assistant : une entité inconnue est une erreur (sans cela, splice(-1) supprimerait le dernier planning).
+      if (service !== 'add' && index < 0) throw new Error(`Entity ${payload.entity_id} not found`);
       const withDefaults = (slots: Slot[]) => slots.map((s) => ({ stop: null, conditions: [], condition_type: null, track_conditions: false, ...s }));
       if (domain === 'switch') data[index] = { ...data[index], enabled: service === 'turn_on' };
       else if (service === 'add') {

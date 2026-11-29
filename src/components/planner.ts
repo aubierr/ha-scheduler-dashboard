@@ -20,6 +20,7 @@ import { isOutdated } from '../version';
 import { weekStyles, weekView } from './week-view';
 
 type View = 'today' | 'week' | 'all';
+const VIEWS: readonly View[] = ['today', 'week', 'all'];
 
 export class SchedulerPlanner extends ScheduleSource {
   static properties = {
@@ -37,6 +38,7 @@ export class SchedulerPlanner extends ScheduleSource {
     showDisabled: { state: true },
     spotlight: { state: true },
     error: { state: true },
+    compact: { state: true },
   };
 
   /** Fourni par Home Assistant au panneau : écran étroit, barre latérale repliée. */
@@ -61,6 +63,12 @@ export class SchedulerPlanner extends ScheduleSource {
   declare error: string;
   /** analyse recalculée à chaque rendu, sur tous les plannings */
   private found = new Map<string, Insight>();
+  /** largeur de 640 px ou moins : la vue Semaine commence par le jour courant */
+  declare compact: boolean;
+  private resize = new ResizeObserver(([entry]) => {
+    const compact = entry.contentRect.width <= 640;
+    if (compact !== this.compact) this.compact = compact;
+  });
 
   constructor() {
     super();
@@ -71,6 +79,17 @@ export class SchedulerPlanner extends ScheduleSource {
     this.weekOffset = 0;
     this.showDisabled = false;
     this.spotlight = '';
+    this.compact = false;
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.resize.observe(this);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.resize.disconnect();
   }
 
   private open(schedule: Schedule | null, slot = 0) {
@@ -80,7 +99,9 @@ export class SchedulerPlanner extends ScheduleSource {
 
   /** Requis par Home Assistant pour une carte Lovelace. */
   setConfig(config: { view?: View }) {
-    if (config.view) this.view = config.view;
+    if (!config || typeof config !== 'object') throw new Error('Invalid configuration');
+    // Une vue inconnue (faute de frappe en YAML) est ignorée : la vue Aujourd'hui reste affichée.
+    if (config.view && VIEWS.includes(config.view)) this.view = config.view;
   }
 
   getCardSize() {
@@ -122,8 +143,9 @@ export class SchedulerPlanner extends ScheduleSource {
 
   private todayView(items: Item[], sun: SunTimes, t: Translate, language: string) {
     const now = zonedNow(this.hass!);
-    const todays = items.filter((i) => i.enabled && runsOn(i.schedule, now));
     const found = (i: Item) => this.found.get(i.schedule.schedule_id);
+    // Une plage commencée hier soir et encore en cours compte aussi.
+    const todays = items.filter((i) => i.enabled && (runsOn(i.schedule, now) || found(i)?.live));
     const running = todays.filter((i) => found(i)?.live === 'running');
     // À vérifier : bloqués par leurs conditions, en écart avec l'appareil ou en conflit.
     const marks = todays.map((i) => markOf(found(i)));
@@ -230,7 +252,7 @@ export class SchedulerPlanner extends ScheduleSource {
   private weekPage(items: Item[], sun: SunTimes, t: Translate, language: string) {
     const now = zonedNow(this.hass!);
     // Sur un écran étroit, on commence par le jour courant plutôt que par les 7 jours.
-    const day = this.weekDay !== undefined ? this.weekDay : this.offsetWidth <= 640 ? (now.getDay() + 6) % 7 : null;
+    const day = this.weekDay !== undefined ? this.weekDay : this.compact ? (now.getDay() + 6) % 7 : null;
     return html`
       ${this.filterBar(items, t)}
       ${weekView({
@@ -281,7 +303,7 @@ export class SchedulerPlanner extends ScheduleSource {
         ${this.error ? html`<p class="alert" role="alert">${icon(mdiAlertCircle)} ${this.error}</p>` : nothing}
         ${this.failed
           ? html`<p class="alert" role="alert">${icon(mdiAlertCircle)} ${t('loadError')}</p>
-              <button class="btn" @click=${() => this.load()}>${t('retry')}</button>`
+              <button class="btn" @click=${() => this.retry()}>${t('retry')}</button>`
           : !this.schedules
             ? html`<p class="empty">${t('loading')}</p>`
             : this.view === 'today'

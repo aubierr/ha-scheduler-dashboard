@@ -122,10 +122,16 @@ async def async_register_card(hass: HomeAssistant, module_url: str) -> None:
 
 
 async def async_remove_card(hass: HomeAssistant) -> None:
-    """Remove the card from the dashboard resources."""
+    """Remove the card from the dashboard resources, or stop loading the script on every page."""
+    data = hass.data.setdefault(DOMAIN, {})
+    if extra_js := data.pop("extra_js", None):
+        frontend.remove_extra_js_url(hass, extra_js)
     if (resources := _storage_resources(hass)) is None:
         return
-    await resources.async_get_info()
-    for item in list(resources.async_items()):
-        if _is_ours(item.get("url", "")):
-            await resources.async_delete_item(item["id"])
+    try:
+        await resources.async_get_info()
+        for item in list(resources.async_items()):
+            if _is_ours(item.get("url", "")):
+                await resources.async_delete_item(item["id"])
+    except Exception:  # noqa: BLE001 - removing the integration must not fail because of the card
+        _LOGGER.exception("Could not remove the card from the dashboard resources")

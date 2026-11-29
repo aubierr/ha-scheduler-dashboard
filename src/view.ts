@@ -160,10 +160,35 @@ export function sunTimes(hass: Hass): SunTimes {
   return { sunrise: read(attr.next_rising, 420), sunset: read(attr.next_setting, 1140) };
 }
 
-/** Date « locale » telle que vue par Home Assistant (jour et heure). */
+const zoneFormats = new Map<string, Intl.DateTimeFormat | null>();
+
+/** Formateur numérique pour un fuseau, ou null si le navigateur ne le connaît pas. */
+function zoneFormat(zone: string): Intl.DateTimeFormat | null {
+  if (!zoneFormats.has(zone)) {
+    let format: Intl.DateTimeFormat | null = null;
+    try {
+      format = new Intl.DateTimeFormat('en-US', {
+        timeZone: zone, hourCycle: 'h23',
+        year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric',
+      });
+    } catch {
+      // fuseau inconnu : heure du navigateur
+    }
+    zoneFormats.set(zone, format);
+  }
+  return zoneFormats.get(zone)!;
+}
+
+/**
+ * Date « locale » telle que vue par Home Assistant (jour et heure). Lue champ par champ : relire le texte
+ * de toLocaleString dépend du navigateur (espace spéciale avant AM/PM, heure ambiguë au changement d'heure).
+ */
 export function zonedNow(hass: Hass, date = new Date()): Date {
   const zone = hass.config?.time_zone;
-  return zone ? new Date(date.toLocaleString('en-US', { timeZone: zone })) : date;
+  const format = zone ? zoneFormat(zone) : null;
+  if (!format) return date;
+  const part = Object.fromEntries(format.formatToParts(date).map((p) => [p.type, Number(p.value)]));
+  return new Date(part.year, part.month - 1, part.day, part.hour % 24, part.minute, part.second);
 }
 
 export function zonedMinutes(hass: Hass, date: Date): number {

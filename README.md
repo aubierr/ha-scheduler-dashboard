@@ -121,6 +121,8 @@ strategy:
   appears on each planned day.
 - Renaming a schedule recreates its entity. A related problem is reported in
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
+- The panel and the cards are open to every user, not only administrators: like any Home Assistant user, they
+  can already call the Scheduler actions. A schedule can cross midnight (22:00 → 02:00).
 - Actions the editor cannot represent are kept as they are and shown as *custom*.
 
 ## Roadmap

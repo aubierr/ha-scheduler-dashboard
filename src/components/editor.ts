@@ -8,13 +8,13 @@ import {
 } from '../model/actions';
 import { conditionMet, conditionValue, usesAttribute, valueSuggestions } from '../model/conditions';
 import {
-  clashes, addRange, clone, fillGaps, gaps, moveEdge, ranges, sharedConditions, sortSlots, splitSlot, toDraft, validate,
+  clashes, addRange, clone, fillGaps, gaps, moveEdge, overnight, ranges, sharedConditions, sortSlots, splitSlot, toDraft, validate,
 } from '../model/schedule';
 import { DAY, SunTimes, WEEK, clock, expandDays, formatFixed, formatSun, parseTime, resolveStop, resolveTime } from '../model/time';
 import { base } from '../styles';
 import type { Action, Condition, Draft, Hass, MatchType, RepeatType, Schedule, Slot } from '../types';
 import { actionLabel, domainStyle, entityLabels, friendly, icon, isPassive, scheduleName, resolveEntity, sunTimes, toneStyle, valueLabel } from '../view';
-import { percent } from './day-bar';
+import { percent, pieces } from './day-bar';
 import { editorStyles } from './editor-styles';
 
 const emptyDraft = (): Draft => ({
@@ -55,12 +55,15 @@ export class SchedulerPlannerEditor extends LitElement {
   declare selected: number;
   declare query: string;
   declare tagText: string;
-  declare armed: '' | 'delete' | 'discard';
+  /** bouton à confirmer d'un second clic */
+  declare armed: '' | 'delete' | 'discard' | 'overwrite';
   declare busy: boolean;
   declare error: string;
   declare attempted: boolean;
 
   private initial = '';
+  /** La fermeture vient de l'éditeur lui-même (pas d'Échap traité par le navigateur). */
+  private closing = false;
   private drag?: { index: number; edge: 'start' | 'stop'; pointer: number };
   /** Cibles choisies avant la création de la première plage. */
   private pendingTargets: string[] = [];
@@ -138,7 +141,32 @@ export class SchedulerPlannerEditor extends LitElement {
       this.armed = 'discard';
       return;
     }
+    this.closing = true;
     this.dispatchEvent(new CustomEvent('editor-close'));
+  }
+
+  /**
+   * Le navigateur peut fermer la fenêtre sans passer par « cancel » (Échap répété, geste retour) :
+   * on la rouvre s'il reste des modifications, sinon on prévient la carte.
+   */
+  private onDialogClose(e: Event) {
+    if (this.closing) return;
+    if (this.dirty) {
+      (e.target as HTMLDialogElement).showModal();
+      this.armed = 'discard';
+      return;
+    }
+    this.close(true);
+  }
+
+  /** Le planning a-t-il changé ailleurs (autre onglet, autre appareil) depuis l'ouverture de l'éditeur ? */
+  private get changedElsewhere(): 'changed' | 'removed' | null {
+    if (!this.schedule || !this.others) return null;
+    const latest = this.others.find((s) => s.schedule_id === this.schedule!.schedule_id);
+    if (!latest) return 'removed';
+    // L'interrupteur ne touche pas au contenu enregistré.
+    const content = ({ enabled: _enabled, ...rest }: Schedule) => JSON.stringify(rest);
+    return content(latest) !== content(this.schedule) ? 'changed' : null;
   }
 
   private async call(work: () => Promise<unknown>) {
@@ -158,6 +186,10 @@ export class SchedulerPlannerEditor extends LitElement {
   private async save() {
     this.attempted = true;
     if (validate(this.draft, sunTimes(this.hass))) return;
+    if (this.changedElsewhere === 'changed' && this.armed !== 'overwrite') {
+      this.armed = 'overwrite';
+      return;
+    }
     const draft = this.draft;
     const ok = await this.call(() => (this.schedule ? saveSchedule(this.hass, this.schedule, draft) : createSchedule(this.hass, draft)));
     if (ok) this.close(true);
@@ -311,7 +343,10 @@ export class SchedulerPlannerEditor extends LitElement {
     if (kind === 'point') {
       const used = new Set(ranges(slots, sun).map((r) => r.start));
       let minute = slots.length ? 720 : 420;
-      while (used.has(minute)) minute = (minute + 60) % DAY;
+      for (let tries = 0; tries < 24 && used.has(minute); tries++) minute = (minute + 60) % DAY;
+      // Toutes les heures pile sont prises : la première minute libre.
+      if (used.has(minute)) minute = Array.from({ length: DAY }, (_, m) => m).find((m) => !used.has(m)) ?? -1;
+      if (minute < 0) return;
       const added: Slot = { start: formatFixed(minute), actions };
       this.setSlots(sortSlots([...slots, added], sun), added);
       return;
@@ -377,17 +412,19 @@ export class SchedulerPlannerEditor extends LitElement {
                   @pointerup=${() => (this.drag = undefined)}
                   @pointercancel=${() => (this.drag = undefined)}
                   @click=${(e: Event) => e.stopPropagation()}></i>`;
-          return html`<div class="slot ${classes}" style="left:${percent(r.start)};width:${percent(Math.max(0, r.stop - r.start))};${toneStyle(slot)}">
+          // Une plage qui passe minuit est dessinée en deux morceaux et se règle avec les champs d'heure.
+          const night = overnight(r);
+          return pieces(r).map(([start, length]) => html`<div class="slot ${classes}" style="left:${percent(start)};width:${percent(length)};${toneStyle(slot)}">
             <button title=${title} aria-label=${title} @click=${() => (this.selected = r.index)}><span>${label}</span></button>
-            ${r.index === this.selected ? [handle('start'), handle('stop')] : nothing}
-          </div>`;
+            ${r.index === this.selected && !night ? [handle('start'), handle('stop')] : nothing}
+          </div>`);
         })}
       </div>
       <p class="muted small">${t(!ready ? (chosen.length ? 'unsupported' : 'pickDevice') : hasRanges && !gaps(slots, sun).length ? 'dayFull' : 'timelineHelp')}</p>
       <div class="row">
         ${hasPoints ? nothing : html`<button class="btn" ?disabled=${!ready || !gaps(slots, sun).length} @click=${() => this.add('range', sun)}>${icon(mdiPlus)} ${t('addSlot')}</button>`}
         ${hasRanges ? nothing : html`<button class="btn" ?disabled=${!ready} @click=${() => this.add('point', sun)}>${icon(mdiPlus)} ${t('addPoint')}</button>`}
-        ${hasRanges && filler.length && gaps(slots, sun).length
+        ${hasRanges && !hasPoints && filler.length && gaps(slots, sun).length
           ? html`<button class="btn" @click=${() => this.setSlots(fillGaps(slots, sun, filler), slots[this.selected])}>${t('fillGaps')} (${actionLabel(filler[0], t)})</button>`
           : nothing}
       </div>
@@ -633,16 +670,25 @@ export class SchedulerPlannerEditor extends LitElement {
   }
 
   private messages(t: Translate, problem: string | null) {
+    const elsewhere = this.changedElsewhere;
     return html`${problem ? html`<p class="problem" role="alert">${t(`err_${problem}` as Key)}</p>` : nothing}
+      ${elsewhere ? html`<p class="elsewhere small" role="status">${t(elsewhere === 'changed' ? 'changedElsewhere' : 'removedElsewhere')}</p>` : nothing}
       ${this.error ? html`<p class="problem" role="alert">${this.error}</p>` : nothing}
       ${this.armed === 'discard'
         ? html`<button class="btn danger armed full discard" @click=${() => this.close(true)}>${t('discard')}</button>`
         : nothing}`;
   }
 
+  private saveButton(t: Translate) {
+    const overwrite = this.armed === 'overwrite';
+    return html`<button class="btn primary ${overwrite ? 'danger armed' : ''}" ?disabled=${this.busy || this.changedElsewhere === 'removed'}
+      @click=${() => this.save()}>${overwrite ? t('overwrite') : t('save')}</button>`;
+  }
+
   private nameField(t: Translate) {
     const name = this.draft.name.trim();
-    const renamed = !!this.schedule && name !== '' && name !== (this.schedule.name ?? '');
+    // Renommer ou effacer le nom recrée l'entité.
+    const renamed = !!this.schedule && name !== (this.schedule.name ?? '');
     return html`<label class="field"><span>${t('name')}</span>
         <input .value=${this.draft.name} placeholder=${t('namePlaceholder')} @input=${(e: Event) => this.patchDraft({ name: value(e) })} />
       </label>
@@ -657,7 +703,7 @@ export class SchedulerPlannerEditor extends LitElement {
         <h2>${this.schedule ? scheduleName(this.hass, this.schedule) : t('new')}</h2>
         ${this.actions(t)}
         <button class="btn" @click=${() => this.close()}>${t('cancel')}</button>
-        <button class="btn primary" ?disabled=${this.busy} @click=${() => this.save()}>${t('save')}</button>
+        ${this.saveButton(t)}
       </div>
       ${this.messages(t, problem)}
       <div class="box">${this.timeline(sun, t)}</div>
@@ -685,7 +731,7 @@ export class SchedulerPlannerEditor extends LitElement {
     const sun = sunTimes(this.hass);
     const problem = this.attempted ? validate(this.draft, sun) : null;
     if (this.page) return this.renderPage(t, sun, problem);
-    return html`<dialog @cancel=${(e: Event) => { e.preventDefault(); this.close(); }}>
+    return html`<dialog @cancel=${(e: Event) => { e.preventDefault(); this.close(); }} @close=${(e: Event) => this.onDialogClose(e)}>
       <header>
         <h2>${this.schedule ? scheduleName(this.hass, this.schedule) : t('new')}</h2>
         <button class="btn" aria-label=${t('close')} @click=${() => this.close()}>${icon(mdiClose)}</button>
@@ -704,7 +750,7 @@ export class SchedulerPlannerEditor extends LitElement {
           ${this.actions(t)}
           <span class="spacer"></span>
           <button class="btn" @click=${() => this.close()}>${t('cancel')}</button>
-          <button class="btn primary" ?disabled=${this.busy} @click=${() => this.save()}>${t('save')}</button>
+          ${this.saveButton(t)}
         </div>
       </footer>
     </dialog>`;

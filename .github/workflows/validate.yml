@@ -2,6 +2,8 @@ name: Validate
 
 # Les deux contrôles exigés pour le Marketplace (HACS) : ils doivent passer sans aucun « ignore ».
 # Lancés aussi chaque jour, pour savoir à tout moment que le dépôt reste conforme.
+# Les actions suivent volontairement @main et @master, comme le demandent HACS et Home Assistant :
+# figées sur une version, elles valideraient avec des règles périmées. Elles ne reçoivent que la lecture du dépôt.
 on:
   push:
     branches: [main]

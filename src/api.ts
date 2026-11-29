@@ -1,6 +1,9 @@
 import type { Draft, Hass, Schedule } from './types';
 import { addPayload, editPayload } from './model/schedule';
 
+/** Adresse du panneau créé par l'intégration (PANEL_URL dans const.py, vérifié par les tests). */
+export const PANEL_PATH = '/scheduler-dashboard';
+
 export const fetchSchedules = (hass: Hass) => hass.callWS<Schedule[]>({ type: 'scheduler' });
 
 /** Le composant envoie un événement à chaque création, modification ou suppression. */

@@ -32,7 +32,8 @@ export class SchedulerPlannerCardEditor extends LitElement {
   protected updated() {
     if (!this.hass || this.fetching) return;
     this.fetching = true;
-    fetchSchedules(this.hass).then((s) => (this.schedules = s)).catch(() => {});
+    // En cas d'échec, une nouvelle tentative aura lieu au prochain rendu.
+    fetchSchedules(this.hass).then((s) => (this.schedules = s)).catch(() => (this.fetching = false));
   }
 
   private set(key: keyof CardConfig, value: string | boolean) {

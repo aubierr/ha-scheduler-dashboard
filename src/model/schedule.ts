@@ -24,9 +24,42 @@ export function sortSlots(slots: Slot[], sun: SunTimes): Slot[] {
   return ranges(slots, sun).map((r) => slots[r.index]);
 }
 
+/** Plage qui passe minuit (22:00 → 02:00) : le composant l'accepte, elle se termine le lendemain. */
+export const overnight = (r: Range) => r.stop !== null && r.stop < r.start;
+
+/**
+ * Portions de la journée occupées par chaque plage : une plage qui passe minuit en donne deux,
+ * un déclenchement ponctuel occupe sa minute.
+ */
+export function segments(list: Range[]): Array<[start: number, stop: number, range: Range]> {
+  return list.flatMap((r): Array<[number, number, Range]> => {
+    if (r.stop === null) return [[r.start, r.start + 1, r]];
+    if (!overnight(r)) return [[r.start, r.stop, r]];
+    return r.stop > 0 ? [[r.start, DAY, r], [0, r.stop, r]] : [[r.start, DAY, r]];
+  });
+}
+
+const covers = (r: Range, minute: number) =>
+  r.stop !== null && (overnight(r) ? minute >= r.start || minute < r.stop : r.start <= minute && minute < r.stop);
+
 export function currentSlot(slots: Slot[], sun: SunTimes, minute: number): Slot | null {
-  const hit = ranges(slots, sun).find((r) => r.stop !== null && r.start <= minute && minute < r.stop);
+  const hit = ranges(slots, sun).find((r) => covers(r, minute));
   return hit ? slots[hit.index] : null;
+}
+
+/**
+ * Plage en cours à cette date et heure (vues par Home Assistant), selon les jours et la période du planning.
+ * Après minuit, une plage commencée la veille compte si le planning était prévu la veille.
+ */
+export function activeSlot(s: Timing, sun: SunTimes, now: Date): Slot | null {
+  const minute = now.getHours() * 60 + now.getMinutes();
+  const today = runsOn(s, now);
+  const before = runsOn(s, new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 12));
+  const hit = ranges(s.timeslots, sun).find((r) => {
+    if (!covers(r, minute)) return false;
+    return overnight(r) && minute < r.start ? before : today;
+  });
+  return hit ? s.timeslots[hit.index] : null;
 }
 
 export function runsOn(s: Pick<Schedule, 'weekdays' | 'start_date' | 'end_date'>, date: Date): boolean {
@@ -36,13 +69,14 @@ export function runsOn(s: Pick<Schedule, 'weekdays' | 'start_date' | 'end_date'>
   return expandDays(s.weekdays).includes(dayKey(date));
 }
 
+/** Vides entre les plages (les déclenchements ponctuels ne comptent pas). */
 export function gaps(slots: Slot[], sun: SunTimes): Array<[number, number]> {
   const out: Array<[number, number]> = [];
   let cursor = 0;
-  for (const r of ranges(slots, sun)) {
-    if (r.stop === null) continue;
-    if (r.start > cursor) out.push([cursor, r.start]);
-    cursor = Math.max(cursor, r.stop);
+  const busy = segments(ranges(slots, sun).filter((r) => r.stop !== null)).sort((a, b) => a[0] - b[0]);
+  for (const [start, stop] of busy) {
+    if (start > cursor) out.push([cursor, start]);
+    cursor = Math.max(cursor, stop);
   }
   if (cursor < DAY) out.push([cursor, DAY]);
   return out;
@@ -65,8 +99,11 @@ export function moveEdge(
   const all = ranges(slots, sun);
   const pos = all.findIndex((r) => r.index === index);
   const self = all[pos];
-  const value = slots[index][edge];
-  if (!value || parseTime(value).type === 'sun') return slots;
+  const value = slots[index]?.[edge];
+  // Une plage qui passe minuit se règle avec les champs d'heure.
+  if (!self || !value || parseTime(value).type === 'sun' || overnight(self)) return slots;
+  /** Fin, le matin, d'une plage qui passe minuit : rien ne peut commencer avant. */
+  const wrap = all.find(overnight)?.stop ?? 0;
 
   const neighbour = edge === 'start' ? all[pos - 1] : all[pos + 1];
   const current = edge === 'start' ? self.start : self.stop!;
@@ -80,7 +117,7 @@ export function moveEdge(
   let min: number;
   let max: number;
   if (edge === 'start') {
-    min = !neighbour ? 0 : linked ? neighbour.start + step : (neighbour.stop ?? neighbour.start + step);
+    min = !neighbour ? wrap : linked ? neighbour.start + step : (neighbour.stop ?? neighbour.start + step);
     max = self.stop !== null ? self.stop - step : all[pos + 1] ? all[pos + 1].start - step : DAY - step;
   } else {
     min = self.start + step;
@@ -116,7 +153,8 @@ export function splitSlot(slots: Slot[], sun: SunTimes, index: number, step = 15
   const slot = slots[index];
   if (!slot.stop) return slots;
   const start = resolveTime(slot.start, sun);
-  const stop = resolveStop(slot.stop, sun);
+  const end = resolveStop(slot.stop, sun);
+  const stop = end < start ? end + DAY : end;
   const middle = snap((start + stop) / 2, step);
   if (middle <= start || middle >= stop) return slots;
   const second = { ...clone(slot), start: formatFixed(middle) };
@@ -124,8 +162,11 @@ export function splitSlot(slots: Slot[], sun: SunTimes, index: number, step = 15
   return [...slots.slice(0, index), first, second, ...slots.slice(index + 1)];
 }
 
+/** Remplit les vides. Un vide qui contient un déclenchement ponctuel est laissé tel quel : la plage le chevaucherait. */
 export function fillGaps(slots: Slot[], sun: SunTimes, actions: Action[]): Slot[] {
-  const added = gaps(slots, sun).map(([a, b]) => ({
+  const points = ranges(slots, sun).filter((r) => r.stop === null).map((r) => r.start);
+  const free = gaps(slots, sun).filter(([a, b]) => !points.some((p) => p >= a && p < b));
+  const added = free.map(([a, b]) => ({
     ...inheritedOptions(slots),
     start: formatFixed(a),
     stop: formatFixed(b),
@@ -165,11 +206,15 @@ export function validate(draft: Draft, sun: SunTimes): DraftError | null {
   if (draft.slots.some((s) => !s.actions.length || s.actions.some((a) => !a.service))) return 'noAction';
   if (draft.slots.some((s) => s.conditions?.some((c) => !c.entity_id || c.value === ''))) return 'badCondition';
   const list = ranges(draft.slots, sun);
-  if (list.some((r) => r.stop !== null && r.stop <= r.start)) return 'badRange';
-  for (let i = 1; i < list.length; i++) {
-    const prev = list[i - 1];
-    if (list[i].start === prev.start || (prev.stop !== null && list[i].start < prev.stop)) return 'overlap';
-  }
+  // Une fin plus tôt que le début est une plage qui passe minuit ; une fin égale au début, une erreur.
+  if (list.some((r) => r.stop !== null && r.stop === r.start)) return 'badRange';
+  const parts = segments(list);
+  for (let i = 0; i < parts.length; i++)
+    for (let j = i + 1; j < parts.length; j++) {
+      const [s1, e1, r1] = parts[i];
+      const [s2, e2, r2] = parts[j];
+      if (r1 !== r2 && s1 < e2 && s2 < e1) return 'overlap';
+    }
   if (draft.start_date && draft.end_date && draft.start_date > draft.end_date) return 'badDates';
   return null;
 }
@@ -213,7 +258,8 @@ export function addPayload(draft: Draft): Record<string, unknown> {
 
 /**
  * `scheduler.edit` remet les dates à null si elles sont absentes : on les envoie toujours.
- * `name` n'est envoyé que s'il change (null fait planter le composant).
+ * `name` n'est envoyé que s'il change (null fait planter le composant) ; un nom vide l'efface,
+ * le planning reprend alors le nom donné par le composant.
  */
 export function editPayload(original: Schedule, draft: Draft): Record<string, unknown> {
   const { name: _name, tags: _tags, ...rest } = addPayload(draft);
@@ -222,7 +268,7 @@ export function editPayload(original: Schedule, draft: Draft): Record<string, un
     entity_id: original.entity_id,
     ...rest,
     tags: [...draft.tags],
-    ...(name && name !== (original.name ?? '') ? { name } : {}),
+    ...(name !== (original.name ?? '') ? { name } : {}),
   };
 }
 
@@ -250,13 +296,11 @@ export function clashes(a: Timing, b: Timing, entityId: string, sun: SunTimes): 
   if (!expandDays(a.weekdays).some((d) => days.includes(d))) return false;
   if ((a.end_date && b.start_date && a.end_date < b.start_date) || (b.end_date && a.start_date && b.end_date < a.start_date)) return false;
   const spans = (s: Timing) =>
-    ranges(s.timeslots, sun)
-      .filter((r) => {
-        const slot = s.timeslots[r.index];
-        return !slot.conditions?.length && slot.actions.some((x) => x.entity_id === entityId);
-      })
-      // Un déclenchement ponctuel occupe sa minute.
-      .map((r) => [r.start, r.stop ?? r.start + 1] as const);
+    // Un déclenchement ponctuel occupe sa minute ; une plage qui passe minuit, deux portions.
+    segments(ranges(s.timeslots, sun).filter((r) => {
+      const slot = s.timeslots[r.index];
+      return !slot.conditions?.length && slot.actions.some((x) => x.entity_id === entityId);
+    }));
   const other = spans(b);
   return spans(a).some(([s1, e1]) => other.some(([s2, e2]) => s1 < e2 && s2 < e1));
 }

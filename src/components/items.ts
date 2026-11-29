@@ -1,10 +1,10 @@
 import { setEnabled } from '../api';
 import type { Translate } from '../i18n';
-import { targetsOf } from '../model/actions';
+import { stableData, targetsOf } from '../model/actions';
 import { driftOf } from '../model/applied';
 import { blockingConditions, conditionValue, slotConditionsMet, slotPending, usesAttribute } from '../model/conditions';
-import { currentSlot, ranges, runsOn } from '../model/schedule';
-import { SunTimes, clock } from '../model/time';
+import { activeSlot, ranges } from '../model/schedule';
+import { DAY, SunTimes, clock } from '../model/time';
 import type { Action, Condition, Hass, Schedule, Slot } from '../types';
 import { actionLabel, areaOf, friendly, scheduleDomain, scheduleName, valueLabel, zonedMinutes, zonedNow } from '../view';
 
@@ -64,10 +64,7 @@ export function daysLabel(weekdays: string[], t: Translate, language: string) {
 
 /** Plage en cours maintenant, s'il y en a une. */
 export function runningSlot(hass: Hass, item: Item, sun: SunTimes): Slot | null {
-  const now = zonedNow(hass);
-  return item.enabled && runsOn(item.schedule, now)
-    ? currentSlot(item.schedule.timeslots, sun, now.getHours() * 60 + now.getMinutes())
-    : null;
+  return item.enabled ? activeSlot(item.schedule, sun, zonedNow(hass)) : null;
 }
 
 /**
@@ -99,7 +96,8 @@ export interface Insight {
 /** Laisse à l'appareil le temps de réagir après le début d'une plage. */
 const GRACE_MINUTES = 2;
 
-const actionKey = (action: Action) => `${action.service}|${JSON.stringify(action.service_data ?? {})}`;
+/** L'ordre des réglages ne compte pas : deux actions identiques écrites autrement ne sont pas en conflit. */
+const actionKey = (action: Action) => `${action.service}|${stableData(action.service_data)}`;
 
 /**
  * Analyse de tous les plannings ensemble : les conflits concernent des plannings
@@ -132,7 +130,8 @@ export function insights(hass: Hass, items: Item[], sun: SunTimes): Map<string, 
     // En cas de conflit, l'écart est attendu : le conflit suffit.
     if (insight.conflicts.length) continue;
     const start = ranges(item.schedule.timeslots, sun).find((r) => item.schedule.timeslots[r.index] === slot)?.start;
-    if (start !== undefined && minute - start < GRACE_MINUTES) continue;
+    // Modulo une journée : après minuit, une plage commencée la veille a démarré depuis longtemps.
+    if (start !== undefined && (minute - start + DAY) % DAY < GRACE_MINUTES) continue;
     insight.drift = slot.actions.map((a) => driftOf(hass, a)).find((d) => d) ?? null;
   }
   return out;

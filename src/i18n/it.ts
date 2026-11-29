@@ -27,7 +27,7 @@ export const it: Record<Key, string> = {
   discard: 'Annulla le modifiche',
   renameWarning: "Rinominando, l'entità viene ricreata. Un bug segnalato può nascondere la programmazione fino al riavvio di Home Assistant.",
   err_noSlot: 'Aggiungi almeno un orario.', err_noDay: 'Scegli almeno un giorno.', err_noAction: "Ogni fascia deve avere un'azione.",
-  err_badRange: 'Una fascia finisce prima di iniziare.', err_overlap: 'Due fasce si sovrappongono.', err_badDates: 'La data di fine precede quella di inizio.', err_badCondition: 'Completa le condizioni.',
+  err_badRange: "Una fascia finisce alla stessa ora in cui inizia.", err_overlap: 'Due fasce si sovrappongono.', err_badDates: 'La data di fine precede quella di inizio.', err_badCondition: 'Completa le condizioni.',
   a_turn_on: 'Accendi', a_turn_off: 'Spegni', a_set_temperature: 'Temperatura', a_set_preset_mode: 'Preimpostazione', a_set_hvac_mode: 'Modalità', a_open: 'Apri', a_close: 'Chiudi', a_set_position: 'Posizione', a_start: 'Avvia', a_return_to_base: 'Torna alla base', a_run: 'Esegui', a_activate: 'Attiva', a_set_value: 'Valore', a_select_option: 'Seleziona',
   d_light: 'Luci', d_climate: 'Riscaldamento / clima', d_cover: 'Tapparelle', d_switch: 'Prese e interruttori', d_fan: 'Ventilatori', d_water_heater: 'Scaldabagno', d_script: 'Script', d_scene: 'Scene', d_input_boolean: 'Interruttori virtuali', d_media_player: 'Multimedia', d_vacuum: 'Aspirapolvere', d_valve: 'Valvole', d_humidifier: 'Umidificatori', d_input_number: 'Numeri', d_input_select: 'Elenchi', d_select: 'Selettori', d_other: 'Altro',
   unsupported: 'Le azioni di questo dispositivo non sono ancora supportate: le fasce esistenti vengono conservate.',
@@ -41,4 +41,5 @@ export const it: Record<Key, string> = {
   notApplied: "non applicato",
   statBlocked: "bloccate", statDrift: "con scostamento", statConflict: "in conflitto", statAttention: "da verificare", statFilter: "Clicca per mostrare solo queste programmazioni",
   liveWaiting: "In attesa dei sensori", waitingHelp: "Una fascia è in corso, ma alcuni sensori delle sue condizioni non hanno ancora un valore (spesso subito dopo un riavvio): l’azione per ora non viene applicata.", pendingSensor: "in attesa dei sensori",
+  changedElsewhere: "Questa programmazione è stata modificata altrove dopo l’apertura dell’editor. Salvando sostituirai quelle modifiche.", removedElsewhere: "Questa programmazione è stata eliminata altrove: non può più essere salvata.", overwrite: "Sostituisci comunque",
 };

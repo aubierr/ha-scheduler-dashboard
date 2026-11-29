@@ -27,7 +27,7 @@ export const de: Record<Key, string> = {
   discard: 'Änderungen verwerfen',
   renameWarning: 'Beim Umbenennen wird die Entität neu erstellt. Ein gemeldeter Fehler kann den Zeitplan bis zum Neustart von Home Assistant ausblenden.',
   err_noSlot: 'Füge mindestens eine Uhrzeit hinzu.', err_noDay: 'Wähle mindestens einen Tag.', err_noAction: 'Jedes Zeitfenster braucht eine Aktion.',
-  err_badRange: 'Ein Zeitfenster endet, bevor es beginnt.', err_overlap: 'Zwei Zeitfenster überschneiden sich.', err_badDates: 'Das Enddatum liegt vor dem Startdatum.', err_badCondition: 'Vervollständige die Bedingungen.',
+  err_badRange: "Ein Zeitfenster endet zur gleichen Uhrzeit, zu der es beginnt.", err_overlap: 'Zwei Zeitfenster überschneiden sich.', err_badDates: 'Das Enddatum liegt vor dem Startdatum.', err_badCondition: 'Vervollständige die Bedingungen.',
   a_turn_on: 'Einschalten', a_turn_off: 'Ausschalten', a_set_temperature: 'Temperatur', a_set_preset_mode: 'Voreinstellung', a_set_hvac_mode: 'Modus', a_open: 'Öffnen', a_close: 'Schließen', a_set_position: 'Position', a_start: 'Starten', a_return_to_base: 'Zur Basis', a_run: 'Ausführen', a_activate: 'Aktivieren', a_set_value: 'Wert', a_select_option: 'Auswählen',
   d_light: 'Beleuchtung', d_climate: 'Heizung / Klima', d_cover: 'Rollläden', d_switch: 'Steckdosen und Schalter', d_fan: 'Ventilatoren', d_water_heater: 'Warmwasserbereiter', d_script: 'Skripte', d_scene: 'Szenen', d_input_boolean: 'Virtuelle Schalter', d_media_player: 'Medien', d_vacuum: 'Staubsauger', d_valve: 'Ventile', d_humidifier: 'Luftbefeuchter', d_input_number: 'Zahlen', d_input_select: 'Auswahllisten', d_select: 'Auswahlfelder', d_other: 'Sonstige',
   unsupported: 'Aktionen für dieses Gerät werden noch nicht unterstützt: vorhandene Zeitfenster bleiben erhalten.',
@@ -41,4 +41,5 @@ export const de: Record<Key, string> = {
   notApplied: "nicht angewendet",
   statBlocked: "blockiert", statDrift: "mit Abweichung", statConflict: "im Konflikt", statAttention: "zu prüfen", statFilter: "Klicken, um nur diese Zeitpläne anzuzeigen",
   liveWaiting: "Warte auf Sensoren", waitingHelp: "Ein Zeitfenster läuft, aber einige Sensoren seiner Bedingungen haben noch keinen Wert (oft direkt nach einem Neustart): die Aktion wird vorerst nicht ausgeführt.", pendingSensor: "warte auf Sensoren",
+  changedElsewhere: "Dieser Zeitplan wurde seit dem Öffnen des Editors anderswo geändert. Speichern ersetzt diese Änderungen.", removedElsewhere: "Dieser Zeitplan wurde anderswo gelöscht: er kann nicht mehr gespeichert werden.", overwrite: "Trotzdem ersetzen",
 };

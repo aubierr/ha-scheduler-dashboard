@@ -32,8 +32,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Remove the panel (disabled or reloaded integration)."""
+    """Remove the panel. The card stays during a reload, but goes when the integration is disabled:
+    the script is no longer served after a restart, and the dashboards would show broken cards."""
     async_remove_panel(hass)
+    if entry.disabled_by is not None:
+        await async_remove_card(hass)
     return True
 
 

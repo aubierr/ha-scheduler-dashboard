@@ -65,6 +65,11 @@ compare, ricarica il browser (o riavvia l’app mobile).
 Scarica `scheduler_dashboard.zip` dall’[ultima release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), estrailo in
 `config/custom_components/scheduler_dashboard/`, riavvia Home Assistant ed esegui il passo 2.
 
+### Senza il Marketplace
+
+Scarica `scheduler_dashboard.zip` dall’[ultima release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), estrailo in
+`config/custom_components/scheduler_dashboard/`, riavvia Home Assistant e segui il passo 2.
+
 ## Utilizzo
 
 Apri **Programmazioni** nella barra laterale per gestire tutto.
@@ -96,6 +101,8 @@ view: week # facoltativo: today (predefinito), week o all
 - I giorni valgono per tutte le fasce di una programmazione (modello dati del componente).
 - Rinominare una programmazione ne ricrea l’entità. Un problema collegato è segnalato in
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
+- Il pannello e le schede sono aperti a tutti gli utenti, non solo agli amministratori: come ogni utente di
+  Home Assistant, possono già chiamare le azioni di Scheduler. Una fascia può superare la mezzanotte (22:00 → 02:00).
 - Le azioni che l’editor non sa rappresentare sono conservate così come sono e mostrate come *personalizzate*.
 
 ## Riconoscimenti

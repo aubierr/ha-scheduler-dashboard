@@ -7,7 +7,7 @@ import { planWeek, weekDates } from '../model/week';
 import type { Schedule, Slot } from '../types';
 import { actionLabel, domainStyle, icon, isPassive, toneStyle } from '../view';
 import type { Mark } from './items';
-import { percent } from './day-bar';
+import { percent, pieces } from './day-bar';
 
 export interface WeekItem {
   schedule: Schedule;
@@ -62,8 +62,8 @@ function lane(item: WeekItem, o: WeekOptions, isToday = false) {
           return html`<button class="mark ${classes} ${r.start > 1200 ? 'flip' : ''}" style="left:${percent(r.start)};${tone}" title=${title} aria-label=${title} @click=${open}>
             <span>${clock(r.start)} ${label}</span>
           </button>`;
-        return html`<button class="block ${classes}" style="left:${percent(r.start)};width:${percent(Math.max(0, r.stop - r.start))};${tone}"
-          title=${title} aria-label=${title} @click=${open}><span>${label}</span></button>`;
+        return pieces(r).map(([start, length]) => html`<button class="block ${classes}" style="left:${percent(start)};width:${percent(length)};${tone}"
+          title=${title} aria-label=${title} @click=${open}><span>${label}</span></button>`);
       })}
     </div>
   </div>`;

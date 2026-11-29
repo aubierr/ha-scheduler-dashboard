@@ -12,7 +12,7 @@ export default defineConfig({
       fileName: () => 'ha-scheduler-dashboard.js',
     },
     target: 'es2022',
-    // Le fichier compilé est servi par l'intégration. Ne pas vider le dossier : rien d'autre n'y est écrit.
+    // Le fichier compilé est servi par l'intégration. Le dossier est vidé à chaque compilation : il ne contient que ce fichier.
     outDir: 'custom_components/scheduler_dashboard/frontend',
     emptyOutDir: true,
   },

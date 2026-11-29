@@ -22,13 +22,16 @@ const planner = document.querySelector('scheduler-planner, scheduler-planner-pan
 const cards = [...document.querySelectorAll('scheduler-planner-card, scheduler-planner-card-editor')] as unknown as Array<{ hass: unknown }>;
 const logBox = document.querySelector('#log')!;
 const params = new URLSearchParams(location.search);
+const LANGS = ['fr', 'en', 'de', 'es', 'it', 'nl'];
+/** Langue de la démo : une des langues traduites, sinon le français. */
+const lang = LANGS.find((code) => code === params.get('lang')) ?? 'fr';
 
 const show = (hass: SchedulerPlanner['hass']) => {
   if (planner) planner.hass = hass;
   for (const card of cards) card.hass = hass;
 };
 show(createMockHass(
-  params.get('lang') ?? 'fr',
+  lang,
   show,
   (line) => {
     logBox.textContent = line;
@@ -37,7 +40,6 @@ show(createMockHass(
 ));
 
 // Pied de page dans la langue de la démo, avec des liens qui la conservent.
-const lang = params.get('lang') ?? 'fr';
 const FOOTER: Record<string, [string, string, string, string]> = {
   fr: ['Clair / sombre', 'Tableau de bord', 'Cartes', 'Démo avec fausses données : les modifications sont perdues au rechargement.'],
   en: ['Light / dark', 'Dashboard', 'Cards', 'Demo with fake data: changes are lost when you reload.'],
@@ -54,7 +56,7 @@ document.querySelector('#note')!.textContent = noteText;
 footerLink('#nav-dashboard', dashboardText, withLang('') === '?' ? './' : withLang(''));
 footerLink('#nav-cards', cardsText, withLang('card'));
 document.documentElement.lang = lang;
-document.querySelector('#nav-langs')!.append(...['fr', 'en', 'de', 'es', 'it', 'nl'].flatMap((code, n) => {
+document.querySelector('#nav-langs')!.append(...LANGS.flatMap((code, n) => {
   const link = Object.assign(document.createElement('a'), { textContent: code.toUpperCase(), href: `?${params.has('card') ? 'card&' : ''}lang=${code}` });
   if (code === lang) link.style.fontWeight = '700';
   return n ? [' ', link] : [link];

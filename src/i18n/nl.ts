@@ -27,7 +27,7 @@ export const nl: Record<Key, string> = {
   discard: 'Wijzigingen negeren',
   renameWarning: 'Bij hernoemen wordt de entiteit opnieuw aangemaakt. Door een gemelde bug kan het schema verborgen blijven tot Home Assistant opnieuw start.',
   err_noSlot: 'Voeg minstens één tijd toe.', err_noDay: 'Kies minstens één dag.', err_noAction: 'Elk tijdvak heeft een actie nodig.',
-  err_badRange: 'Een tijdvak eindigt voordat het begint.', err_overlap: 'Twee tijdvakken overlappen.', err_badDates: 'De einddatum ligt vóór de begindatum.', err_badCondition: 'Vul de voorwaarden aan.',
+  err_badRange: "Een tijdvak eindigt op het tijdstip waarop het begint.", err_overlap: 'Twee tijdvakken overlappen.', err_badDates: 'De einddatum ligt vóór de begindatum.', err_badCondition: 'Vul de voorwaarden aan.',
   a_turn_on: 'Aanzetten', a_turn_off: 'Uitzetten', a_set_temperature: 'Temperatuur', a_set_preset_mode: 'Voorinstelling', a_set_hvac_mode: 'Modus', a_open: 'Openen', a_close: 'Sluiten', a_set_position: 'Positie', a_start: 'Starten', a_return_to_base: 'Terug naar basis', a_run: 'Uitvoeren', a_activate: 'Activeren', a_set_value: 'Waarde', a_select_option: 'Selecteren',
   d_light: 'Verlichting', d_climate: 'Verwarming / klimaat', d_cover: 'Rolluiken', d_switch: 'Stopcontacten en schakelaars', d_fan: 'Ventilatoren', d_water_heater: 'Boiler', d_script: 'Scripts', d_scene: 'Scènes', d_input_boolean: 'Virtuele schakelaars', d_media_player: 'Media', d_vacuum: 'Stofzuigers', d_valve: 'Kleppen', d_humidifier: 'Luchtbevochtigers', d_input_number: 'Getallen', d_input_select: 'Keuzelijsten', d_select: 'Keuzeschakelaars', d_other: 'Overig',
   unsupported: 'Acties voor dit apparaat worden nog niet ondersteund: bestaande tijdvakken blijven behouden.',
@@ -41,4 +41,5 @@ export const nl: Record<Key, string> = {
   notApplied: "niet toegepast",
   statBlocked: "geblokkeerd", statDrift: "met afwijking", statConflict: "in conflict", statAttention: "te controleren", statFilter: "Klik om alleen deze schema’s te tonen",
   liveWaiting: "Wacht op sensoren", waitingHelp: "Er loopt een tijdvak, maar sommige sensoren van de voorwaarden hebben nog geen waarde (vaak vlak na een herstart): de actie wordt voorlopig niet uitgevoerd.", pendingSensor: "wacht op sensoren",
+  changedElsewhere: "Dit schema is elders gewijzigd sinds de editor werd geopend. Opslaan vervangt die wijzigingen.", removedElsewhere: "Dit schema is elders verwijderd: het kan niet meer worden opgeslagen.", overwrite: "Toch vervangen",
 };

@@ -103,7 +103,8 @@ export function targetsOf(slots: Slot[]): string[] {
   return [...new Set(slots.flatMap((s) => s.actions.map((a) => a.entity_id).filter((e): e is string => !!e)))];
 }
 
-const stable = (data: Record<string, unknown> | undefined) =>
+/** Réglages d'une action sous forme comparable : l'ordre des clés ne compte pas. */
+export const stableData = (data: Record<string, unknown> | undefined) =>
   JSON.stringify(Object.entries(data ?? {}).sort(([a], [b]) => a.localeCompare(b)));
 
 /**
@@ -113,7 +114,7 @@ const stable = (data: Record<string, unknown> | undefined) =>
 export function uniformAction(slot: Slot, targets: string[]): Action | null {
   const [first] = slot.actions;
   if (!first || !findDef(first)) return null;
-  const same = slot.actions.every((a) => a.service === first.service && stable(a.service_data) === stable(first.service_data));
+  const same = slot.actions.every((a) => a.service === first.service && stableData(a.service_data) === stableData(first.service_data));
   const covered = slot.actions.length === targets.length && targets.every((t) => slot.actions.some((a) => a.entity_id === t));
   return same && covered ? first : null;
 }
@@ -134,7 +135,8 @@ export function resolveField(field: Field, hass: Hass, entityId: string) {
     min: pick(field.minAttr, field.min),
     max: pick(field.maxAttr, field.max),
     step: pick(field.stepAttr, field.step),
-    options: (field.optionsAttr ? (attr[field.optionsAttr] as string[] | undefined) : undefined) ?? [],
+    // Une intégration peut fournir autre chose qu'une liste : on l'ignore.
+    options: field.optionsAttr && Array.isArray(attr[field.optionsAttr]) ? (attr[field.optionsAttr] as unknown[]).map(String) : [],
   };
 }
 
@@ -171,7 +173,7 @@ export function restAction(targets: string[], hass: Hass): Action[] {
   if (stop) return buildActions(targets, stop.service);
   const eco = withOption('eco');
   if (eco) return eco;
-  const usable = [defs[1], defs[0]].find((d) => d && !Object.values(defaultData(d, hass, first)).includes(''))!;
+  const usable = [defs[1], defs[0]].find((d) => d && !Object.values(defaultData(d, hass, first)).includes(''));
   return usable ? buildActions(targets, usable.service, defaultData(usable, hass, first)) : [];
 }
 

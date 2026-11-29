@@ -2,6 +2,35 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Slots that cross midnight (22:00 → 02:00), which the Scheduler component accepts, are drawn as two pieces, count
+  as running after midnight when the schedule was planned the day before, and can be saved. A slot that ends at the
+  time it starts is still refused.
+- The editor warns when the schedule was changed or deleted elsewhere since it was opened; saving over the other
+  changes needs a second click.
+- Clearing the name of a schedule removes it (the component gives back its default name).
+
+### Fixed
+
+- The time of Home Assistant is read field by field in its time zone, instead of parsing a localized text, which
+  depends on the browser.
+- Two identical actions written with their settings in another order are no longer reported as a conflict.
+- **Fill gaps** no longer covers a one-time trigger, which made the schedule impossible to save.
+- An end tied to the sun that falls at midnight is no longer read as the end of the day.
+- **Add time** no longer freezes the page when every whole hour is taken.
+- The side editor reopens if the browser closes it with unsaved changes (repeated Escape), and no longer leaves the
+  card stuck otherwise. It also keeps clear of the notch on the left in landscape.
+- **Retry** subscribes to schedule changes again if that failed; the compact card has a **Retry** button too; the
+  card editor tries again to read the schedules after a failure.
+- The Week view follows the width of the window when it is resized; an unknown `view` in the card configuration
+  is ignored.
+- Removing the integration no longer fails because of the dashboard resources, also stops loading the script on
+  every page when resources are managed in YAML, and disabling the integration removes the card.
+- Options given by a device as something other than a list no longer break the editor.
+
 ## [0.8.4] - 2026-11-29
 
 ### Fixed
