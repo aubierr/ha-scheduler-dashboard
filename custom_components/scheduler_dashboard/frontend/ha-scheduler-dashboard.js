@@ -3571,7 +3571,7 @@ var _r = h`
 			e === this.request && (this.failed = !0);
 		}
 	}
-}, yr = (e) => typeof e == "string" && e !== "" && e !== "0.8.8";
+}, yr = (e) => typeof e == "string" && e !== "" && e !== "0.8.9";
 // src/model/week.ts
 function br(e, t = 0) {
 	let n = new Date(e.getFullYear(), e.getMonth(), e.getDate(), 12);

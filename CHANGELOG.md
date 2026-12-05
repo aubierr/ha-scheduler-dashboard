@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.8.9] - 2026-12-05
+
+### Changed
+
+- Build tools and workflow actions updated (Vite 8.4.1, setup-node 7.2.0, setup-python 7.1.0, upload-pages-artifact 5.0.0,
+  deploy-pages 5.0.1). No change to the integration or the dashboard.
+
 ## [0.8.8] - 2026-11-29
 
 ### Fixed
