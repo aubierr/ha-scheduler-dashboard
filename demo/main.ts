@@ -23,8 +23,16 @@ const cards = [...document.querySelectorAll('scheduler-planner-card, scheduler-p
 const logBox = document.querySelector('#log')!;
 const params = new URLSearchParams(location.search);
 const LANGS = ['fr', 'en', 'de', 'es', 'it', 'nl'];
-/** Langue de la démo : une des langues traduites, sinon le français. */
-const lang = LANGS.find((code) => code === params.get('lang')) ?? 'fr';
+/** Langue demandée dans l'adresse (?lang=de), si elle est traduite. */
+const langInUrl = LANGS.find((code) => code === params.get('lang'));
+/**
+ * Langue de la démo : celle de l'adresse, sinon la première langue traduite du navigateur
+ * (« de-CH » donne l'allemand), sinon l'anglais.
+ */
+const lang =
+  langInUrl ??
+  navigator.languages.map((tag) => tag.toLowerCase().split('-')[0]).find((code) => LANGS.includes(code)) ??
+  'en';
 
 const show = (hass: SchedulerPlanner['hass']) => {
   if (planner) planner.hass = hass;
@@ -49,7 +57,8 @@ const FOOTER: Record<string, [string, string, string, string]> = {
   nl: ['Licht / donker', 'Dashboard', 'Kaarten', 'Demo met nepgegevens: wijzigingen gaan verloren bij herladen.'],
 };
 const [themeText, dashboardText, cardsText, noteText] = FOOTER[lang] ?? FOOTER.en;
-const withLang = (extra: string) => `?${[extra, lang === 'fr' ? '' : `lang=${lang}`].filter(Boolean).join('&')}`;
+// Une langue choisie dans l'adresse est conservée ; sinon les liens laissent le navigateur décider.
+const withLang = (extra: string) => `?${[extra, langInUrl ? `lang=${langInUrl}` : ''].filter(Boolean).join('&')}`;
 const footerLink = (id: string, text: string, href: string) => Object.assign(document.querySelector<HTMLAnchorElement>(id)!, { textContent: text, href });
 document.querySelector('#theme')!.textContent = themeText;
 document.querySelector('#note')!.textContent = noteText;
