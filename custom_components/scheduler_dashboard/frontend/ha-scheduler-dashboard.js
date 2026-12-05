@@ -1,39 +1,39 @@
 // node_modules/@mdi/js/mdi.js
-var e = "M19,18.31V20A2,2 0 0,1 17,22H7A2,2 0 0,1 5,20V16.3C4.54,16.12 3.95,16 3,16A1,1 0 0,1 2,15A1,1 0 0,1 3,14C3.82,14 4.47,14.08 5,14.21V12.3C4.54,12.12 3.95,12 3,12A1,1 0 0,1 2,11A1,1 0 0,1 3,10C3.82,10 4.47,10.08 5,10.21V8.3C4.54,8.12 3.95,8 3,8A1,1 0 0,1 2,7A1,1 0 0,1 3,6C3.82,6 4.47,6.08 5,6.21V4A2,2 0 0,1 7,2H17A2,2 0 0,1 19,4V6.16C20.78,6.47 21.54,7.13 21.71,7.29C22.1,7.68 22.1,8.32 21.71,8.71C21.32,9.1 20.8,9.09 20.29,8.71V8.71C20.29,8.71 19.25,8 17,8C15.74,8 14.91,8.41 13.95,8.9C12.91,9.41 11.74,10 10,10C9.64,10 9.31,10 9,9.96V7.95C9.3,8 9.63,8 10,8C11.26,8 12.09,7.59 13.05,7.11C14.09,6.59 15.27,6 17,6V4H7V20H17V18C18.5,18 18.97,18.29 19,18.31M17,10C15.27,10 14.09,10.59 13.05,11.11C12.09,11.59 11.26,12 10,12C9.63,12 9.3,12 9,11.95V13.96C9.31,14 9.64,14 10,14C11.74,14 12.91,13.41 13.95,12.9C14.91,12.42 15.74,12 17,12C19.25,12 20.29,12.71 20.29,12.71V12.71C20.8,13.1 21.32,13.1 21.71,12.71C22.1,12.32 22.1,11.69 21.71,11.29C21.5,11.08 20.25,10 17,10M17,14C15.27,14 14.09,14.59 13.05,15.11C12.09,15.59 11.26,16 10,16C9.63,16 9.3,16 9,15.95V17.96C9.31,18 9.64,18 10,18C11.74,18 12.91,17.41 13.95,16.9C14.91,16.42 15.74,16 17,16C19.25,16 20.29,16.71 20.29,16.71V16.71C20.8,17.1 21.32,17.1 21.71,16.71C22.1,16.32 22.1,15.69 21.71,15.29C21.5,15.08 20.25,14 17,14Z", t = "M11 9C8.79 9 7 10.79 7 13S8.79 17 11 17 15 15.21 15 13 13.21 9 11 9M11 15C9.9 15 9 14.11 9 13S9.9 11 11 11 13 11.9 13 13 12.11 15 11 15M7 4H14C16.21 4 18 5.79 18 8V9H16V8C16 6.9 15.11 6 14 6H7C5.9 6 5 6.9 5 8V20H16V18H18V22H3V8C3 5.79 4.79 4 7 4M19 10.5C19 10.5 21 12.67 21 14C21 15.1 20.1 16 19 16S17 15.1 17 14C17 12.67 19 10.5 19 10.5", n = "M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z", r = "M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16", i = "M14,4L16.29,6.29L13.41,9.17L14.83,10.59L17.71,7.71L20,10V4M10,4H4V10L6.29,7.71L11,12.41V20H13V11.59L7.71,6.29", a = "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z", o = "M12,11A1,1 0 0,0 11,12A1,1 0 0,0 12,13A1,1 0 0,0 13,12A1,1 0 0,0 12,11M12.5,2C17,2 17.11,5.57 14.75,6.75C13.76,7.24 13.32,8.29 13.13,9.22C13.61,9.42 14.03,9.73 14.35,10.13C18.05,8.13 22.03,8.92 22.03,12.5C22.03,17 18.46,17.1 17.28,14.73C16.78,13.74 15.72,13.3 14.79,13.11C14.59,13.59 14.28,14 13.88,14.34C15.87,18.03 15.08,22 11.5,22C7,22 6.91,18.42 9.27,17.24C10.25,16.75 10.69,15.71 10.89,14.79C10.4,14.59 9.97,14.27 9.65,13.87C5.96,15.85 2,15.07 2,11.5C2,7 5.56,6.89 6.74,9.26C7.24,10.25 8.29,10.68 9.22,10.87C9.41,10.39 9.73,9.97 10.14,9.65C8.15,5.96 8.94,2 12.5,2Z", s = "M7,2V13H10V22L17,10H13L17,2H7Z", c = "M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z", l = "M17.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,9A1.5,1.5 0 0,1 19,10.5A1.5,1.5 0 0,1 17.5,12M14.5,8A1.5,1.5 0 0,1 13,6.5A1.5,1.5 0 0,1 14.5,5A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 14.5,8M9.5,8A1.5,1.5 0 0,1 8,6.5A1.5,1.5 0 0,1 9.5,5A1.5,1.5 0 0,1 11,6.5A1.5,1.5 0 0,1 9.5,8M6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A1.5,1.5 0 0,0 13.5,19.5C13.5,19.11 13.35,18.76 13.11,18.5C12.88,18.23 12.73,17.88 12.73,17.5A1.5,1.5 0 0,1 14.23,16H16A5,5 0 0,0 21,11C21,6.58 16.97,3 12,3Z", u = "M8,5.14V19.14L19,12.14L8,5.14Z", d = "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z", f = "M16,7V3H14V7H10V3H8V7H8C7,7 6,8 6,9V14.5L9.5,18V21H14.5V18L18,14.5V9C18,8 17,7 16,7Z", p = "M12,2C14.65,2 17.19,3.06 19.07,4.93L17.65,6.35C16.15,4.85 14.12,4 12,4C9.88,4 7.84,4.84 6.35,6.35L4.93,4.93C6.81,3.06 9.35,2 12,2M3.66,6.5L5.11,7.94C4.39,9.17 4,10.57 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12C20,10.57 19.61,9.17 18.88,7.94L20.34,6.5C21.42,8.12 22,10.04 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12C2,10.04 2.58,8.12 3.66,6.5M12,6A6,6 0 0,1 18,12C18,13.59 17.37,15.12 16.24,16.24L14.83,14.83C14.08,15.58 13.06,16 12,16C10.94,16 9.92,15.58 9.17,14.83L7.76,16.24C6.63,15.12 6,13.59 6,12A6,6 0 0,1 12,6M12,8A1,1 0 0,0 11,9A1,1 0 0,0 12,10A1,1 0 0,0 13,9A1,1 0 0,0 12,8Z", ee = "M12,12A3,3 0 0,0 9,15A3,3 0 0,0 12,18A3,3 0 0,0 15,15A3,3 0 0,0 12,12M12,20A5,5 0 0,1 7,15A5,5 0 0,1 12,10A5,5 0 0,1 17,15A5,5 0 0,1 12,20M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8C10.89,8 10,7.1 10,6C10,4.89 10.89,4 12,4M17,2H7C5.89,2 5,2.89 5,4V20A2,2 0 0,0 7,22H17A2,2 0 0,0 19,20V4C19,2.89 18.1,2 17,2Z", m = "M16.95,16.95L14.83,14.83C15.55,14.1 16,13.1 16,12C16,11.26 15.79,10.57 15.43,10L17.6,7.81C18.5,9 19,10.43 19,12C19,13.93 18.22,15.68 16.95,16.95M12,5C13.57,5 15,5.5 16.19,6.4L14,8.56C13.43,8.21 12.74,8 12,8A4,4 0 0,0 8,12C8,13.1 8.45,14.1 9.17,14.83L7.05,16.95C5.78,15.68 5,13.93 5,12A7,7 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z", te = "M17,7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7M17,15A3,3 0 0,1 14,12A3,3 0 0,1 17,9A3,3 0 0,1 20,12A3,3 0 0,1 17,15Z", h = "M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z", ne = "M3,17V19H9V17H3M3,5V7H13V5H3M13,21V19H21V17H13V15H11V21H13M7,9V11H3V13H7V15H9V9H7M21,13V11H11V13H21M15,9H17V7H21V5H17V3H15V9Z", re = "M4 22H2V2H4M22 2H20V22H22M17.24 5.34L13.24 9.34A3 3 0 0 0 9.24 13.34L5.24 17.34L6.66 18.76L10.66 14.76A3 3 0 0 0 14.66 10.76L18.66 6.76Z", ie = "M8 2C6.89 2 6 2.89 6 4V16C6 17.11 6.89 18 8 18H9V20H6V22H9C10.11 22 11 21.11 11 20V18H13V20C13 21.11 13.89 22 15 22H18V20H15V18H16C17.11 18 18 17.11 18 16V4C18 2.89 17.11 2 16 2H8M12 4.97A2 2 0 0 1 14 6.97A2 2 0 0 1 12 8.97A2 2 0 0 1 10 6.97A2 2 0 0 1 12 4.97M10 14.5H14V16H10V14.5Z", ae = "M3 4H21V8H19V20H17V8H7V20H5V8H3V4M8 9H16V11H8V9M8 12H16V14H8V12M8 15H16V17H8V15M8 18H16V20H8V18Z", oe = globalThis, se = oe.ShadowRoot && (oe.ShadyCSS === void 0 || oe.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ce = Symbol(), le = /* @__PURE__ */ new WeakMap(), ue = class {
+var e = "M19,18.31V20A2,2 0 0,1 17,22H7A2,2 0 0,1 5,20V16.3C4.54,16.12 3.95,16 3,16A1,1 0 0,1 2,15A1,1 0 0,1 3,14C3.82,14 4.47,14.08 5,14.21V12.3C4.54,12.12 3.95,12 3,12A1,1 0 0,1 2,11A1,1 0 0,1 3,10C3.82,10 4.47,10.08 5,10.21V8.3C4.54,8.12 3.95,8 3,8A1,1 0 0,1 2,7A1,1 0 0,1 3,6C3.82,6 4.47,6.08 5,6.21V4A2,2 0 0,1 7,2H17A2,2 0 0,1 19,4V6.16C20.78,6.47 21.54,7.13 21.71,7.29C22.1,7.68 22.1,8.32 21.71,8.71C21.32,9.1 20.8,9.09 20.29,8.71V8.71C20.29,8.71 19.25,8 17,8C15.74,8 14.91,8.41 13.95,8.9C12.91,9.41 11.74,10 10,10C9.64,10 9.31,10 9,9.96V7.95C9.3,8 9.63,8 10,8C11.26,8 12.09,7.59 13.05,7.11C14.09,6.59 15.27,6 17,6V4H7V20H17V18C18.5,18 18.97,18.29 19,18.31M17,10C15.27,10 14.09,10.59 13.05,11.11C12.09,11.59 11.26,12 10,12C9.63,12 9.3,12 9,11.95V13.96C9.31,14 9.64,14 10,14C11.74,14 12.91,13.41 13.95,12.9C14.91,12.42 15.74,12 17,12C19.25,12 20.29,12.71 20.29,12.71V12.71C20.8,13.1 21.32,13.1 21.71,12.71C22.1,12.32 22.1,11.69 21.71,11.29C21.5,11.08 20.25,10 17,10M17,14C15.27,14 14.09,14.59 13.05,15.11C12.09,15.59 11.26,16 10,16C9.63,16 9.3,16 9,15.95V17.96C9.31,18 9.64,18 10,18C11.74,18 12.91,17.41 13.95,16.9C14.91,16.42 15.74,16 17,16C19.25,16 20.29,16.71 20.29,16.71V16.71C20.8,17.1 21.32,17.1 21.71,16.71C22.1,16.32 22.1,15.69 21.71,15.29C21.5,15.08 20.25,14 17,14Z", t = "M11 9C8.79 9 7 10.79 7 13S8.79 17 11 17 15 15.21 15 13 13.21 9 11 9M11 15C9.9 15 9 14.11 9 13S9.9 11 11 11 13 11.9 13 13 12.11 15 11 15M7 4H14C16.21 4 18 5.79 18 8V9H16V8C16 6.9 15.11 6 14 6H7C5.9 6 5 6.9 5 8V20H16V18H18V22H3V8C3 5.79 4.79 4 7 4M19 10.5C19 10.5 21 12.67 21 14C21 15.1 20.1 16 19 16S17 15.1 17 14C17 12.67 19 10.5 19 10.5", n = "M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z", r = "M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16", i = "M14,4L16.29,6.29L13.41,9.17L14.83,10.59L17.71,7.71L20,10V4M10,4H4V10L6.29,7.71L11,12.41V20H13V11.59L7.71,6.29", a = "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z", o = "M12,11A1,1 0 0,0 11,12A1,1 0 0,0 12,13A1,1 0 0,0 13,12A1,1 0 0,0 12,11M12.5,2C17,2 17.11,5.57 14.75,6.75C13.76,7.24 13.32,8.29 13.13,9.22C13.61,9.42 14.03,9.73 14.35,10.13C18.05,8.13 22.03,8.92 22.03,12.5C22.03,17 18.46,17.1 17.28,14.73C16.78,13.74 15.72,13.3 14.79,13.11C14.59,13.59 14.28,14 13.88,14.34C15.87,18.03 15.08,22 11.5,22C7,22 6.91,18.42 9.27,17.24C10.25,16.75 10.69,15.71 10.89,14.79C10.4,14.59 9.97,14.27 9.65,13.87C5.96,15.85 2,15.07 2,11.5C2,7 5.56,6.89 6.74,9.26C7.24,10.25 8.29,10.68 9.22,10.87C9.41,10.39 9.73,9.97 10.14,9.65C8.15,5.96 8.94,2 12.5,2Z", s = "M7,2V13H10V22L17,10H13L17,2H7Z", c = "M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z", l = "M17.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,9A1.5,1.5 0 0,1 19,10.5A1.5,1.5 0 0,1 17.5,12M14.5,8A1.5,1.5 0 0,1 13,6.5A1.5,1.5 0 0,1 14.5,5A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 14.5,8M9.5,8A1.5,1.5 0 0,1 8,6.5A1.5,1.5 0 0,1 9.5,5A1.5,1.5 0 0,1 11,6.5A1.5,1.5 0 0,1 9.5,8M6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A1.5,1.5 0 0,0 13.5,19.5C13.5,19.11 13.35,18.76 13.11,18.5C12.88,18.23 12.73,17.88 12.73,17.5A1.5,1.5 0 0,1 14.23,16H16A5,5 0 0,0 21,11C21,6.58 16.97,3 12,3Z", u = "M8,5.14V19.14L19,12.14L8,5.14Z", d = "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z", f = "M16,7V3H14V7H10V3H8V7H8C7,7 6,8 6,9V14.5L9.5,18V21H14.5V18L18,14.5V9C18,8 17,7 16,7Z", p = "M12,2C14.65,2 17.19,3.06 19.07,4.93L17.65,6.35C16.15,4.85 14.12,4 12,4C9.88,4 7.84,4.84 6.35,6.35L4.93,4.93C6.81,3.06 9.35,2 12,2M3.66,6.5L5.11,7.94C4.39,9.17 4,10.57 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12C20,10.57 19.61,9.17 18.88,7.94L20.34,6.5C21.42,8.12 22,10.04 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12C2,10.04 2.58,8.12 3.66,6.5M12,6A6,6 0 0,1 18,12C18,13.59 17.37,15.12 16.24,16.24L14.83,14.83C14.08,15.58 13.06,16 12,16C10.94,16 9.92,15.58 9.17,14.83L7.76,16.24C6.63,15.12 6,13.59 6,12A6,6 0 0,1 12,6M12,8A1,1 0 0,0 11,9A1,1 0 0,0 12,10A1,1 0 0,0 13,9A1,1 0 0,0 12,8Z", ee = "M12,12A3,3 0 0,0 9,15A3,3 0 0,0 12,18A3,3 0 0,0 15,15A3,3 0 0,0 12,12M12,20A5,5 0 0,1 7,15A5,5 0 0,1 12,10A5,5 0 0,1 17,15A5,5 0 0,1 12,20M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8C10.89,8 10,7.1 10,6C10,4.89 10.89,4 12,4M17,2H7C5.89,2 5,2.89 5,4V20A2,2 0 0,0 7,22H17A2,2 0 0,0 19,20V4C19,2.89 18.1,2 17,2Z", te = "M16.95,16.95L14.83,14.83C15.55,14.1 16,13.1 16,12C16,11.26 15.79,10.57 15.43,10L17.6,7.81C18.5,9 19,10.43 19,12C19,13.93 18.22,15.68 16.95,16.95M12,5C13.57,5 15,5.5 16.19,6.4L14,8.56C13.43,8.21 12.74,8 12,8A4,4 0 0,0 8,12C8,13.1 8.45,14.1 9.17,14.83L7.05,16.95C5.78,15.68 5,13.93 5,12A7,7 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z", ne = "M17,7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7M17,15A3,3 0 0,1 14,12A3,3 0 0,1 17,9A3,3 0 0,1 20,12A3,3 0 0,1 17,15Z", m = "M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z", re = "M3,17V19H9V17H3M3,5V7H13V5H3M13,21V19H21V17H13V15H11V21H13M7,9V11H3V13H7V15H9V9H7M21,13V11H11V13H21M15,9H17V7H21V5H17V3H15V9Z", ie = "M4 22H2V2H4M22 2H20V22H22M17.24 5.34L13.24 9.34A3 3 0 0 0 9.24 13.34L5.24 17.34L6.66 18.76L10.66 14.76A3 3 0 0 0 14.66 10.76L18.66 6.76Z", ae = "M8 2C6.89 2 6 2.89 6 4V16C6 17.11 6.89 18 8 18H9V20H6V22H9C10.11 22 11 21.11 11 20V18H13V20C13 21.11 13.89 22 15 22H18V20H15V18H16C17.11 18 18 17.11 18 16V4C18 2.89 17.11 2 16 2H8M12 4.97A2 2 0 0 1 14 6.97A2 2 0 0 1 12 8.97A2 2 0 0 1 10 6.97A2 2 0 0 1 12 4.97M10 14.5H14V16H10V14.5Z", oe = "M3 4H21V8H19V20H17V8H7V20H5V8H3V4M8 9H16V11H8V9M8 12H16V14H8V12M8 15H16V17H8V15M8 18H16V20H8V18Z", se = globalThis, ce = se.ShadowRoot && (se.ShadyCSS === void 0 || se.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, le = Symbol(), ue = /* @__PURE__ */ new WeakMap(), de = class {
 	constructor(e, t, n) {
-		if (this._$cssResult$ = !0, n !== ce) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+		if (this._$cssResult$ = !0, n !== le) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
 		this.cssText = e, this.t = t;
 	}
 	get styleSheet() {
 		let e = this.o, t = this.t;
-		if (se && e === void 0) {
+		if (ce && e === void 0) {
 			let n = t !== void 0 && t.length === 1;
-			n && (e = le.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), n && le.set(t, e));
+			n && (e = ue.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), n && ue.set(t, e));
 		}
 		return e;
 	}
 	toString() {
 		return this.cssText;
 	}
-}, de = (e) => new ue(typeof e == "string" ? e : e + "", void 0, ce), g = (e, ...t) => new ue(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
+}, fe = (e) => new de(typeof e == "string" ? e : e + "", void 0, le), h = (e, ...t) => new de(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
 	if (!0 === e._$cssResult$) return e.cssText;
 	if (typeof e == "number") return e;
 	throw Error("Value passed to 'css' function must be a 'css' function result: " + e + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-})(n) + e[r + 1], e[0]), e, ce), fe = (e, t) => {
-	if (se) e.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
+})(n) + e[r + 1], e[0]), e, le), pe = (e, t) => {
+	if (ce) e.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
 	else for (let n of t) {
-		let t = document.createElement("style"), r = oe.litNonce;
+		let t = document.createElement("style"), r = se.litNonce;
 		r !== void 0 && t.setAttribute("nonce", r), t.textContent = n.cssText, e.appendChild(t);
 	}
-}, pe = se ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
+}, me = ce ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
-	return de(t);
-})(e) : e, { is: me, defineProperty: he, getOwnPropertyDescriptor: ge, getOwnPropertyNames: _e, getOwnPropertySymbols: ve, getPrototypeOf: ye } = Object, be = globalThis, xe = be.trustedTypes, Se = xe ? xe.emptyScript : "", Ce = be.reactiveElementPolyfillSupport, we = (e, t) => e, Te = {
+	return fe(t);
+})(e) : e, { is: he, defineProperty: ge, getOwnPropertyDescriptor: _e, getOwnPropertyNames: ve, getOwnPropertySymbols: ye, getPrototypeOf: be } = Object, xe = globalThis, Se = xe.trustedTypes, Ce = Se ? Se.emptyScript : "", we = xe.reactiveElementPolyfillSupport, g = (e, t) => e, Te = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
-				e = e ? Se : null;
+				e = e ? Ce : null;
 				break;
 			case Object:
 			case Array: e = e == null ? e : JSON.stringify(e);
@@ -58,7 +58,7 @@ var e = "M19,18.31V20A2,2 0 0,1 17,22H7A2,2 0 0,1 5,20V16.3C4.54,16.12 3.95,16 3
 		}
 		return n;
 	}
-}, Ee = (e, t) => !me(e, t), De = {
+}, Ee = (e, t) => !he(e, t), De = {
 	attribute: !0,
 	type: String,
 	converter: Te,
@@ -66,7 +66,7 @@ var e = "M19,18.31V20A2,2 0 0,1 17,22H7A2,2 0 0,1 5,20V16.3C4.54,16.12 3.95,16 3
 	useDefault: !1,
 	hasChanged: Ee
 };
-Symbol.metadata ??= Symbol("metadata"), be.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+Symbol.metadata ??= Symbol("metadata"), xe.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 var _ = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
@@ -77,11 +77,11 @@ var _ = class extends HTMLElement {
 	static createProperty(e, t = De) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
-			r !== void 0 && he(this.prototype, e, r);
+			r !== void 0 && ge(this.prototype, e, r);
 		}
 	}
 	static getPropertyDescriptor(e, t, n) {
-		let { get: r, set: i } = ge(this.prototype, e) ?? {
+		let { get: r, set: i } = _e(this.prototype, e) ?? {
 			get() {
 				return this[t];
 			},
@@ -103,14 +103,14 @@ var _ = class extends HTMLElement {
 		return this.elementProperties.get(e) ?? De;
 	}
 	static _$Ei() {
-		if (this.hasOwnProperty(we("elementProperties"))) return;
-		let e = ye(this);
+		if (this.hasOwnProperty(g("elementProperties"))) return;
+		let e = be(this);
 		e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
 	}
 	static finalize() {
-		if (this.hasOwnProperty(we("finalized"))) return;
-		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(we("properties"))) {
-			let e = this.properties, t = [..._e(e), ...ve(e)];
+		if (this.hasOwnProperty(g("finalized"))) return;
+		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(g("properties"))) {
+			let e = this.properties, t = [...ve(e), ...ye(e)];
 			for (let n of t) this.createProperty(n, e[n]);
 		}
 		let e = this[Symbol.metadata];
@@ -129,8 +129,8 @@ var _ = class extends HTMLElement {
 		let t = [];
 		if (Array.isArray(e)) {
 			let n = new Set(e.flat(1 / 0).reverse());
-			for (let e of n) t.unshift(pe(e));
-		} else e !== void 0 && t.push(pe(e));
+			for (let e of n) t.unshift(me(e));
+		} else e !== void 0 && t.push(me(e));
 		return t;
 	}
 	static _$Eu(e, t) {
@@ -156,7 +156,7 @@ var _ = class extends HTMLElement {
 	}
 	createRenderRoot() {
 		let e = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-		return fe(e, this.constructor.elementStyles), e;
+		return pe(e, this.constructor.elementStyles), e;
 	}
 	connectedCallback() {
 		this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((e) => e.hostConnected?.());
@@ -251,7 +251,7 @@ var _ = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-_.elementStyles = [], _.shadowRootOptions = { mode: "open" }, _[we("elementProperties")] = /* @__PURE__ */ new Map(), _[we("finalized")] = /* @__PURE__ */ new Map(), Ce?.({ ReactiveElement: _ }), (be.reactiveElementVersions ??= []).push("2.1.2");
+_.elementStyles = [], _.shadowRootOptions = { mode: "open" }, _[g("elementProperties")] = /* @__PURE__ */ new Map(), _[g("finalized")] = /* @__PURE__ */ new Map(), we?.({ ReactiveElement: _ }), (xe.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
 var Oe = globalThis, ke = (e) => e, Ae = Oe.trustedTypes, je = Ae ? Ae.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Me = "$lit$", v = `lit$${Math.random().toFixed(9).slice(2)}$`, Ne = "?" + v, Pe = `<${Ne}>`, y = document, Fe = () => y.createComment(""), Ie = (e) => e === null || typeof e != "object" && typeof e != "function", Le = Array.isArray, Re = (e) => Le(e) || typeof e?.[Symbol.iterator] == "function", ze = "[ 	\n\f\r]", Be = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Ve = /-->/g, He = />/g, b = RegExp(`>|${ze}(?:([^\\s"'>=/]+)(${ze}*=${ze}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), Ue = /'/g, We = /"/g, Ge = /^(?:script|style|textarea|title)$/i, Ke = (e) => (t, ...n) => ({
 	_$litType$: e,
@@ -2485,6 +2485,204 @@ var st = {
 		removedElsewhere: "Este agendamento foi eliminado noutro lado: já não pode ser guardado.",
 		overwrite: "Substituir mesmo assim"
 	},
+	"pt-BR": {
+		title: "Agendamentos",
+		today: "Hoje",
+		week: "Semana",
+		wholeWeek: "Semana inteira",
+		thisWeek: "Esta semana",
+		previousWeek: "Semana anterior",
+		nextWeek: "Próxima semana",
+		showDisabled: "Mostrar desativados",
+		emptyDay: "Nada programado.",
+		sunApprox: "Os horários baseados no sol são aproximados: usam o próximo nascer e pôr do sol conhecidos.",
+		all: "Todos os agendamentos",
+		new: "Novo agendamento",
+		menu: "Menu",
+		search: "Pesquisar",
+		room: "Cômodo",
+		type: "Tipo",
+		tag: "Etiqueta",
+		anyRoom: "Todos os cômodos",
+		anyType: "Todos os tipos",
+		anyTag: "Todas as etiquetas",
+		sort: "Ordenar",
+		sortNext: "Próximo acionamento",
+		sortName: "Nome",
+		statEnabled: "ativados",
+		statRunning: "ativos agora",
+		statNext: "próximo acionamento",
+		upcoming: "Próximos acionamentos",
+		runningToday: "Programados para hoje",
+		empty: "Nenhum agendamento ainda.",
+		emptyFiltered: "Nenhum agendamento corresponde.",
+		emptyToday: "Nada programado para hoje.",
+		loading: "Carregando…",
+		loadError: "Não foi possível ler os agendamentos. O componente Scheduler está instalado?",
+		retry: "Tentar novamente",
+		disabled: "Desativado",
+		now: "Agora",
+		then: "depois",
+		nothing: "Nada em andamento",
+		unavailable: "Indisponível",
+		completed: "Concluído",
+		edit: "Editar",
+		name: "Nome",
+		namePlaceholder: "Ex.: Aquecimento da sala",
+		devices: "Dispositivos",
+		searchDevice: "Pesquisar um dispositivo…",
+		sameType: "Um agendamento controla dispositivos do mesmo tipo.",
+		lockedDevices: "Alguns intervalos contêm ações personalizadas: os dispositivos não podem ser alterados aqui.",
+		pickDevice: "Escolha um dispositivo primeiro.",
+		timeline: "Horários",
+		addSlot: "Adicionar intervalo",
+		addPoint: "Adicionar horário",
+		fillGaps: "Preencher lacunas",
+		split: "Dividir",
+		delete: "Excluir",
+		timelineHelp: "Clique em uma área vazia para adicionar um intervalo. Arraste as bordas para ajustar.",
+		stopHelp: "A ação é executada no início do intervalo. O fim não desfaz nada: para mudar de estado, adicione um intervalo que comece nesse horário.",
+		start: "Início",
+		end: "Fim",
+		hasEnd: "Definir um fim",
+		fixed: "Horário",
+		sunrise: "Nascer do sol",
+		sunset: "Pôr do sol",
+		offset: "Deslocamento (min)",
+		action: "Ação",
+		custom: "Ação personalizada (mantida)",
+		keep: "Não alterar",
+		days: "Dias",
+		daily: "Todos os dias",
+		workday: "Dias úteis",
+		weekend: "Fim de semana",
+		chosen: "Personalizado",
+		daysHelp: "Os dias se aplicam a todos os intervalos do agendamento.",
+		options: "Opções",
+		tags: "Etiquetas (separadas por vírgula)",
+		from: "De",
+		to: "Até",
+		repeat: "Depois do último intervalo",
+		repeat_repeat: "Repetir",
+		repeat_pause: "Pausar",
+		repeat_single: "Excluir o agendamento",
+		conditions: "Condições",
+		addCondition: "Adicionar condição",
+		condEntity: "Entidade",
+		condValue: "Valor",
+		and: "Todas",
+		or: "Qualquer uma",
+		track: "Reavaliar quando as condições mudarem",
+		mixedConditions: "As condições são diferentes entre os intervalos: elas são mantidas como estão.",
+		is: "é",
+		not: "não é",
+		below: "abaixo de",
+		above: "acima de",
+		save: "Salvar",
+		cancel: "Cancelar",
+		close: "Fechar",
+		duplicate: "Duplicar",
+		run: "Executar agora",
+		confirmDelete: "Confirmar exclusão",
+		copySuffix: "(cópia)",
+		discard: "Descartar alterações",
+		renameWarning: "Renomear recria a entidade. Um bug conhecido pode esconder o agendamento até o Home Assistant ser reiniciado.",
+		err_noSlot: "Adicione pelo menos um horário.",
+		err_noDay: "Escolha pelo menos um dia.",
+		err_noAction: "Cada intervalo precisa de uma ação.",
+		err_badRange: "Um intervalo termina no mesmo horário em que começa.",
+		err_overlap: "Dois intervalos se sobrepõem.",
+		err_badDates: "A data de término é anterior à data de início.",
+		err_badCondition: "Complete as condições.",
+		a_turn_on: "Ligar",
+		a_turn_off: "Desligar",
+		a_set_temperature: "Temperatura",
+		a_set_preset_mode: "Predefinição",
+		a_set_hvac_mode: "Modo",
+		a_open: "Abrir",
+		a_close: "Fechar",
+		a_set_position: "Posição",
+		a_start: "Iniciar",
+		a_return_to_base: "Voltar à base",
+		a_run: "Executar",
+		a_activate: "Ativar",
+		a_set_value: "Valor",
+		a_select_option: "Selecionar",
+		d_light: "Luzes",
+		d_climate: "Climatização",
+		d_cover: "Persianas",
+		d_switch: "Interruptores",
+		d_fan: "Ventiladores",
+		d_water_heater: "Aquecedor de água",
+		d_script: "Scripts",
+		d_scene: "Cenas",
+		d_input_boolean: "Alternadores",
+		d_media_player: "Mídia",
+		d_vacuum: "Aspiradores",
+		d_valve: "Válvulas",
+		d_humidifier: "Umidificadores",
+		d_input_number: "Números",
+		d_input_select: "Listas",
+		d_select: "Seletores",
+		d_other: "Outros",
+		unsupported: "As ações deste dispositivo ainda não são suportadas: os intervalos existentes são mantidos.",
+		m_off: "Desligado",
+		m_heat: "Aquecer",
+		m_cool: "Resfriar",
+		m_heat_cool: "Aquecer / resfriar",
+		m_auto: "Auto",
+		m_dry: "Desumidificar",
+		m_fan_only: "Só ventilação",
+		m_comfort: "Conforto",
+		m_comfort_1: "Conforto −1",
+		m_comfort_2: "Conforto −2",
+		m_eco: "Eco",
+		m_frost: "Proteção contra congelamento",
+		m_away: "Ausente",
+		openPanel: "Abrir agendamentos",
+		cardTitle: "Título",
+		cardTitleHelp: "Padrão: nome do cômodo; caso contrário, “Agendamentos”",
+		hideDisabled: "Ocultar agendamentos desativados",
+		outdated: "Uma nova versão foi instalada: recarregue a página para usá-la.",
+		reload: "Recarregar",
+		defaultView: "Visualização ao abrir",
+		fullHelp: "O cartão ocupa toda a largura. Para preencher a página, use uma visualização do tipo Painel.",
+		back: "Voltar",
+		selectedSlot: "Intervalo selecionado",
+		noSlotYet: "Adicione um intervalo na linha do tempo.",
+		state: "Estado",
+		noRoom: "Sem cômodo",
+		liveRunning: "Ativo",
+		liveBlocked: "Condições não atendidas",
+		runningHelp: "Um intervalo está em andamento e suas condições estão atendidas.",
+		blockedHelp: "Um intervalo está em andamento, mas suas condições não estão atendidas: a ação não é aplicada.",
+		currently: "atualmente",
+		condMet: "atendida",
+		condUnmet: "não atendida",
+		dayFull: "O dia está cheio: divida ou encurte um intervalo para adicionar outro.",
+		expected: "esperado:",
+		until: "até",
+		conflict: "Conflito",
+		conflictWith: "Também controlado por",
+		conflictHelp: "Outro agendamento ativo pede outra coisa ao mesmo dispositivo: vale o último acionado.",
+		drift: "Divergência",
+		deviceIs: "Atualmente:",
+		driftHelp: "O dispositivo não está no estado pedido pelo intervalo atual (alteração manual, dispositivo inacessível ou outra automação).",
+		clashWith: "Mesmos dias e horários, sem condição, que",
+		clashHelp: "Estes agendamentos controlam este dispositivo nos mesmos horários sem condição: vale o último acionado.",
+		notApplied: "não aplicada",
+		statBlocked: "bloqueados",
+		statDrift: "divergentes",
+		statConflict: "em conflito",
+		statAttention: "a verificar",
+		statFilter: "Clique para mostrar só estes agendamentos",
+		liveWaiting: "Aguardando sensores",
+		waitingHelp: "Um intervalo está em andamento, mas alguns sensores das suas condições ainda não têm valor (geralmente logo após uma reinicialização): a ação não é aplicada por enquanto.",
+		pendingSensor: "aguardando sensores",
+		changedElsewhere: "Este agendamento foi alterado em outro lugar desde que o editor foi aberto. Salvar vai substituir essas alterações.",
+		removedElsewhere: "Este agendamento foi excluído em outro lugar: ele não pode mais ser salvo.",
+		overwrite: "Substituir mesmo assim"
+	},
 	sv: {
 		title: "Scheman",
 		today: "Idag",
@@ -3278,14 +3476,215 @@ var st = {
 		changedElsewhere: "Цей розклад змінили деінде після відкриття редактора. Збереження замінить ці зміни.",
 		removedElsewhere: "Цей розклад видалили деінде: зберегти його більше не можна.",
 		overwrite: "Усе одно замінити"
+	},
+	"zh-Hans": {
+		title: "计划",
+		today: "今天",
+		week: "周",
+		wholeWeek: "整周",
+		thisWeek: "本周",
+		previousWeek: "上一周",
+		nextWeek: "下一周",
+		showDisabled: "显示已禁用",
+		emptyDay: "没有安排。",
+		sunApprox: "基于太阳的时间是近似值：使用下一次已知的日出和日落时间。",
+		all: "所有计划",
+		new: "新建计划",
+		menu: "菜单",
+		search: "搜索",
+		room: "房间",
+		type: "类型",
+		tag: "标签",
+		anyRoom: "所有房间",
+		anyType: "所有类型",
+		anyTag: "所有标签",
+		sort: "排序",
+		sortNext: "下次触发",
+		sortName: "名称",
+		statEnabled: "已启用",
+		statRunning: "当前生效",
+		statNext: "下次触发",
+		upcoming: "即将触发",
+		runningToday: "今日安排",
+		empty: "还没有计划。",
+		emptyFiltered: "没有匹配的计划。",
+		emptyToday: "今天没有安排。",
+		loading: "正在加载…",
+		loadError: "无法读取计划。是否已安装 Scheduler 组件？",
+		retry: "重试",
+		disabled: "已禁用",
+		now: "现在",
+		then: "然后",
+		nothing: "没有正在进行的计划",
+		unavailable: "不可用",
+		completed: "已完成",
+		edit: "编辑",
+		name: "名称",
+		namePlaceholder: "例如：客厅供暖",
+		devices: "设备",
+		searchDevice: "搜索设备…",
+		sameType: "一个计划只控制同一类型的设备。",
+		lockedDevices: "部分时段包含自定义动作：无法在此更改设备。",
+		pickDevice: "请先选择一个设备。",
+		timeline: "时间",
+		addSlot: "添加时段",
+		addPoint: "添加时间",
+		fillGaps: "填补空白",
+		split: "拆分",
+		delete: "删除",
+		timelineHelp: "点击空白处添加时段。拖动边缘进行调整。",
+		stopHelp: "动作在时段开始时执行。时段结束不会撤销任何操作：要切换状态，请添加一个从该时间开始的时段。",
+		start: "开始",
+		end: "结束",
+		hasEnd: "设置结束",
+		fixed: "时间",
+		sunrise: "日出",
+		sunset: "日落",
+		offset: "偏移（分钟）",
+		action: "动作",
+		custom: "自定义动作（保留）",
+		keep: "保持不变",
+		days: "日期",
+		daily: "每天",
+		workday: "工作日",
+		weekend: "周末",
+		chosen: "自定义",
+		daysHelp: "日期适用于计划的所有时段。",
+		options: "选项",
+		tags: "标签（以逗号分隔）",
+		from: "从",
+		to: "到",
+		repeat: "最后一个时段之后",
+		repeat_repeat: "重复",
+		repeat_pause: "暂停",
+		repeat_single: "删除计划",
+		conditions: "条件",
+		addCondition: "添加条件",
+		condEntity: "实体",
+		condValue: "值",
+		and: "全部满足",
+		or: "任一满足",
+		track: "条件变化时重新评估",
+		mixedConditions: "各时段的条件不同：将保持原样。",
+		is: "等于",
+		not: "不等于",
+		below: "低于",
+		above: "高于",
+		save: "保存",
+		cancel: "取消",
+		close: "关闭",
+		duplicate: "复制",
+		run: "立即运行",
+		confirmDelete: "确认删除",
+		copySuffix: "（副本）",
+		discard: "放弃更改",
+		renameWarning: "重命名会重新创建实体。一个已知问题可能导致计划在 Home Assistant 重启前不显示。",
+		err_noSlot: "请至少添加一个时间。",
+		err_noDay: "请至少选择一天。",
+		err_noAction: "每个时段都需要一个动作。",
+		err_badRange: "时段的结束时间与开始时间相同。",
+		err_overlap: "有两个时段重叠。",
+		err_badDates: "结束日期早于开始日期。",
+		err_badCondition: "请完善条件。",
+		a_turn_on: "打开",
+		a_turn_off: "关闭",
+		a_set_temperature: "温度",
+		a_set_preset_mode: "预设",
+		a_set_hvac_mode: "模式",
+		a_open: "打开",
+		a_close: "关闭",
+		a_set_position: "位置",
+		a_start: "启动",
+		a_return_to_base: "返回基座",
+		a_run: "运行",
+		a_activate: "激活",
+		a_set_value: "值",
+		a_select_option: "选择",
+		d_light: "灯光",
+		d_climate: "空调",
+		d_cover: "窗帘",
+		d_switch: "开关",
+		d_fan: "风扇",
+		d_water_heater: "热水器",
+		d_script: "脚本",
+		d_scene: "场景",
+		d_input_boolean: "辅助开关",
+		d_media_player: "媒体",
+		d_vacuum: "扫地机",
+		d_valve: "阀门",
+		d_humidifier: "加湿器",
+		d_input_number: "数值",
+		d_input_select: "下拉列表",
+		d_select: "选择器",
+		d_other: "其他",
+		unsupported: "暂不支持此设备的动作：现有时段将被保留。",
+		m_off: "关闭",
+		m_heat: "制热",
+		m_cool: "制冷",
+		m_heat_cool: "制热 / 制冷",
+		m_auto: "自动",
+		m_dry: "除湿",
+		m_fan_only: "仅送风",
+		m_comfort: "舒适",
+		m_comfort_1: "舒适 −1",
+		m_comfort_2: "舒适 −2",
+		m_eco: "节能",
+		m_frost: "防冻",
+		m_away: "离家",
+		openPanel: "打开计划",
+		cardTitle: "标题",
+		cardTitleHelp: "默认：房间名称，否则为“计划”",
+		hideDisabled: "隐藏已禁用的计划",
+		outdated: "已安装新版本：请重新加载页面以使用。",
+		reload: "重新加载",
+		defaultView: "打开时的视图",
+		fullHelp: "卡片占满整个宽度。要填满页面，请使用“面板”类型的视图。",
+		back: "返回",
+		selectedSlot: "所选时段",
+		noSlotYet: "请在时间轴上添加时段。",
+		state: "状态",
+		noRoom: "无房间",
+		liveRunning: "生效中",
+		liveBlocked: "条件不满足",
+		runningHelp: "一个时段正在进行，且其条件已满足。",
+		blockedHelp: "一个时段正在进行，但其条件不满足：不会执行其动作。",
+		currently: "当前",
+		condMet: "已满足",
+		condUnmet: "未满足",
+		dayFull: "当天已排满：拆分或缩短一个时段后才能再添加。",
+		expected: "预期：",
+		until: "直到",
+		conflict: "冲突",
+		conflictWith: "同时受控于",
+		conflictHelp: "另一个生效的计划要求同一设备执行不同操作：以最后触发的为准。",
+		drift: "偏差",
+		deviceIs: "当前：",
+		driftHelp: "设备不处于当前时段要求的状态（手动更改、设备无法访问或其他自动化）。",
+		clashWith: "日期和时间相同且无条件：",
+		clashHelp: "这些计划在相同时间无条件地控制该设备：以最后触发的为准。",
+		notApplied: "未执行",
+		statBlocked: "被阻止",
+		statDrift: "有偏差",
+		statConflict: "有冲突",
+		statAttention: "待检查",
+		statFilter: "点击只显示这些计划",
+		liveWaiting: "等待传感器",
+		waitingHelp: "一个时段正在进行，但其条件中的部分传感器还没有值（通常在重启后不久）：暂不执行其动作。",
+		pendingSensor: "等待传感器",
+		changedElsewhere: "自打开编辑器以来，此计划已在别处被修改。保存将覆盖这些更改。",
+		removedElsewhere: "此计划已在别处被删除：无法再保存。",
+		overwrite: "仍然覆盖"
 	}
 }, ft = {
 	no: "nb",
-	nn: "nb"
+	nn: "nb",
+	zh: "zh-Hans"
 };
 function pt(e) {
-	let t = e.toLowerCase().split("-")[0], n = ft[t] ?? t;
-	return n in dt ? n : void 0;
+	let t = e.toLowerCase(), n = Object.keys(dt).find((e) => e.toLowerCase() === t);
+	if (n) return n;
+	let r = t.split("-")[0], i = ft[r] ?? r;
+	return i in dt ? i : void 0;
 }
 var D = (e) => e?.locale?.language ?? e?.language ?? "en";
 function O(e) {
@@ -3639,18 +4038,18 @@ var Bt = (e, t) => Math.round(e / t) * t;
 function Vt(e, t, n, r, i, a) {
 	let o = B(e, t), s = o.findIndex((e) => e.index === n), c = o[s], l = e[n]?.[r];
 	if (!c || !l || P(l).type === "sun" || V(c)) return e;
-	let u = o.find(V)?.stop ?? 0, d = r === "start" ? o[s - 1] : o[s + 1], f = r === "start" ? c.start : c.stop, p = !!d && d.stop !== null && (r === "start" ? d.stop : d.start) === f, ee = r === "start" ? "stop" : "start", m = p ? e[d.index][ee] : null, te = !!m && P(m).type === "fixed";
-	if (p && !te) return e;
-	let h, ne;
-	if (r === "start") h = d ? te ? d.start + a : d.stop ?? d.start + a : u, ne = c.stop === null ? o[s + 1] ? o[s + 1].start - a : N - a : c.stop - a;
+	let u = o.find(V)?.stop ?? 0, d = r === "start" ? o[s - 1] : o[s + 1], f = r === "start" ? c.start : c.stop, p = !!d && d.stop !== null && (r === "start" ? d.stop : d.start) === f, ee = r === "start" ? "stop" : "start", te = p ? e[d.index][ee] : null, ne = !!te && P(te).type === "fixed";
+	if (p && !ne) return e;
+	let m, re;
+	if (r === "start") m = d ? ne ? d.start + a : d.stop ?? d.start + a : u, re = c.stop === null ? o[s + 1] ? o[s + 1].start - a : N - a : c.stop - a;
 	else {
-		h = c.start + a;
+		m = c.start + a;
 		let e = !d || d.stop === null || V(d) ? N : d.stop;
-		ne = d ? te ? e - a : d.start : N;
+		re = d ? ne ? e - a : d.start : N;
 	}
-	if (h > ne) return e;
-	let re = z(e), ie = I(Math.min(ne, Math.max(h, Bt(i, a))));
-	return re[n][r] = ie, te && (re[d.index][ee] = ie), re;
+	if (m > re) return e;
+	let ie = z(e), ae = I(Math.min(re, Math.max(m, Bt(i, a))));
+	return ie[n][r] = ae, ne && (ie[d.index][ee] = ae), ie;
 }
 function Ht(e, t, n, r, i = 120, a = 15) {
 	let o = U(e, t).find(([e, t]) => n >= e && n < t);
@@ -3793,7 +4192,7 @@ function Qt(e, t, n, r) {
 	return i(e).some(([e, t, n]) => a.some(([r, i, a]) => e === r && t < a && i < n));
 }
 // src/styles.ts
-var $t = g`
+var $t = h`
   :host {
     --sp-text: var(--primary-text-color, #1c2430);
     --sp-muted: var(--secondary-text-color, #667085);
@@ -3830,7 +4229,7 @@ var $t = g`
     display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 99px;
     background: var(--sp-soft); color: var(--sp-muted); font-size: 0.74rem; white-space: nowrap;
   }
-`, en = g`
+`, en = h`
   .switch { position: relative; width: 44px; height: 26px; z-index: 1; }
   .switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
   .switch span { position: absolute; inset: 0; border-radius: 99px; background: #9aa4b266; pointer-events: none; transition: background 0.15s; }
@@ -3846,21 +4245,21 @@ var $t = g`
   .bar b { position: absolute; top: -4px; bottom: -4px; width: 2px; translate: -50%; border-radius: 2px; background: var(--sp-danger); }
 `, W = (e) => qe`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${e} fill="currentColor"/></svg>`, tn = {
 	light: [c, "#e0a100"],
-	climate: [m, "#ee7b2d"],
-	cover: [ae, "#3d8fe0"],
+	climate: [te, "#ee7b2d"],
+	cover: [oe, "#3d8fe0"],
 	switch: [f, "#7a68d9"],
-	input_boolean: [te, "#7a68d9"],
+	input_boolean: [ne, "#7a68d9"],
 	fan: [o, "#17a2a8"],
-	water_heater: [ie, "#2f9fc4"],
+	water_heater: [ae, "#2f9fc4"],
 	script: [u, "#3f9d5b"],
 	scene: [l, "#c65a9e"],
 	media_player: [ee, "#c65a9e"],
 	vacuum: [p, "#3f9d5b"],
-	valve: [re, "#2f9fc4"],
+	valve: [ie, "#2f9fc4"],
 	humidifier: [t, "#17a2a8"],
 	input_number: [e, "#6b7c93"],
 	input_select: [s, "#6b7c93"],
-	select: [ne, "#6b7c93"]
+	select: [re, "#6b7c93"]
 };
 function G(e) {
 	let [t, n] = tn[e] ?? ["M15,13H16.5V15.82L18.94,17.23L18.19,18.53L15,16.69V13M19,8H5V19H9.67C9.24,18.09 9,17.07 9,16A7,7 0 0,1 16,9C17.07,9 18.09,9.24 19,9.67V8M5,21C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V11.1C22.24,12.36 23,14.09 23,16A7,7 0 0,1 16,23C14.09,23 12.36,22.24 11.1,21H5M16,11.15A4.85,4.85 0 0,0 11.15,16C11.15,18.68 13.32,20.85 16,20.85A4.85,4.85 0 0,0 20.85,16C20.85,13.32 18.68,11.15 16,11.15Z", "#6b7c93"];
@@ -4116,7 +4515,7 @@ function Un(e, t, n, r, i, a = !0, o = !1) {
   </div>`;
 }
 // src/components/editor-styles.ts
-var Wn = g`
+var Wn = h`
   dialog {
     position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0; width: min(540px, 100%);
     height: 100%; height: 100dvh; max-height: none; max-width: 100%; background: var(--sp-card); color: var(--sp-text); box-shadow: -8px 0 30px #0004;
@@ -4582,7 +4981,7 @@ var Wn = g`
         ${n.stop ? x`<button class="btn" @click=${() => this.setSlots(Ut(this.draft.slots, e, this.selected))}>${t("split")}</button>` : C}
         <button class="btn danger" @click=${() => {
 			this.pendingTargets = this.chosen, this.setSlots(this.draft.slots.filter((e, t) => t !== this.selected));
-		}}>${W(h)} ${t("delete")}</button>
+		}}>${W(m)} ${t("delete")}</button>
       </div>
     </section>`;
 	}
@@ -4658,7 +5057,7 @@ var Wn = g`
 				r(o, { value: n ? Number(t) : t });
 			}} />
             <button class="btn danger" aria-label=${e("delete")}
-              @click=${() => n({ conditions: t.conditions.filter((e, t) => t !== o) })}>${W(h)}</button>
+              @click=${() => n({ conditions: t.conditions.filter((e, t) => t !== o) })}>${W(m)}</button>
           </div>
         </div>`;
 		})}
@@ -4714,7 +5113,7 @@ var Wn = g`
 	}
 	actions(e) {
 		return this.schedule ? x`<button class="btn danger ${this.armed === "delete" ? "armed" : ""}" ?disabled=${this.busy} @click=${() => this.deleteSchedule()}
-        title=${e("delete")} aria-label=${this.armed === "delete" ? e("confirmDelete") : e("delete")}>${W(h)}${this.armed === "delete" ? e("confirmDelete") : C}</button>
+        title=${e("delete")} aria-label=${this.armed === "delete" ? e("confirmDelete") : e("delete")}>${W(m)}${this.armed === "delete" ? e("confirmDelete") : C}</button>
       <button class="btn" ?disabled=${this.busy || this.dirty} title=${e("duplicate")} aria-label=${e("duplicate")} @click=${() => this.duplicate(e)}>${W("M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z")}</button>
       <button class="btn" ?disabled=${this.busy || this.dirty} title=${e("run")} aria-label=${e("run")}
         @click=${() => this.call(() => kn(this.hass, this.schedule.entity_id))}>${W(u)}</button>` : C;
@@ -4989,7 +5388,7 @@ function gr(e, t, n, r) {
     ${e.conflicts.length ? x`<span class="why" title=${r("conflictHelp")}>${r("conflictWith")} ${e.conflicts.map((e) => e.name).join(", ")}</span>` : e.drift ? x`<span class="why" title=${r("driftHelp")}>${r("deviceIs")} ${lr(n, e.drift, r, j(t.schedule.timeslots).length > 1)}</span>` : C}
   `;
 }
-var _r = g`
+var _r = h`
   .live { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 1px 8px 1px 6px; border-radius: 99px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
   .live svg { width: 14px; height: 14px; }
   .live.running { color: color-mix(in srgb, #1f8a3e 75%, var(--sp-text)); background: #3fb25a26; }
@@ -5068,7 +5467,7 @@ function br(e) {
     </section>`)}
   </div>`;
 }
-var xr = g`
+var xr = h`
   .tgroup h3 { display: flex; align-items: center; gap: 6px; }
   .table {
     --cols: minmax(220px, 1.4fr) 120px minmax(170px, 1fr) minmax(260px, 2.2fr) 48px;
@@ -5290,7 +5689,7 @@ function Ar(e) {
     ${o.some((e) => e.items.some((e) => e.schedule.timeslots.some(Dr))) ? x`<p class="muted small">${e.t("sunApprox")}</p>` : C}
   `;
 }
-var jr = g`
+var jr = h`
   @container (max-width: 1100px) { .week-grid { --name: 220px; } }
   .week-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
   .week-bar strong { min-width: 190px; text-align: center; }
@@ -5439,15 +5838,15 @@ var jr = g`
 			["blocked", "statBlocked"],
 			["drift", "statDrift"],
 			["conflict", "statConflict"]
-		].filter(([e]) => l(e)).map(([e, t]) => `${n(t)} ${l(e)}`).join(" · "), f = this.spotlight === "running" ? s : this.spotlight === "attention" ? u : o, p = e.filter((e) => e.next).sort((e, t) => e.next.getTime() - t.next.getTime()), ee = (e) => B(e.schedule.timeslots, t)[0]?.start ?? 0, m = (e, t, r, i = "") => x`<button class="stat ${this.spotlight === e ? "on" : ""} ${e === "attention" && t ? "warn" : ""}"
+		].filter(([e]) => l(e)).map(([e, t]) => `${n(t)} ${l(e)}`).join(" · "), f = this.spotlight === "running" ? s : this.spotlight === "attention" ? u : o, p = e.filter((e) => e.next).sort((e, t) => e.next.getTime() - t.next.getTime()), ee = (e) => B(e.schedule.timeslots, t)[0]?.start ?? 0, te = (e, t, r, i = "") => x`<button class="stat ${this.spotlight === e ? "on" : ""} ${e === "attention" && t ? "warn" : ""}"
         aria-pressed=${this.spotlight === e} title=${n("statFilter")} @click=${() => this.spotlight = this.spotlight === e ? "" : e}>
         <strong>${t}</strong><span>${r}</span>${i ? x`<small>${i}</small>` : C}
       </button>`;
 		return x`
       <div class="stats">
         <div><strong>${e.filter((e) => e.enabled).length}</strong><span>${n("statEnabled")}</span></div>
-        ${m("running", s.length, n("statRunning"))}
-        ${m("attention", u.length, n("statAttention"), d)}
+        ${te("running", s.length, n("statRunning"))}
+        ${te("attention", u.length, n("statAttention"), d)}
         <div><strong>${p[0] ? this.when(p[0].next, r) : "—"}</strong><span>${n("statNext")}</span></div>
       </div>
       <div class="today">
@@ -5575,7 +5974,7 @@ var jr = g`
 		jr,
 		xr,
 		_r,
-		g`
+		h`
       :host { display: block; background: var(--sp-bg); min-height: 100%; container-type: inline-size; }
       .update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sp-accent) 14%, var(--sp-card)); }
       .update .btn { margin-left: auto; }
@@ -5737,7 +6136,7 @@ var Fr = class extends Sr {
 		$t,
 		en,
 		_r,
-		g`
+		h`
       :host { display: block; }
       /* Hors de Home Assistant (démo), ha-card n'existe pas : on imite son apparence. */
       ha-card:not(:defined) {
@@ -5825,7 +6224,7 @@ var Ir = class extends E {
       </label>
     </div>`;
 	}
-	static styles = [$t, g`
+	static styles = [$t, h`
       .form { display: grid; gap: 12px; }
       label { display: grid; gap: 4px; }
       label > span { font-size: 0.85rem; color: var(--sp-muted); }
@@ -5872,7 +6271,7 @@ var Lr = class extends E {
       </label>
       <p class="muted small">${e("fullHelp")}</p>`;
 	}
-	static styles = [$t, g`
+	static styles = [$t, h`
       label { display: grid; gap: 4px; }
       label > span { font-size: 0.85rem; color: var(--sp-muted); }
     `];

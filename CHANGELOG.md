@@ -6,8 +6,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Interface, integration settings and README in Polish, Portuguese, Swedish, Danish, Norwegian, Czech, Russian and
-  Ukrainian. Regional variants follow the base language (pt-BR → Portuguese, no and nn → Norwegian Bokmål).
+- Interface, integration settings and README in Polish, Portuguese (Portugal and Brazil), Swedish, Danish, Norwegian,
+  Czech, Russian, Ukrainian and Simplified Chinese: 16 languages in all. Other regional variants follow the closest
+  language (de-CH → German, no and nn → Norwegian Bokmål, zh-Hant → Simplified Chinese).
 
 ## [0.8.9] - 2026-12-05
 

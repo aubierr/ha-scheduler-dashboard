@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · **Українська**
+[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Português (Brasil)](README.pt-BR.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · **Українська** · [简体中文](README.zh-Hans.md)
 
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
@@ -34,7 +34,7 @@
 - **Редактор:** 24-годинна шкала з перетягуванням, фіксований час або час за сонцем, дні тижня, умови, діапазон дат,
   мітки, дублювання, запуск зараз і видалення.
 - Дотримується світлої або темної теми Home Assistant. Працює на телефонах і комп’ютерах.
-- Інтерфейс 14 мовами: українською, англійською, французькою, німецькою, іспанською, італійською, нідерландською, польською, португальською, шведською, данською, норвезькою, чеською та російською.
+- Інтерфейс 16 мовами: українською, англійською, французькою, німецькою, іспанською, італійською, нідерландською, польською, португальською (Португалія та Бразилія), шведською, данською, норвезькою, чеською, російською та спрощеною китайською.
 
 | Сьогодні | Редактор |
 |---|---|

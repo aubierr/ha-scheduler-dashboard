@@ -36,8 +36,11 @@ async def async_module_url(hass: HomeAssistant) -> str:
 
 def default_title(hass: HomeAssistant) -> str:
     """Title of the panel in the language of the server."""
-    language = hass.config.language.split("-")[0].lower()
-    return PANEL_TITLES.get(LANGUAGE_ALIASES.get(language, language), PANEL_TITLES["en"])
+    language = hass.config.language
+    if language in PANEL_TITLES:  # pt-BR, zh-Hans
+        return PANEL_TITLES[language]
+    base = language.split("-")[0].lower()
+    return PANEL_TITLES.get(LANGUAGE_ALIASES.get(base, base), PANEL_TITLES["en"])
 
 
 async def async_register_panel(hass: HomeAssistant, module_url: str, title: str | None = None) -> None:

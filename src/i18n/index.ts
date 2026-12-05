@@ -9,20 +9,31 @@ import { nb } from './nb';
 import { nl } from './nl';
 import { pl } from './pl';
 import { pt } from './pt';
+import { ptBR } from './pt-BR';
 import { ru } from './ru';
 import { sv } from './sv';
 import { uk } from './uk';
+import { zhHans } from './zh-Hans';
 
 export type { Key };
 
-export const LANGUAGES: Record<string, Record<Key, string>> = { en, fr, de, es, it, nl, pl, pt, sv, da, nb, cs, ru, uk };
+/** Codes de langue de Home Assistant. */
+export const LANGUAGES: Record<string, Record<Key, string>> = {
+  en, fr, de, es, it, nl, pl, pt, 'pt-BR': ptBR, sv, da, nb, cs, ru, uk, 'zh-Hans': zhHans,
+};
 
-/** Le norvégien arrive aussi en « no » (navigateurs) ou « nn » (nynorsk) : le bokmål est le plus proche. */
-const ALIASES: Record<string, string> = { no: 'nb', nn: 'nb' };
+/**
+ * Langues voisines sans traduction propre : le norvégien arrive aussi en « no » (navigateurs) ou « nn » (nynorsk),
+ * le chinois en « zh-CN », « zh-TW » ou « zh-Hant » : le bokmål et le chinois simplifié sont les plus proches.
+ */
+const ALIASES: Record<string, string> = { no: 'nb', nn: 'nb', zh: 'zh-Hans' };
 
-/** Code de langue traduite pour une étiquette comme « pt-BR » ou « no », sinon undefined. */
+/** Code de langue traduite pour une étiquette comme « pt-BR », « de-CH » ou « no », sinon undefined. */
 export function supportedLanguage(tag: string): string | undefined {
-  const base = tag.toLowerCase().split('-')[0];
+  const lower = tag.toLowerCase();
+  const exact = Object.keys(LANGUAGES).find((code) => code.toLowerCase() === lower);
+  if (exact) return exact;
+  const base = lower.split('-')[0];
   const code = ALIASES[base] ?? base;
   return code in LANGUAGES ? code : undefined;
 }

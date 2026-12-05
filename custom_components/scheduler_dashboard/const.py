@@ -27,9 +27,12 @@ PANEL_TITLES = {
     "nl": "Schema’s",
     "pl": "Harmonogramy",
     "pt": "Agendamentos",
+    "pt-BR": "Agendamentos",
     "ru": "Расписания",
     "sv": "Scheman",
     "uk": "Розклади",
+    "zh-Hans": "计划",
 }
-# Norwegian also comes as "no" or "nn" (Nynorsk): Bokmål is the closest.
-LANGUAGE_ALIASES = {"no": "nb", "nn": "nb"}
+# Languages without a translation of their own: Norwegian also comes as "no" or "nn" (Nynorsk), Chinese as
+# "zh-Hant": Bokmål and Simplified Chinese are the closest.
+LANGUAGE_ALIASES = {"no": "nb", "nn": "nb", "zh": "zh-Hans"}

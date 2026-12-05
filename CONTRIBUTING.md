@@ -51,8 +51,11 @@ repositories is described in [docs/marketplace.md](docs/marketplace.md).
 
 French (`src/i18n/fr.ts`) is the reference.
 
-1. Copy `src/i18n/en.ts` to `src/i18n/<code>.ts` (two-letter code) and translate the values.
+1. Copy `src/i18n/en.ts` to `src/i18n/<code>.ts` and translate the values. Use the language code of Home Assistant
+   (`de`, `pt-BR`, `zh-Hans`).
 2. Register it in `LANGUAGES` in `src/i18n/index.ts`.
-3. `npm run build` fails if a key is missing; `npm test` also checks for empty values.
+3. Add `custom_components/scheduler_dashboard/translations/<code>.json`, the panel title in `PANEL_TITLES`
+   (`const.py`) and a `README.<code>.md`, then add the language to the bar at the top of every README.
+4. `npm run build` fails if a key is missing; `npm test` also checks for empty values.
 
 Fixes from native speakers are especially appreciated.

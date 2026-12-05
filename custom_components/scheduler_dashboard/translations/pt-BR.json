@@ -18,7 +18,7 @@
           "title": "Título na barra lateral"
         },
         "data_description": {
-          "title": "Deixe vazio para usar o título predefinido, no idioma do servidor."
+          "title": "Deixe em branco para usar o título padrão, no idioma do servidor."
         }
       }
     }

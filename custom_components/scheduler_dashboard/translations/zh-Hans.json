@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scheduler Dashboard",
+        "description": "将计划面板添加到侧边栏。"
+      }
+    },
+    "abort": {
+      "scheduler_missing": "Scheduler 组件尚未安装或配置。请先安装，并在“设备与服务”中添加，然后重试。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scheduler Dashboard",
+        "data": {
+          "title": "侧边栏中的标题"
+        },
+        "data_description": {
+          "title": "留空则使用默认标题，语言与服务器一致。"
+        }
+      }
+    }
+  }
+}

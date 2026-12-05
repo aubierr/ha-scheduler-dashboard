@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-[English](README.md) · [Français](README.fr.md) · **Deutsch** · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
+[English](README.md) · [Français](README.fr.md) · **Deutsch** · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Português (Brasil)](README.pt-BR.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-Hans.md)
 
 Ein vollständiges Home-Assistant-Dashboard zur Verwaltung der Zeitpläne der
 [Scheduler-Komponente](https://github.com/nielsfaber/scheduler-component).
@@ -28,7 +28,7 @@ Ein vollständiges Home-Assistant-Dashboard zur Verwaltung der Zeitpläne der
 - **Editor:** ziehbare 24-Stunden-Leiste, feste oder sonnenabhängige Zeiten, Wochentage, Bedingungen,
   Zeitraum, Tags, Duplizieren, sofort ausführen und Löschen.
 - Folgt dem hellen oder dunklen Design von Home Assistant. Für Smartphone und Computer.
-- Oberfläche in 14 Sprachen: Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Polnisch, Portugiesisch, Schwedisch, Dänisch, Norwegisch, Tschechisch, Russisch und Ukrainisch.
+- Oberfläche in 16 Sprachen: Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Polnisch, Portugiesisch (Portugal und Brasilien), Schwedisch, Dänisch, Norwegisch, Tschechisch, Russisch, Ukrainisch und vereinfachtes Chinesisch.
 
 ## Voraussetzungen
 

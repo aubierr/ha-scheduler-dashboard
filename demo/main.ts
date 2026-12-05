@@ -58,12 +58,14 @@ const FOOTER: Record<string, [string, string, string, string]> = {
   nl: ['Licht / donker', 'Dashboard', 'Kaarten', 'Demo met nepgegevens: wijzigingen gaan verloren bij herladen.'],
   pl: ['Jasny / ciemny', 'Panel', 'Karty', 'Demo z fikcyjnymi danymi: zmiany znikają po odświeżeniu.'],
   pt: ['Claro / escuro', 'Painel', 'Cartões', 'Demo com dados fictícios: as alterações perdem-se ao recarregar.'],
+  'pt-BR': ['Claro / escuro', 'Painel', 'Cartões', 'Demo com dados fictícios: as alterações são perdidas ao recarregar.'],
   sv: ['Ljust / mörkt', 'Instrumentpanel', 'Kort', 'Demo med påhittade data: ändringar försvinner när sidan laddas om.'],
   da: ['Lyst / mørkt', 'Dashboard', 'Kort', 'Demo med fiktive data: ændringer går tabt ved genindlæsning.'],
   nb: ['Lyst / mørkt', 'Dashbord', 'Kort', 'Demo med fiktive data: endringer går tapt ved ny innlasting.'],
   cs: ['Světlý / tmavý', 'Ovládací panel', 'Karty', 'Ukázka s vymyšlenými daty: změny se po obnovení stránky ztratí.'],
   ru: ['Светлая / тёмная', 'Панель', 'Карточки', 'Демо с вымышленными данными: изменения теряются при обновлении.'],
   uk: ['Світла / темна', 'Панель', 'Картки', 'Демо з вигаданими даними: зміни втрачаються після оновлення.'],
+  'zh-Hans': ['浅色 / 深色', '仪表盘', '卡片', '使用虚构数据的演示：重新加载后更改会丢失。'],
 };
 const [themeText, dashboardText, cardsText, noteText] = FOOTER[lang] ?? FOOTER.en;
 // Une langue choisie dans l'adresse est conservée ; sinon les liens laissent le navigateur décider.

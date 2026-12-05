@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · **Čeština** · [Русский](README.ru.md) · [Українська](README.uk.md)
+[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Português (Brasil)](README.pt-BR.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · **Čeština** · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-Hans.md)
 
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
@@ -34,7 +34,7 @@ Kompletní ovládací panel Home Assistant pro správu plánů
 - **Editor:** přetahovatelná 24hodinová časová osa, pevné časy nebo časy podle slunce, dny v týdnu, podmínky, rozsah dat,
   štítky, duplikování, okamžité spuštění a mazání.
 - Řídí se světlým nebo tmavým motivem Home Assistant. Funguje na telefonech i počítačích.
-- Rozhraní ve 14 jazycích: čeština, angličtina, francouzština, němčina, španělština, italština, nizozemština, polština, portugalština, švédština, dánština, norština, ruština a ukrajinština.
+- Rozhraní v 16 jazycích: čeština, angličtina, francouzština, němčina, španělština, italština, nizozemština, polština, portugalština (Portugalsko a Brazílie), švédština, dánština, norština, ruština, ukrajinština a zjednodušená čínština.
 
 | Dnes | Editor |
 |---|---|

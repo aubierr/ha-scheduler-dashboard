@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · **Português** · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
+[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · **Português** · [Português (Brasil)](README.pt-BR.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-Hans.md)
 
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
@@ -34,7 +34,7 @@ Um painel completo do Home Assistant para gerir os agendamentos do
 - **Editor:** linha temporal de 24 horas arrastável, horários fixos ou relativos ao sol, dias da semana, condições, intervalo de datas,
   etiquetas, duplicar, executar agora e eliminar.
 - Segue o tema claro ou escuro do Home Assistant. Funciona em telemóveis e computadores.
-- Interface em 14 idiomas: português, inglês, francês, alemão, espanhol, italiano, neerlandês, polaco, sueco, dinamarquês, norueguês, checo, russo e ucraniano.
+- Interface em 16 idiomas: português (Portugal e Brasil), inglês, francês, alemão, espanhol, italiano, neerlandês, polaco, sueco, dinamarquês, norueguês, checo, russo, ucraniano e chinês simplificado.
 
 | Hoje | Editor |
 |---|---|

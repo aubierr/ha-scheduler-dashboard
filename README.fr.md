@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-[English](README.md) · **Français** · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
+[English](README.md) · **Français** · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Português (Brasil)](README.pt-BR.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-Hans.md)
 
 Un tableau de bord Home Assistant complet pour gérer les plannings du
 [composant Scheduler](https://github.com/nielsfaber/scheduler-component).
@@ -26,7 +26,7 @@ Un tableau de bord Home Assistant complet pour gérer les plannings du
 - **Éditeur :** frise de 24 h à glisser, heures fixes ou liées au soleil, jours, conditions, période,
   tags, duplication, exécution immédiate et suppression.
 - Suit le thème clair ou sombre de Home Assistant. Pensé pour le téléphone et l'ordinateur.
-- Interface en 14 langues : français, anglais, allemand, espagnol, italien, néerlandais, polonais, portugais, suédois, danois, norvégien, tchèque, russe et ukrainien.
+- Interface en 16 langues : français, anglais, allemand, espagnol, italien, néerlandais, polonais, portugais (Portugal et Brésil), suédois, danois, norvégien, tchèque, russe, ukrainien et chinois simplifié.
 
 | Aujourd'hui | Éditeur |
 |---|---|

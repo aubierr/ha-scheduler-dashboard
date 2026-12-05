@@ -194,7 +194,14 @@ async def test_default_title_sent_back_keeps_following_the_language(hass: HomeAs
 
 @pytest.mark.parametrize(
     ("language", "title"),
-    [("pt-BR", "Agendamentos"), ("no", "Tidsplaner"), ("uk", "Розклади"), ("ja", "Schedules")],
+    [
+        ("pt-BR", "Agendamentos"),
+        ("de-CH", "Zeitpläne"),
+        ("no", "Tidsplaner"),
+        ("zh-Hans", "计划"),
+        ("zh-Hant", "计划"),
+        ("ja", "Schedules"),
+    ],
 )
 async def test_default_title_follows_the_language(hass: HomeAssistant, language: str, title: str) -> None:
     hass.config.language = language
@@ -214,4 +221,4 @@ def test_every_language_has_every_string_and_a_title() -> None:
     reference = _keys(json.loads((folder / "en.json").read_text(encoding="utf-8")))
     for path in folder.glob("*.json"):
         assert _keys(json.loads(path.read_text(encoding="utf-8"))) == reference, path.name
-        assert path.stem.split("-")[0] in PANEL_TITLES, path.name
+        assert path.stem in PANEL_TITLES, path.name

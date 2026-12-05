@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · **Nederlands** · [Polski](README.pl.md) · [Português](README.pt.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
+[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · **Nederlands** · [Polski](README.pl.md) · [Português](README.pt.md) · [Português (Brasil)](README.pt-BR.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-Hans.md)
 
 Een volledig Home Assistant-dashboard om de schema’s van de
 [Scheduler-component](https://github.com/nielsfaber/scheduler-component) te beheren.
@@ -28,7 +28,7 @@ Een volledig Home Assistant-dashboard om de schema’s van de
 - **Editor:** versleepbare 24-uurs tijdlijn, vaste of zon-gebonden tijden, weekdagen, voorwaarden, periode,
   tags, dupliceren, nu uitvoeren en verwijderen.
 - Volgt het lichte of donkere thema van Home Assistant. Werkt op telefoon en computer.
-- Interface in 14 talen: Nederlands, Engels, Frans, Duits, Spaans, Italiaans, Pools, Portugees, Zweeds, Deens, Noors, Tsjechisch, Russisch en Oekraïens.
+- Interface in 16 talen: Nederlands, Engels, Frans, Duits, Spaans, Italiaans, Pools, Portugees (Portugal en Brazilië), Zweeds, Deens, Noors, Tsjechisch, Russisch, Oekraïens en vereenvoudigd Chinees.
 
 ## Vereisten
 
