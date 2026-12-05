@@ -65,11 +65,6 @@ compare, ricarica il browser (o riavvia l’app mobile).
 Scarica `scheduler_dashboard.zip` dall’[ultima release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), estrailo in
 `config/custom_components/scheduler_dashboard/`, riavvia Home Assistant ed esegui il passo 2.
 
-### Senza il Marketplace
-
-Scarica `scheduler_dashboard.zip` dall’[ultima release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), estrailo in
-`config/custom_components/scheduler_dashboard/`, riavvia Home Assistant e segui il passo 2.
-
 ## Utilizzo
 
 Apri **Programmazioni** nella barra laterale per gestire tutto.

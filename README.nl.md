@@ -65,11 +65,6 @@ herlaad dan de browser (of herstart de mobiele app).
 Download `scheduler_dashboard.zip` uit de [laatste release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), pak het uit in
 `config/custom_components/scheduler_dashboard/`, herstart Home Assistant en voer stap 2 uit.
 
-### Zonder de Marketplace
-
-Download `scheduler_dashboard.zip` van de [nieuwste release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), pak het uit in
-`config/custom_components/scheduler_dashboard/`, herstart Home Assistant en volg stap 2.
-
 ## Gebruik
 
 Open **Schema’s** in de zijbalk om alles te beheren.
