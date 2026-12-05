@@ -125,7 +125,7 @@ strategy:
 
 ## Prévu ensuite
 
-- Détection des plannings contradictoires
+Idées et demandes bienvenues dans les [issues](https://github.com/aubierr/ha-scheduler-dashboard/issues).
 
 ## Développement
 

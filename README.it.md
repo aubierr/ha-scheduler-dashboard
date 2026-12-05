@@ -94,6 +94,9 @@ view: week # facoltativo: today (predefinito), week o all
 - Un’azione viene eseguita all’**inizio** della sua fascia. La fine di una fascia non annulla nulla: per cambiare stato,
   aggiungi una fascia che inizia a quell’ora.
 - I giorni valgono per tutte le fasce di una programmazione (modello dati del componente).
+- «Giorni feriali» è mostrato come da lunedì a venerdì: i giorni festivi non sono considerati sullo schermo.
+- Nella vista Settimana, gli orari legati al sole sono uguali ogni giorno (approssimazione) e una programmazione
+  una tantum compare in ogni giorno previsto.
 - Rinominare una programmazione ne ricrea l’entità. Un problema collegato è segnalato in
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
 - Il pannello e le schede sono aperti a tutti gli utenti, non solo agli amministratori: come ogni utente di
@@ -101,6 +104,23 @@ view: week # facoltativo: today (predefinito), week o all
 - Il titolo nella barra laterale segue la lingua del server. Per cambiarlo: **Impostazioni → Dispositivi e servizi →
   Scheduler Dashboard → Configura**.
 - Le azioni che l’editor non sa rappresentare sono conservate così come sono e mostrate come *personalizzate*.
+
+## Prossimamente
+
+Idee e richieste sono benvenute nelle [issue](https://github.com/aubierr/ha-scheduler-dashboard/issues).
+
+## Sviluppo
+
+Richiede Node.js 22.12 o successivo.
+
+```sh
+npm ci
+npm run dev     # demo con dati fittizi; aggiungi ?dark, ?lang=it o ?view=week all’indirizzo
+npm test
+npm run build   # genera custom_components/scheduler_dashboard/frontend/
+```
+
+Vedi [CONTRIBUTING.md](CONTRIBUTING.md) (in inglese), anche per aggiungere una lingua.
 
 ## Riconoscimenti
 

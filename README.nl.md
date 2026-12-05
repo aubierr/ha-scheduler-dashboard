@@ -94,6 +94,9 @@ view: week # optioneel: today (standaard), week of all
 - Een actie wordt uitgevoerd aan het **begin** van haar tijdvak. Het einde van een tijdvak draait niets terug: voeg
   een tijdvak toe dat op dat moment begint om opnieuw van toestand te wisselen.
 - Weekdagen gelden voor alle tijdvakken van een schema (datamodel van de component).
+- ‘Werkdagen’ wordt weergegeven als maandag tot en met vrijdag: feestdagen worden op het scherm niet meegenomen.
+- In de weekweergave zijn tijden ten opzichte van de zon elke dag gelijk (benadering), en een eenmalig schema
+  verschijnt op elke geplande dag.
 - Een schema hernoemen maakt zijn entiteit opnieuw aan. Een verwant probleem is gemeld in
   [scheduler-card#1202](https://github.com/nielsfaber/scheduler-card/issues/1202).
 - Het paneel en de kaarten staan open voor alle gebruikers, niet alleen beheerders: zoals elke Home Assistant-gebruiker
@@ -101,6 +104,23 @@ view: week # optioneel: today (standaard), week of all
 - De titel in de zijbalk volgt de taal van de server. Wijzigen: **Instellingen → Apparaten & services →
   Scheduler Dashboard → Configureren**.
 - Acties die de editor niet kan weergeven, blijven ongewijzigd behouden en worden als *aangepast* getoond.
+
+## Gepland
+
+Ideeën en verzoeken zijn welkom in de [issues](https://github.com/aubierr/ha-scheduler-dashboard/issues).
+
+## Ontwikkeling
+
+Vereist Node.js 22.12 of nieuwer.
+
+```sh
+npm ci
+npm run dev     # demo met nepgegevens; voeg ?dark, ?lang=nl of ?view=week toe aan het adres
+npm test
+npm run build   # schrijft naar custom_components/scheduler_dashboard/frontend/
+```
+
+Zie [CONTRIBUTING.md](CONTRIBUTING.md) (in het Engels), ook om een taal toe te voegen.
 
 ## Met dank aan
 

@@ -105,7 +105,32 @@ view: week # opcional: today (por defecto), week o all
   Scheduler Dashboard → Configurar**.
 - Las acciones que el editor no puede representar se conservan sin cambios.
 
-## Desarrollo y licencia
+## Próximamente
 
-Consulta el [README en inglés](README.md#development) y [CONTRIBUTING.md](CONTRIBUTING.md).
-Licencia: [MIT](LICENSE). Este proyecto no está afiliado a los proyectos mencionados.
+Las ideas y sugerencias son bienvenidas en las [incidencias](https://github.com/aubierr/ha-scheduler-dashboard/issues).
+
+## Desarrollo
+
+Requiere Node.js 22.12 o posterior.
+
+```sh
+npm ci
+npm run dev     # demo con datos de prueba; añade ?dark, ?lang=es o ?view=week a la dirección
+npm test
+npm run build   # genera custom_components/scheduler_dashboard/frontend/
+```
+
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md) (en inglés), en particular para añadir un idioma.
+
+## Créditos
+
+- [nielsfaber/scheduler-component](https://github.com/nielsfaber/scheduler-component), que se encarga de la programación en sí.
+- Ideas de diseño de [nielsfaber/scheduler-card](https://github.com/nielsfaber/scheduler-card) y
+  [juju35/ha-scheduler-card](https://github.com/juju35/ha-scheduler-card).
+- Iconos de [Material Design Icons](https://pictogrammers.com/library/mdi/).
+
+Este proyecto no está afiliado a esos proyectos.
+
+## Licencia
+
+[MIT](LICENSE)
