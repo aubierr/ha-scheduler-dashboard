@@ -16,10 +16,20 @@ PANEL_ICON = "mdi:calendar-clock"
 # Option : titre du panneau choisi par l'utilisateur. Absent : titre dans la langue du serveur.
 CONF_TITLE = "title"
 PANEL_TITLES = {
+    "cs": "Plány",
+    "da": "Tidsplaner",
     "de": "Zeitpläne",
     "en": "Schedules",
     "es": "Programaciones",
     "fr": "Plannings",
     "it": "Programmazioni",
+    "nb": "Tidsplaner",
     "nl": "Schema’s",
+    "pl": "Harmonogramy",
+    "pt": "Agendamentos",
+    "ru": "Расписания",
+    "sv": "Scheman",
+    "uk": "Розклади",
 }
+# Norwegian also comes as "no" or "nn" (Nynorsk): Bokmål is the closest.
+LANGUAGE_ALIASES = {"no": "nb", "nn": "nb"}

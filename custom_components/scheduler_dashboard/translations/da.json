@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scheduler Dashboard",
+        "description": "Tilføj panelet med tidsplaner til sidepanelet."
+      }
+    },
+    "abort": {
+      "scheduler_missing": "Scheduler-komponenten er ikke installeret eller konfigureret. Installer den, tilføj den under Enheder og tjenester, og prøv derefter igen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scheduler Dashboard",
+        "data": {
+          "title": "Titel i sidepanelet"
+        },
+        "data_description": {
+          "title": "Lad feltet være tomt for at bruge standardtitlen på serverens sprog."
+        }
+      }
+    }
+  }
+}

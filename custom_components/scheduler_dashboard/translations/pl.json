@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scheduler Dashboard",
+        "description": "Dodaj panel harmonogramów do paska bocznego."
+      }
+    },
+    "abort": {
+      "scheduler_missing": "Komponent Scheduler nie jest zainstalowany lub skonfigurowany. Zainstaluj go, dodaj w sekcji Urządzenia i usługi, a następnie spróbuj ponownie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scheduler Dashboard",
+        "data": {
+          "title": "Tytuł na pasku bocznym"
+        },
+        "data_description": {
+          "title": "Pozostaw puste, aby użyć domyślnego tytułu w języku serwera."
+        }
+      }
+    }
+  }
+}

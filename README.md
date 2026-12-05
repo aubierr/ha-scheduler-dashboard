@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-**English** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
+**English** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
 
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
@@ -34,7 +34,7 @@ A full Home Assistant dashboard to manage the schedules of the
 - **Editor:** draggable 24-hour timeline, fixed or sun-relative times, weekdays, conditions, date range,
   tags, duplicate, run now and delete.
 - Follows the Home Assistant light or dark theme. Works on phones and desktops.
-- Interface in English, French, German, Spanish, Italian and Dutch.
+- Interface in 14 languages: English, French, German, Spanish, Italian, Dutch, Polish, Portuguese, Swedish, Danish, Norwegian, Czech, Russian and Ukrainian.
 
 | Today | Editor |
 |---|---|

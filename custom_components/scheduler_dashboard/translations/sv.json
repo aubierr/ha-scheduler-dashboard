@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scheduler Dashboard",
+        "description": "Lägg till schemapanelen i sidofältet."
+      }
+    },
+    "abort": {
+      "scheduler_missing": "Scheduler-komponenten är inte installerad eller konfigurerad. Installera den, lägg till den under Enheter och tjänster och försök sedan igen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scheduler Dashboard",
+        "data": {
+          "title": "Titel i sidofältet"
+        },
+        "data_description": {
+          "title": "Lämna tomt för att använda standardtiteln, på serverns språk."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scheduler Dashboard",
+        "description": "Adicionar o painel de agendamentos à barra lateral."
+      }
+    },
+    "abort": {
+      "scheduler_missing": "O componente Scheduler não está instalado ou configurado. Instale-o, adicione-o em Dispositivos e serviços e tente novamente."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scheduler Dashboard",
+        "data": {
+          "title": "Título na barra lateral"
+        },
+        "data_description": {
+          "title": "Deixe vazio para usar o título predefinido, no idioma do servidor."
+        }
+      }
+    }
+  }
+}

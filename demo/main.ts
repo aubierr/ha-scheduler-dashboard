@@ -1,5 +1,6 @@
 import '../src/index';
 import type { SchedulerPlanner } from '../src/components/planner';
+import { LANGUAGES, supportedLanguage } from '../src/i18n';
 import { createMockHass } from './mock-hass';
 
 if (new URLSearchParams(location.search).has('panel')) {
@@ -22,7 +23,7 @@ const planner = document.querySelector('scheduler-planner, scheduler-planner-pan
 const cards = [...document.querySelectorAll('scheduler-planner-card, scheduler-planner-card-editor')] as unknown as Array<{ hass: unknown }>;
 const logBox = document.querySelector('#log')!;
 const params = new URLSearchParams(location.search);
-const LANGS = ['fr', 'en', 'de', 'es', 'it', 'nl'];
+const LANGS = Object.keys(LANGUAGES);
 /** Langue demandée dans l'adresse (?lang=de), si elle est traduite. */
 const langInUrl = LANGS.find((code) => code === params.get('lang'));
 /**
@@ -31,7 +32,7 @@ const langInUrl = LANGS.find((code) => code === params.get('lang'));
  */
 const lang =
   langInUrl ??
-  navigator.languages.map((tag) => tag.toLowerCase().split('-')[0]).find((code) => LANGS.includes(code)) ??
+  navigator.languages.map(supportedLanguage).find(Boolean) ??
   'en';
 
 const show = (hass: SchedulerPlanner['hass']) => {
@@ -55,6 +56,14 @@ const FOOTER: Record<string, [string, string, string, string]> = {
   es: ['Claro / oscuro', 'Panel', 'Tarjetas', 'Demo con datos ficticios: los cambios se pierden al recargar.'],
   it: ['Chiaro / scuro', 'Dashboard', 'Schede', 'Demo con dati fittizi: le modifiche si perdono ricaricando.'],
   nl: ['Licht / donker', 'Dashboard', 'Kaarten', 'Demo met nepgegevens: wijzigingen gaan verloren bij herladen.'],
+  pl: ['Jasny / ciemny', 'Panel', 'Karty', 'Demo z fikcyjnymi danymi: zmiany znikają po odświeżeniu.'],
+  pt: ['Claro / escuro', 'Painel', 'Cartões', 'Demo com dados fictícios: as alterações perdem-se ao recarregar.'],
+  sv: ['Ljust / mörkt', 'Instrumentpanel', 'Kort', 'Demo med påhittade data: ändringar försvinner när sidan laddas om.'],
+  da: ['Lyst / mørkt', 'Dashboard', 'Kort', 'Demo med fiktive data: ændringer går tabt ved genindlæsning.'],
+  nb: ['Lyst / mørkt', 'Dashbord', 'Kort', 'Demo med fiktive data: endringer går tapt ved ny innlasting.'],
+  cs: ['Světlý / tmavý', 'Ovládací panel', 'Karty', 'Ukázka s vymyšlenými daty: změny se po obnovení stránky ztratí.'],
+  ru: ['Светлая / тёмная', 'Панель', 'Карточки', 'Демо с вымышленными данными: изменения теряются при обновлении.'],
+  uk: ['Світла / темна', 'Панель', 'Картки', 'Демо з вигаданими даними: зміни втрачаються після оновлення.'],
 };
 const [themeText, dashboardText, cardsText, noteText] = FOOTER[lang] ?? FOOTER.en;
 // Une langue choisie dans l'adresse est conservée ; sinon les liens laissent le navigateur décider.

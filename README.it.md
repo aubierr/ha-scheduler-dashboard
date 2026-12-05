@@ -1,6 +1,6 @@
 # Scheduler Dashboard
 
-[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Italiano** · [Nederlands](README.nl.md)
+[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Italiano** · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
 
 Una dashboard completa per Home Assistant per gestire le programmazioni del
 [componente Scheduler](https://github.com/nielsfaber/scheduler-component).
@@ -28,7 +28,7 @@ Una dashboard completa per Home Assistant per gestire le programmazioni del
 - **Editor:** linea delle 24 ore trascinabile, orari fissi o legati al sole, giorni, condizioni, periodo,
   tag, duplicazione, esecuzione immediata ed eliminazione.
 - Segue il tema chiaro o scuro di Home Assistant. Funziona su telefono e computer.
-- Interfaccia in inglese, francese, tedesco, spagnolo, italiano e olandese.
+- Interfaccia in 14 lingue: italiano, inglese, francese, tedesco, spagnolo, olandese, polacco, portoghese, svedese, danese, norvegese, ceco, russo e ucraino.
 
 ## Requisiti
 

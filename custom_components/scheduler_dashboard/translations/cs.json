@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scheduler Dashboard",
+        "description": "Přidat panel plánů do postranního panelu."
+      }
+    },
+    "abort": {
+      "scheduler_missing": "Komponenta Scheduler není nainstalovaná nebo nastavená. Nainstalujte ji, přidejte ji v části Zařízení a služby a zkuste to znovu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scheduler Dashboard",
+        "data": {
+          "title": "Název v postranním panelu"
+        },
+        "data_description": {
+          "title": "Ponechte prázdné pro výchozí název v jazyce serveru."
+        }
+      }
+    }
+  }
+}

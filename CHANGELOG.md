@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Interface, integration settings and README in Polish, Portuguese, Swedish, Danish, Norwegian, Czech, Russian and
+  Ukrainian. Regional variants follow the base language (pt-BR → Portuguese, no and nn → Norwegian Bokmål).
+
 ## [0.8.9] - 2026-12-05
 
 ### Changed

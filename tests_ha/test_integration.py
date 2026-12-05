@@ -1,7 +1,10 @@
 """Tests run against a real Home Assistant core (see .github/workflows/ci.yml)."""
 
+import json
+from pathlib import Path
 from unittest.mock import patch
 
+import pytest
 from homeassistant.components import frontend
 from homeassistant.config_entries import SOURCE_USER, ConfigEntryDisabler
 from homeassistant.core import HomeAssistant
@@ -12,8 +15,10 @@ from custom_components.scheduler_dashboard.const import (
     DOMAIN,
     MODULE_URL,
     PANEL_ELEMENT,
+    PANEL_TITLES,
     PANEL_URL,
 )
+from custom_components.scheduler_dashboard.frontend import default_title
 
 FRONTEND = "custom_components.scheduler_dashboard.frontend"
 
@@ -185,3 +190,28 @@ async def test_default_title_sent_back_keeps_following_the_language(hass: HomeAs
     assert await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
     assert hass.data[frontend.DATA_PANELS][PANEL_URL].sidebar_title == "Plannings"
+
+
+@pytest.mark.parametrize(
+    ("language", "title"),
+    [("pt-BR", "Agendamentos"), ("no", "Tidsplaner"), ("uk", "Розклади"), ("ja", "Schedules")],
+)
+async def test_default_title_follows_the_language(hass: HomeAssistant, language: str, title: str) -> None:
+    hass.config.language = language
+    assert default_title(hass) == title
+
+
+def _keys(tree: dict, prefix: str = "") -> set[str]:
+    return {
+        key
+        for name, value in tree.items()
+        for key in (_keys(value, f"{prefix}{name}.") if isinstance(value, dict) else {prefix + name})
+    }
+
+
+def test_every_language_has_every_string_and_a_title() -> None:
+    folder = Path(__file__).parent.parent / "custom_components" / "scheduler_dashboard" / "translations"
+    reference = _keys(json.loads((folder / "en.json").read_text(encoding="utf-8")))
+    for path in folder.glob("*.json"):
+        assert _keys(json.loads(path.read_text(encoding="utf-8"))) == reference, path.name
+        assert path.stem.split("-")[0] in PANEL_TITLES, path.name
