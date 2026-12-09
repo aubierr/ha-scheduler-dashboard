@@ -1,4 +1,6 @@
 import { css, html, nothing } from 'lit';
+import { live } from 'lit/directives/live.js';
+import { repeat } from 'lit/directives/repeat.js';
 import type { Translate } from '../i18n';
 import { runsOn } from '../model/schedule';
 import { SunTimes } from '../model/time';
@@ -71,7 +73,7 @@ function row(item: Item, o: TableOptions) {
     <span class="tstatus">${liveInfo(insight, item, o.hass, o.t)}<span>${statusText(o.hass, item, o.sun, o.t, o.language)}</span></span>
     <div class="tbar">${dayBar(item.schedule.timeslots, o.sun, minute, main, o.t, item.enabled, true)}</div>
     <label class="switch">
-      <input type="checkbox" role="switch" .checked=${item.enabled} aria-label=${item.name} @change=${(e: Event) => o.onToggle(item, e)} />
+      <input type="checkbox" role="switch" .checked=${live(item.enabled)} aria-label=${item.name} @change=${(e: Event) => o.onToggle(item, e)} />
       <span></span>
     </label>
   </div>`;
@@ -85,9 +87,9 @@ export function scheduleTable(o: TableOptions) {
       <div class="tscale">${hours.map((h) => html`<span class=${h % 6 ? 'minor' : ''} style="left:${(h / 24) * 100}%">${h}h</span>`)}</div>
       <span></span>
     </div>
-    ${groupByRoom(o.items, o.compare).map(([room, items]) => html`<section class="tgroup">
+    ${repeat(groupByRoom(o.items, o.compare), ([room]) => room, ([room, items]) => html`<section class="tgroup">
       <h3>${room || o.t('noRoom')} <span class="muted">${items.length}</span></h3>
-      ${items.map((i) => row(i, o))}
+      ${repeat(items, (i) => i.schedule.schedule_id, (i) => row(i, o))}
     </section>`)}
   </div>`;
 }

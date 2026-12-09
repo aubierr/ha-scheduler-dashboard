@@ -1,5 +1,7 @@
 import { mdiAlertCircle, mdiArrowRight, mdiPlus } from '@mdi/js';
 import { css, html, nothing } from 'lit';
+import { live } from 'lit/directives/live.js';
+import { repeat } from 'lit/directives/repeat.js';
 import { Translate, languageOf, translator } from '../i18n';
 import { PANEL_PATH } from '../api';
 import { runsOn } from '../model/schedule';
@@ -95,7 +97,7 @@ export class SchedulerPlannerCard extends ScheduleSource {
         <span class="muted small">${statusText(hass, item, sun, t, language)}</span>
       </div>
       <label class="switch">
-        <input type="checkbox" role="switch" .checked=${item.enabled} aria-label=${item.name}
+        <input type="checkbox" role="switch" .checked=${live(item.enabled)} aria-label=${item.name}
           @change=${async (e: Event) => (this.error = await toggleItem(hass, item, e))} />
         <span></span>
       </label>
@@ -127,7 +129,7 @@ export class SchedulerPlannerCard extends ScheduleSource {
         : !this.schedules
           ? html`<p class="empty">${t('loading')}</p>`
           : items.length
-            ? html`<ul>${items.map((i) => this.row(i, sun, t, language, found))}</ul>`
+            ? html`<ul>${repeat(items, (i) => i.schedule.schedule_id, (i) => this.row(i, sun, t, language, found))}</ul>`
             : html`<p class="empty">${this.schedules.length ? t('emptyFiltered') : t('empty')}</p>`}
       ${this.editing === undefined
         ? nothing
