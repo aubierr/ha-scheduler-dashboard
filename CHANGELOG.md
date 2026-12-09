@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.9.1] - 2026-12-09
+
+### Fixed
+
+- Schedule list and card: a switch could show another schedule's state after a schedule was enabled, disabled or
+  moved by the sort order. Rows are now keyed by schedule and the switch always follows the real state.
+
 ## [0.9.0] - 2026-12-05
 
 ### Added
