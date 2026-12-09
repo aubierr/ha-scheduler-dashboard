@@ -70,6 +70,10 @@ export class SchedulerPlanner extends ScheduleSource {
     if (compact !== this.compact) this.compact = compact;
   });
 
+  protected get editorOpen() {
+    return this.editing !== undefined;
+  }
+
   constructor() {
     super();
     this.narrow = false;

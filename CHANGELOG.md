@@ -2,6 +2,15 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Performance: the dashboard and the card no longer redraw when an entity unrelated to the schedules changes (Home
+  Assistant sends every state change to the page), and no longer redraw every 30 seconds in a hidden tab. The current
+  time in the Home Assistant time zone is computed once per second instead of dozens of times per redraw. The script
+  is also fully minified (238 kB instead of 267 kB).
+
 ## [0.9.1] - 2026-12-09
 
 ### Fixed

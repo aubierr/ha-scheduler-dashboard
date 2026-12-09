@@ -34,6 +34,10 @@ export class SchedulerPlannerCard extends ScheduleSource {
   declare editing: Schedule | null | undefined;
   declare error: string;
 
+  protected get editorOpen() {
+    return this.editing !== undefined;
+  }
+
   constructor() {
     super();
     this.config = {};

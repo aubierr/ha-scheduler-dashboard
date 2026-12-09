@@ -187,9 +187,21 @@ export function zonedNow(hass: Hass, date = new Date()): Date {
   const zone = hass.config?.time_zone;
   const format = zone ? zoneFormat(zone) : null;
   if (!format) return date;
-  const part = Object.fromEntries(format.formatToParts(date).map((p) => [p.type, Number(p.value)]));
-  return new Date(part.year, part.month - 1, part.day, part.hour % 24, part.minute, part.second);
+  // Un rendu demande « maintenant » des dizaines de fois (une par planning et par analyse) : formatToParts coûte cher,
+  // et le résultat ne change qu'à la seconde. Une copie est rendue, les appelants peuvent la modifier.
+  const second = Math.floor(date.getTime() / 1000);
+  const key = `${zone}|${second}`;
+  let time = zonedCache.get(key);
+  if (time === undefined) {
+    const part = Object.fromEntries(format.formatToParts(date).map((p) => [p.type, Number(p.value)]));
+    time = new Date(part.year, part.month - 1, part.day, part.hour % 24, part.minute, part.second).getTime();
+    if (zonedCache.size >= 32) zonedCache.clear();
+    zonedCache.set(key, time);
+  }
+  return new Date(time);
 }
+
+const zonedCache = new Map<string, number>();
 
 export function zonedMinutes(hass: Hass, date: Date): number {
   const d = zonedNow(hass, date);
