@@ -48,7 +48,8 @@ jobs:
           CORE: ${{ matrix.core }}
         run: |
           pip install pytest-homeassistant-custom-component $CORE
-          # The frontend package is not a dependency of the core: install the version it expects.
+          # Install again with the versions this core expects: its own dependencies are not all pinned, and a newer
+          # one (habluetooth 10) can break the test bench. This also adds the frontend, not a dependency of the core.
           constraints=$(python -c "import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / 'package_constraints.txt')")
-          pip install home-assistant-frontend -c "$constraints"
+          pip install pytest-homeassistant-custom-component $CORE home-assistant-frontend -c "$constraints"
       - run: pytest -v
