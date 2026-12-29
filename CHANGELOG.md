@@ -2,6 +2,18 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.9.3] - 2026-12-29
+
+### Added
+
+- The integration declares its category (*Helpers*), so it can be found by category in the Marketplace.
+
+### Changed
+
+- The Marketplace page (Home Assistant 2026.12 and later) no longer shows the parts of the README meant for GitHub:
+  badges, installation and development.
+- The script is built with TypeScript 7.1.2 and Vite 8.4.6.
+
 ## [0.9.2] - 2026-12-09
 
 ### Changed

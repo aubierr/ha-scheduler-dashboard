@@ -2,17 +2,25 @@
 
 **English** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Português (Brasil)](README.pt-BR.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-Hans.md)
 
+<!-- ha-marketplace:exclude-start -->
+
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
 [![Demo](https://img.shields.io/badge/demo-live-41BDF5.svg)](https://aubierr.github.io/ha-scheduler-dashboard/)
 [![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
+<!-- ha-marketplace:exclude-end -->
+
 A full Home Assistant dashboard to manage the schedules of the
 [Scheduler component](https://github.com/nielsfaber/scheduler-component).
 
+<!-- ha-marketplace:exclude-start -->
+
 [![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-scheduler-dashboard&category=integration)
 [![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scheduler_dashboard)
+
+<!-- ha-marketplace:exclude-end -->
 
 > [!TIP]
 > **[Try the live demo](https://aubierr.github.io/ha-scheduler-dashboard/)**: the dashboard and the cards with fake data, right in your browser
@@ -47,6 +55,8 @@ A full Home Assistant dashboard to manage the schedules of the
 - Home Assistant with the [Scheduler component](https://github.com/nielsfaber/scheduler-component) installed.
   This project is only a user interface for it.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
 Install the [Scheduler component](https://github.com/nielsfaber/scheduler-component) first and add it in
@@ -79,6 +89,8 @@ up, reload the browser (or restart the mobile app).
 
 Download `scheduler_dashboard.zip` from the [latest release](https://github.com/aubierr/ha-scheduler-dashboard/releases/latest), extract it into
 `config/custom_components/scheduler_dashboard/`, restart Home Assistant and do step 2.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Usage
 
@@ -131,6 +143,8 @@ strategy:
 
 Ideas and requests are welcome in the [issues](https://github.com/aubierr/ha-scheduler-dashboard/issues).
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Development
 
 Requires Node.js 22.12 or later.
@@ -143,6 +157,8 @@ npm run build   # writes custom_components/scheduler_dashboard/frontend/
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), including how to add a language.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Credits
 

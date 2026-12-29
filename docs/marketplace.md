@@ -1,6 +1,8 @@
 # Publication dans le Marketplace (dépôts par défaut de HACS)
 
-Le dépôt remplit toutes les conditions de <https://hacs.xyz/docs/publish/include/>.
+Le dépôt remplit toutes les conditions du [guide du Marketplace](https://contributors.home-assistant.io/marketplace/guides/catalog/)
+et de <https://hacs.xyz/docs/publish/include/>. Depuis Home Assistant 2026.11, HACS est intégré sous le nom de
+Marketplace ; son catalogue reste `hacs/default`.
 Ce guide sert le jour où l'on soumet la demande d'inclusion à [hacs/default](https://github.com/hacs/default).
 
 ## Conditions, et où elles sont remplies
@@ -15,6 +17,9 @@ Ce guide sert le jour où l'on soumet la demande d'inclusion à [hacs/default](h
 | `hacs.json` à la racine, avec `name` | ✅ | `hacs.json` (`zip_release`, `filename`, `homeassistant`) |
 | Une seule intégration dans `custom_components/` | ✅ | `custom_components/scheduler_dashboard/` |
 | `manifest.json` : `domain`, `documentation`, `issue_tracker`, `codeowners`, `name`, `version` | ✅ | `custom_components/scheduler_dashboard/manifest.json` |
+| `categories` dans `manifest.json` (facultatif, avertissement si absent) | ✅ | `helpers` ([liste](https://contributors.home-assistant.io/core/integrations/categories/)) |
+| `connectivity` dans `manifest.json` (facultatif) | sans objet | l’intégration ne se connecte à rien |
+| Parties du README réservées à GitHub masquées (2026.12) | ✅ | balises `ha-marketplace:exclude-start` et `exclude-end` dans `README.md` |
 | Domaine sans conflit avec le cœur de Home Assistant | ✅ | `scheduler_dashboard` |
 | Icône de marque locale (`brand/icon.png`) | ✅ | `brand/icon.png` (256 px) et `icon@2x.png` (512 px) |
 | Action HACS **sans aucun `ignore`** | ✅ | `.github/workflows/validate.yml` |
