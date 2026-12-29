@@ -1,8 +1,14 @@
 name: CI
 
+# Tests et compilation. Release appelle aussi ce workflow : les étiquettes sont donc exclues ici.
 on:
   push:
+    branches: ['**']
   pull_request:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read

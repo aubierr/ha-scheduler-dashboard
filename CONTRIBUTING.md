@@ -41,8 +41,8 @@ npm run build:demo   # static demo published on GitHub Pages
 1. Bump the version in `package.json`, `package-lock.json` and `custom_components/scheduler_dashboard/manifest.json`,
    and add a section to `CHANGELOG.md`.
 2. Push to `main` and wait for **CI** and **Validate** (HACS and hassfest) to pass.
-3. Push a `vX.Y.Z` tag: the **Release** workflow checks the versions and publishes the release with
-   `scheduler_dashboard.zip`. A tag with a suffix (`v1.0.0-beta.1`) becomes a pre-release.
+3. Push a `vX.Y.Z` tag: the **Release** workflow runs every check again and publishes the release with
+   `scheduler_dashboard.zip` and the notes of that version in `CHANGELOG.md`. A tag with a suffix (`v1.0.0-beta.1`) becomes a pre-release.
 
 The live demo is redeployed from `main` by the **Demo** workflow. Inclusion in the default Marketplace
 repositories is described in [docs/marketplace.md](docs/marketplace.md).

@@ -1,22 +1,37 @@
 name: Release
 
-# Pousser une étiquette vX.Y.Z publie la release avec le zip de l'intégration.
+# Pousser une étiquette vX.Y.Z relance toutes les vérifications, puis publie la release avec le zip
+# de l'intégration et les notes du CHANGELOG.
 on:
   push:
     tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  validate:
+    uses: ./.github/workflows/validate.yml
+
   release:
+    needs: [ci, validate]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
+      - name: Extract the release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" 'index($0, "## [" v "]") == 1 {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "::error::No section for $version in CHANGELOG.md"; exit 1; }
       - run: npm ci
       - name: Check that the tag matches package.json, package-lock.json and manifest.json
         run: |
@@ -24,7 +39,6 @@ jobs:
           test "v$(node -p "require('./package-lock.json').version")" = "$GITHUB_REF_NAME"
           test "v$(node -p "require('./package-lock.json').packages[''].version")" = "$GITHUB_REF_NAME"
           test "v$(jq -r .version custom_components/scheduler_dashboard/manifest.json)" = "$GITHUB_REF_NAME"
-      - run: npm test
       - run: npm run build
       - name: Check that the committed frontend file is the one released
         run: git diff --exit-code -- custom_components/scheduler_dashboard/frontend
@@ -37,4 +51,4 @@ jobs:
           flags=""
           case "$GITHUB_REF_NAME" in *-*) flags="--prerelease" ;; esac
           gh release create "$GITHUB_REF_NAME" scheduler_dashboard.zip \
-            --title "$GITHUB_REF_NAME" --generate-notes $flags
+            --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag $flags
