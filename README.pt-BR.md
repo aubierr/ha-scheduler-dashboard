@@ -5,7 +5,7 @@
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
 [![Demo](https://img.shields.io/badge/demo-live-41BDF5.svg)](https://aubierr.github.io/ha-scheduler-dashboard/?lang=pt-BR)
-[![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Um painel completo do Home Assistant para gerenciar os agendamentos do
@@ -58,10 +58,8 @@ Primeiro instale o [componente Scheduler](https://github.com/nielsfaber/schedule
 
 Clique no botão, depois em **Instalar**, e **reinicie o Home Assistant**.
 
-Manualmente: **Configurações → Marketplace → Adicionar a partir de um link**, digite `https://github.com/aubierr/ha-scheduler-dashboard`, escolha o tipo **Integração**, depois abra
-**Scheduler Dashboard** e instale. Adicionar um repositório a partir de um link exige
-[conectar o GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github). Antes do Home Assistant 2026.11, use **HACS → ⋮ → Repositórios personalizados** com o tipo
-**Integração**.
+Manualmente: **Configurações → Marketplace**, procure **Scheduler Dashboard** e instale.
+Antes do Home Assistant 2026.11, o Marketplace se chama HACS.
 
 ### 2. Adicionar a integração
 

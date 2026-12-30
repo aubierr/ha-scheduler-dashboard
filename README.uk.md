@@ -5,7 +5,7 @@
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
 [![Demo](https://img.shields.io/badge/demo-live-41BDF5.svg)](https://aubierr.github.io/ha-scheduler-dashboard/?lang=uk)
-[![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Повноцінна панель Home Assistant для керування розкладами
@@ -58,10 +58,8 @@
 
 Натисніть кнопку, потім **Встановити** і **перезапустіть Home Assistant**.
 
-Вручну: **Налаштування → Marketplace → Додати за посиланням**, введіть `https://github.com/aubierr/ha-scheduler-dashboard`, виберіть тип **Інтеграція**, потім відкрийте
-**Scheduler Dashboard** і встановіть його. Для додавання репозиторію за посиланням потрібно
-[під’єднати GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github). До Home Assistant 2026.11 використовуйте **HACS → ⋮ → Користувацькі репозиторії** з типом
-**Інтеграція**.
+Вручну: **Налаштування → Marketplace**, знайдіть **Scheduler Dashboard** і встановіть його.
+До Home Assistant 2026.11 Marketplace називається HACS.
 
 ### 2. Додавання інтеграції
 

@@ -5,7 +5,7 @@
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
 [![Demo](https://img.shields.io/badge/demo-live-41BDF5.svg)](https://aubierr.github.io/ha-scheduler-dashboard/?lang=sv)
-[![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 En komplett Home Assistant-instrumentpanel för att hantera scheman i
@@ -58,10 +58,8 @@ Installera först [Scheduler-komponenten](https://github.com/nielsfaber/schedule
 
 Klicka på knappen, sedan **Installera**, och **starta om Home Assistant**.
 
-Manuellt: **Inställningar → Marketplace → Lägg till från länk**, ange `https://github.com/aubierr/ha-scheduler-dashboard`, välj typen **Integration**, öppna sedan
-**Scheduler Dashboard** och installera den. Att lägga till ett repository från en länk kräver att du
-[ansluter GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github). Före Home Assistant 2026.11, använd **HACS → ⋮ → Anpassade repositorier** med typen
-**Integration**.
+Manuellt: **Inställningar → Marketplace**, sök efter **Scheduler Dashboard** och installera den.
+Före Home Assistant 2026.11 heter Marketplace HACS.
 
 ### 2. Lägg till integrationen
 

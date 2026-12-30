@@ -46,10 +46,8 @@ Installa prima il [componente Scheduler](https://github.com/nielsfaber/scheduler
 
 Clicca il pulsante, poi **Installa**, e **riavvia Home Assistant**.
 
-A mano: **Impostazioni → Marketplace → Aggiungi da link**, inserisci `https://github.com/aubierr/ha-scheduler-dashboard`,
-scegli il tipo **Integrazione**, poi apri **Scheduler Dashboard** e installalo. Aggiungere un repository da link richiede di
-[collegare GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github). Prima di Home Assistant 2026.11,
-usa **HACS → ⋮ → Repository personalizzati** con il tipo **Integrazione**.
+A mano: **Impostazioni → Marketplace**, cerca **Scheduler Dashboard** e installalo.
+Prima di Home Assistant 2026.11, il Marketplace si chiama HACS.
 
 ### 2. Aggiungi l’integrazione
 

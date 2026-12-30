@@ -5,7 +5,7 @@
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
 [![Demo](https://img.shields.io/badge/demo-live-41BDF5.svg)](https://aubierr.github.io/ha-scheduler-dashboard/?lang=zh-Hans)
-[![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 一个完整的 Home Assistant 仪表盘，用于管理
@@ -58,10 +58,8 @@
 
 点击按钮，然后点击**安装**，并**重启 Home Assistant**。
 
-手动方式：**设置 → Marketplace → 从链接添加**，输入 `https://github.com/aubierr/ha-scheduler-dashboard`，选择类型**集成**，然后打开
-**Scheduler Dashboard** 并安装。从链接添加存储库需要
-[连接 GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github)。Home Assistant 2026.11 之前，请使用 **HACS → ⋮ → 自定义存储库**，类型选择
-**集成**。
+手动方式：**设置 → Marketplace**，搜索 **Scheduler Dashboard** 并安装。
+在 Home Assistant 2026.11 之前，Marketplace 名为 HACS。
 
 ### 2. 添加集成
 

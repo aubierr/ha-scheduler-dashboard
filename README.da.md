@@ -5,7 +5,7 @@
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
 [![Demo](https://img.shields.io/badge/demo-live-41BDF5.svg)](https://aubierr.github.io/ha-scheduler-dashboard/?lang=da)
-[![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Et komplet Home Assistant-dashboard til at administrere tidsplanerne i
@@ -58,10 +58,8 @@ Installer først [Scheduler-komponenten](https://github.com/nielsfaber/scheduler
 
 Klik på knappen, derefter **Installer**, og **genstart Home Assistant**.
 
-Manuelt: **Indstillinger → Marketplace → Tilføj fra link**, indtast `https://github.com/aubierr/ha-scheduler-dashboard`, vælg typen **Integration**, åbn derefter
-**Scheduler Dashboard** og installer den. At tilføje et repository fra et link kræver, at du
-[forbinder GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github). Før Home Assistant 2026.11 skal du bruge **HACS → ⋮ → Brugerdefinerede repositories** med typen
-**Integration**.
+Manuelt: **Indstillinger → Marketplace**, søg efter **Scheduler Dashboard**, og installer den.
+Før Home Assistant 2026.11 hedder Marketplace HACS.
 
 ### 2. Tilføj integrationen
 

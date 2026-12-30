@@ -5,7 +5,7 @@
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
 [![Demo](https://img.shields.io/badge/demo-live-41BDF5.svg)](https://aubierr.github.io/ha-scheduler-dashboard/?lang=cs)
-[![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Kompletní ovládací panel Home Assistant pro správu plánů
@@ -58,10 +58,8 @@ Nejprve nainstalujte [komponentu Scheduler](https://github.com/nielsfaber/schedu
 
 Klikněte na tlačítko, pak na **Instalovat** a **restartujte Home Assistant**.
 
-Ručně: **Nastavení → Marketplace → Přidat z odkazu**, zadejte `https://github.com/aubierr/ha-scheduler-dashboard`, zvolte typ **Integrace**, potom otevřete
-**Scheduler Dashboard** a nainstalujte jej. Přidání repozitáře z odkazu vyžaduje
-[propojení s GitHubem](https://www.home-assistant.io/integrations/marketplace/#connecting-github). Před Home Assistant 2026.11 použijte **HACS → ⋮ → Vlastní repozitáře** s typem
-**Integrace**.
+Ručně: **Nastavení → Marketplace**, vyhledejte **Scheduler Dashboard** a nainstalujte jej.
+Před Home Assistant 2026.11 se Marketplace jmenuje HACS.
 
 ### 2. Přidat integraci
 

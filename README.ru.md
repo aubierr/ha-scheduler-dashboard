@@ -5,7 +5,7 @@
 [![CI](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/ci.yml)
 [![Validate](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-scheduler-dashboard/actions/workflows/validate.yml)
 [![Demo](https://img.shields.io/badge/demo-live-41BDF5.svg)](https://aubierr.github.io/ha-scheduler-dashboard/?lang=ru)
-[![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Полноценная панель Home Assistant для управления расписаниями
@@ -58,10 +58,8 @@
 
 Нажмите кнопку, затем **Установить** и **перезапустите Home Assistant**.
 
-Вручную: **Настройки → Marketplace → Добавить по ссылке**, введите `https://github.com/aubierr/ha-scheduler-dashboard`, выберите тип **Интеграция**, затем откройте
-**Scheduler Dashboard** и установите его. Для добавления репозитория по ссылке нужно
-[подключить GitHub](https://www.home-assistant.io/integrations/marketplace/#connecting-github). До Home Assistant 2026.11 используйте **HACS → ⋮ → Пользовательские репозитории** с типом
-**Интеграция**.
+Вручную: **Настройки → Marketplace**, найдите **Scheduler Dashboard** и установите его.
+До Home Assistant 2026.11 Marketplace называется HACS.
 
 ### 2. Добавление интеграции
 
